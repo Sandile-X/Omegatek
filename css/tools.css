@@ -75,7 +75,7 @@
 }
 .tool-input:focus, .tool-select:focus, .tool-textarea:focus { outline: none; border-color: var(--tool-accent); box-shadow: 0 0 0 4px rgba(179, 12, 230, 0.15); }
 .tool-input.big { font-size: 2.4rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
-.tool-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+.tool-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
 .tool-row > * { flex: 1 1 140px; }
 .tool-segment { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.4rem; border-radius: 12px; background: var(--tool-bg); border: 1px solid var(--tool-border); }
 .tool-segment button { font: inherit; font-size: 1.45rem; border: 0; background: transparent; color: var(--tool-muted); padding: 0.8rem 1.4rem; border-radius: 9px; cursor: pointer; }

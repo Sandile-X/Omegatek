@@ -1,3 +1,5 @@
+import { logToolUse } from '../lib/visits.js';
+
 /** Shared helpers for the free tools. Everything runs locally in the browser. */
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -65,5 +67,6 @@ export function remember(key, fields) {
 export function trackUse(tool) {
     if (sessionStorage.getItem(`tool-used:${tool}`)) return;
     sessionStorage.setItem(`tool-used:${tool}`, '1');
+    logToolUse(tool);
     window.gtag?.('event', 'tool_use', { tool_name: tool });
 }

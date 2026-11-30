@@ -8,6 +8,7 @@ import { initBackToTop, initSiteChrome, onReady } from './site-shell.js';
 import { initReveal } from './lib/reveal.js';
 import { initDeferred } from './lib/deferred.js';
 import { initLazyVideos } from './lib/lazy-video.js';
+import { logPageView } from './lib/visits.js';
 import { bindNewsletterForm } from './ui.js';
 
 onReady(() => {
@@ -23,6 +24,7 @@ onReady(() => {
         });
     });
 
+    logPageView();
     initLazyVideos();
     initDeferred();
 });

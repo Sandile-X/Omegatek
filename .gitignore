@@ -89,3 +89,5 @@ security-config.md
 ehthumbs.db
 Thumbs.db
 desktop.ini
+# first-party visit log (server data, never commit)
+admin/visit_data/

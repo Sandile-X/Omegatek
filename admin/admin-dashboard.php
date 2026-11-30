@@ -55,6 +55,11 @@ $csrfToken = csrf_token();
         <i class="fas fa-th-large"></i><span>Dashboard</span>
     </div>
 
+    <p class="sidebar-label">Traffic</p>
+    <div class="nav-item" data-tab="visits" onclick="switchTab('visits')">
+        <i class="fas fa-chart-line"></i><span>Visits</span>
+    </div>
+
     <p class="sidebar-label">Repairs</p>
     <div class="nav-item" data-tab="jobs" onclick="switchTab('jobs')">
         <i class="fas fa-tools"></i><span>Repair Jobs</span>
@@ -105,6 +110,12 @@ $csrfToken = csrf_token();
 
         <!-- Stat Cards — each clickable → goes to its section -->
         <div class="stats-grid">
+            <div class="stat-card" data-accent="purple" onclick="switchTab('visits')">
+                <div class="stat-icon purple"><i class="fas fa-chart-line"></i></div>
+                <div class="stat-label">Visitors (30 days)</div>
+                <div class="stat-value" id="totalVisitors">0</div>
+                <div class="stat-trend up"><i class="fas fa-eye"></i> <span>Site traffic</span></div>
+            </div>
             <div class="stat-card" data-accent="blue" onclick="switchTab('blog')">
                 <div class="stat-icon blue"><i class="fas fa-blog"></i></div>
                 <div class="stat-label">Blog Posts</div>
@@ -158,6 +169,44 @@ $csrfToken = csrf_token();
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ─── VISITS ─────────────────────────────────────── -->
+    <section id="visits" class="content-section">
+        <div class="section-header">
+            <div>
+                <h1 class="page-title">Visits</h1>
+                <p class="page-subtitle">First-party, cookieless visit log &mdash; <span id="visitsStatus"></span></p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+                <select id="visitsRange" onchange="loadVisits()" class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                    <option value="365">Last 12 months</option>
+                </select>
+                <button onclick="loadVisits()" class="btn-primary"><i class="fas fa-sync-alt"></i> Refresh</button>
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card" data-accent="purple"><div class="stat-icon purple"><i class="fas fa-users"></i></div><div class="stat-label">Visitors</div><div class="stat-value" id="visitsVisitors">0</div></div>
+            <div class="stat-card" data-accent="blue"><div class="stat-icon blue"><i class="fas fa-eye"></i></div><div class="stat-label">Page views</div><div class="stat-value" id="visitsViews">0</div></div>
+            <div class="stat-card" data-accent="green"><div class="stat-icon green"><i class="fas fa-toolbox"></i></div><div class="stat-label">Tool uses</div><div class="stat-value" id="visitsTools">0</div></div>
+            <div class="stat-card" data-accent="orange"><div class="stat-icon orange"><i class="fas fa-calendar-day"></i></div><div class="stat-label">Visitors today</div><div class="stat-value" id="visitsToday">0</div></div>
+        </div>
+        <div class="card" style="margin-bottom:24px">
+            <div class="card-title"><i class="fas fa-chart-line"></i> Daily traffic</div>
+            <div style="position:relative;height:260px"><canvas id="visitsChart"></canvas></div>
+        </div>
+        <div class="dashboard-grid-2" style="margin-bottom:24px">
+            <div class="card"><div class="card-title"><i class="fas fa-file-alt"></i> Top pages</div><div id="visitsPages"></div></div>
+            <div class="card"><div class="card-title"><i class="fas fa-external-link-alt"></i> Where visitors come from</div><div id="visitsRefs"></div></div>
+        </div>
+        <div class="dashboard-grid-2">
+            <div class="card"><div class="card-title"><i class="fas fa-toolbox"></i> Most-used tools</div><div id="visitsToolList"></div></div>
+            <div class="card"><div class="card-title"><i class="fas fa-mobile-alt"></i> Devices &amp; browsers</div><div id="visitsDevices"></div>
+                <div class="card-title" style="margin-top:18px"><i class="fas fa-bullhorn"></i> Campaigns &amp; countries</div><div id="visitsCampaigns"></div></div>
         </div>
     </section>
 
@@ -607,6 +656,7 @@ $csrfToken = csrf_token();
 <script src="js/blog.js"></script>
 <script src="js/newsletter.js"></script>
 <script src="js/jobs.js"></script>
+<script src="js/visits.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/app.js"></script>
 <script src="js/dashboard-analytics.js"></script>

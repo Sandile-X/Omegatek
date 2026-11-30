@@ -1,14 +1,34 @@
-name: Deploy to cPanel
+name: Build & deploy to cPanel
 
 on:
   push:
     branches: [ main ]
+  schedule:
+    # Daily 04:00 SAST (02:00 UTC): rebuild so blog posts published in the
+    # admin panel go live automatically as static, SEO-friendly pages.
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install build tools
+        run: npm ci
+
+      - name: Build site (pulls latest published blog posts from Supabase)
+        run: npm run build
 
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
@@ -28,6 +48,7 @@ jobs:
             src/**
             scripts/**
             css/bundles/**
+            css/generated/**
             **/*.md
             package*.json
             tailwind*.config.js
