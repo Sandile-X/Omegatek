@@ -1,0 +1,53 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/dead-pixel-test",
+  "title": "Dead Pixel & Screen Test — Check a Phone or Monitor | Omegatek",
+  "ogTitle": "Free dead pixel test — check any screen in 30 seconds",
+  "description": "Full-screen colour test to find dead pixels, stuck pixels, backlight bleed and screen burn-in on phones, laptops, monitors and TVs. Use it before buying second-hand or after a screen repair.",
+  "css": ["tools"],
+  "js": "tools/screen-test",
+  "breadcrumb": [["Free tools", "/tools/"], ["Dead pixel test", "/tools/dead-pixel-test"]],
+  "priority": 0.8,
+  "tool": { "name": "Dead Pixel & Screen Test", "icon": "display", "category": "Test your device", "blurb": "Full-screen colours to spot dead pixels, bleed and burn-in.", "order": 7, "featured": true },
+  "faq": [
+    ["How do I check for dead pixels?", "Start the test, go full screen and look closely at each solid colour. A dead pixel stays black on every colour; a stuck pixel stays one colour (red, green or blue) when the rest of the screen changes."],
+    ["Can a dead or stuck pixel be fixed?", "Stuck pixels sometimes recover after flashing colours rapidly over them for 10–20 minutes. Truly dead pixels are a hardware fault — the panel needs replacing, which is often covered by warranty if there are enough of them."],
+    ["How do I check for screen burn-in?", "Use the grey and solid colour screens. Burn-in shows as faint ghost images of status bars, logos or keyboards, most often on older OLED phones and TVs."],
+    ["Should I test a second-hand phone before buying?", "Yes. Run this test, check for burn-in on the grey screen, and look for yellow or pink tints — a common sign of a cheap replacement screen."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › Dead pixel test</nav>
+         <h1>Dead pixel &amp; screen test</h1>
+         <p class="lead">Fill your screen with solid colours to find dead or stuck pixels, backlight bleed, uneven brightness and burn-in. Works on phones, laptops, monitors and smart TV browsers.</p>
+      </header>
+
+      <section class="tool-panel" aria-label="Screen test">
+         <p style="font-size:1.6rem;margin-bottom:1.6rem">Clean the screen first so dust isn't mistaken for a dead pixel. Then start the test and <strong>tap, click or press the arrow keys</strong> to change colour. Press <kbd>Esc</kbd> to finish.</p>
+         <p style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2rem">
+            <button type="button" class="tool-btn" id="stStart"><i class="fas fa-expand" aria-hidden="true"></i> Start full-screen test</button>
+            <button type="button" class="tool-btn ghost" id="stCycle"><i class="fas fa-rotate" aria-hidden="true"></i> Stuck-pixel fixer (flashing)</button>
+         </p>
+         <p class="tool-label" style="margin-bottom:0.8rem">Or jump to a colour</p>
+         <div class="screen-swatches" id="stSwatches"></div>
+         <p class="tool-note"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> The stuck-pixel fixer flashes colours rapidly. Do not use it if you are sensitive to flashing light.</p>
+      </section>
+
+      <article class="tool-article">
+         <h2>What to look for</h2>
+         <ul>
+            <li><strong>Black, white, red, green, blue:</strong> dead pixels (always dark) and stuck pixels (always lit in one colour).</li>
+            <li><strong>Black screen in a dark room:</strong> backlight bleed — bright patches around the edges of LCD screens.</li>
+            <li><strong>50% grey:</strong> burn-in, uneven brightness (clouding) and colour tints.</li>
+            <li><strong>White:</strong> yellow spots or pressure marks, often after a drop.</li>
+         </ul>
+         <p>Found a cracked layer, lines or patches that won't go away? That's a hardware fault. <a href="/services">We replace phone, laptop and monitor screens in Midrand</a>.</p>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

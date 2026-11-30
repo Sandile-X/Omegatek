@@ -1,0 +1,49 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/keyboard-tester",
+  "title": "Keyboard Tester Online — Check Every Key Works | Omegatek",
+  "ogTitle": "Online keyboard tester — find dead or sticky keys",
+  "description": "Test every key on a laptop or desktop keyboard in your browser. Keys light up when pressed and turn green once tested — find dead, sticky or double-typing keys in seconds.",
+  "css": ["tools"],
+  "js": "tools/keyboard",
+  "breadcrumb": [["Free tools", "/tools/"], ["Keyboard tester", "/tools/keyboard-tester"]],
+  "priority": 0.8,
+  "tool": { "name": "Keyboard Tester", "icon": "keyboard", "category": "Test your device", "blurb": "Press every key to find dead, sticky or double-typing keys.", "order": 8 },
+  "faq": [
+    ["How do I test if all my keyboard keys work?", "Click inside the tester and press each key. Keys flash purple while held down and stay green once they've registered. Any key that never turns green isn't sending a signal."],
+    ["A key types twice or keeps repeating — what's wrong?", "That's usually dirt or worn contacts under the key (key chatter). The 'last keys' log shows repeated presses. Cleaning under the keycap often fixes it; otherwise the key switch or keyboard needs replacing."],
+    ["Why don't some keys like Fn or Print Screen register?", "Fn is handled inside the keyboard itself and never reaches the browser. Some system shortcuts (Windows key combinations, Print Screen) are captured by the operating system first."],
+    ["My laptop keyboard stopped working after a spill — can it be fixed?", "Turn the laptop off immediately, unplug it, and don't charge it. Liquid can damage the motherboard as well as the keyboard. Bring it in for a diagnosis — laptop keyboards can be replaced."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › Keyboard tester</nav>
+         <h1>Online keyboard tester</h1>
+         <p class="lead">Press every key on your keyboard. Keys light up while held and turn green once they've worked — so you can see at a glance which keys are dead.</p>
+      </header>
+
+      <section class="tool-panel" aria-label="Keyboard tester" id="kbPanel" tabindex="0">
+         <div class="tool-row" style="margin-bottom:1.6rem;align-items:center">
+            <p class="tool-status" id="kbCount" style="margin:0">0 keys tested</p>
+            <p style="flex:0 0 auto"><button type="button" class="tool-btn small ghost" id="kbReset"><i class="fas fa-rotate-left" aria-hidden="true"></i> Reset</button></p>
+         </div>
+         <div class="kb" id="kb" aria-hidden="true"></div>
+         <div class="tool-result" style="margin-top:2rem">
+            <p class="tool-label">Last keys pressed</p>
+            <p id="kbLog" style="font-family:ui-monospace,Consolas,monospace;font-size:1.5rem;word-break:break-all;min-height:2.4rem"></p>
+            <p class="tool-note" id="kbHint">Click here first so the page receives your key presses.</p>
+         </div>
+      </section>
+
+      <article class="tool-article">
+         <h2>Testing a second-hand laptop?</h2>
+         <p>Check the keyboard, then run the <a href="/tools/dead-pixel-test">dead pixel test</a>, the <a href="/tools/webcam-mic-test">webcam &amp; mic test</a> and the <a href="/tools/device-health-check">device health check</a> before you pay. Ask the seller to show the battery health in the system settings too.</p>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

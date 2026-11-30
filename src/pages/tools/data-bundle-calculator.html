@@ -1,0 +1,57 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/data-bundle-calculator",
+  "title": "Data Bundle Value Calculator — Cost per GB in Rand | Omegatek",
+  "ogTitle": "Which data bundle is cheapest? Compare cost per GB",
+  "description": "Compare mobile data bundles by real cost per GB in rand. Enter the price, size and validity of any Vodacom, MTN, Telkom, Cell C or Rain deal to see which gives the most data for your money.",
+  "css": ["tools"],
+  "js": "tools/data-bundle",
+  "breadcrumb": [["Free tools", "/tools/"], ["Data bundle calculator", "/tools/data-bundle-calculator"]],
+  "priority": 0.9,
+  "tool": { "name": "Data Bundle Value Calculator", "icon": "sim-card", "category": "Money & data", "blurb": "Compare bundles by real cost per GB and per day before you buy.", "order": 3, "featured": true, "schemaCategory": "FinanceApplication" },
+  "faq": [
+    ["How do I calculate the cost per GB of a data bundle?", "Divide the price by the size in GB. A 10 GB bundle for R299 costs R29.90 per GB. Bundles sold in MB must be converted first: 1 GB = 1 024 MB on most South African networks."],
+    ["Is a bigger bundle always better value?", "Usually per GB, but only if you use it before it expires. A cheap 30-day bundle is worse value than a slightly pricier one if half of it expires unused. The calculator also shows cost per day and how much you'd need to use daily."],
+    ["Do night and app-specific bundles count?", "Treat them separately. Night-only or WhatsApp-only data is only good value if you actually use data at those times or on those apps."],
+    ["How can I make my data last longer?", "Turn off auto-play videos, set app updates to Wi-Fi only, use data saver mode in Chrome or Android, and download music or maps on Wi-Fi. See our guide on saving mobile data."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › Data bundle calculator</nav>
+         <h1>Data bundle value calculator</h1>
+         <p class="lead">Add the bundles you're choosing between — from any network — and see which one really gives you the most data per rand.</p>
+      </header>
+
+      <section class="tool-panel" aria-label="Bundle comparison">
+         <div class="tool-table-wrap">
+            <table class="tool-table" id="bundleTable">
+               <thead><tr><th>Bundle name</th><th>Price (R)</th><th>Size</th><th>Unit</th><th>Valid (days)</th><th>Per GB</th><th>Per day</th><th><span class="sr-only">Remove</span></th></tr></thead>
+               <tbody></tbody>
+            </table>
+         </div>
+         <p style="margin-top:1.4rem;display:flex;gap:1rem;flex-wrap:wrap">
+            <button type="button" class="tool-btn small" id="bundleAdd"><i class="fas fa-plus" aria-hidden="true"></i> Add bundle</button>
+            <button type="button" class="tool-btn small ghost" id="bundleReset"><i class="fas fa-rotate-left" aria-hidden="true"></i> Reset examples</button>
+         </p>
+         <div class="tool-result" id="bundleVerdict" style="margin-top:2rem" aria-live="polite"></div>
+         <p class="tool-note">Example prices are placeholders — replace them with the current deals on your network's app or USSD menu. 1 GB = 1 024 MB.</p>
+      </section>
+
+      <article class="tool-article">
+         <h2>Getting more data for your money</h2>
+         <p>South African data prices vary hugely between bundle sizes, validity periods and promotions. Comparing on <strong>cost per GB</strong> is the fairest way to see past the marketing — then check the <strong>validity</strong>, because data that expires unused is money lost.</p>
+         <ul>
+            <li>Monthly bundles are usually cheaper per GB than daily or weekly ones — if you'll finish them.</li>
+            <li>Personalised "Just 4 You" / "Made for Me" deals can beat the standard price list. Check your network's app.</li>
+            <li>Out-of-bundle rates are many times more expensive per GB. Set a spend limit so you never fall back to them.</li>
+         </ul>
+         <p>Want your data to last longer? Read <a href="/blog/essential-tips-for-saving-data-on-your-mobile-device">our data-saving guide</a>.</p>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

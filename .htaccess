@@ -182,7 +182,7 @@ RewriteRule ^ /%1 [R=301,L]
     Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://cdn.chatway.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://unpkg.com https://cdn.chatway.app; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co https://openrouter.ai https://www.cloudflare.com https://*.chatway.app; frame-src https://www.google.com https://www.youtube.com https://player.vimeo.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self';"
     
     # Permissions Policy
-    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+    Header always set Permissions-Policy "geolocation=(), microphone=(self), camera=(self), payment=(), fullscreen=(self)"
     
     # Remove Server/PHP signatures
     Header always unset Server

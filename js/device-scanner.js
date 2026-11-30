@@ -227,6 +227,8 @@
                 if (modal) {
                     modal.style.display = 'block';
                     document.body.style.overflow = 'hidden';
+                } else {
+                    window.open('https://wa.me/27736538207?text=' + encodeURIComponent('Hi Omegatek, I ran the device health check and would like a free diagnosis.'), '_blank', 'noopener');
                 }
             });
         }

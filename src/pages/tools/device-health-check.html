@@ -1,0 +1,67 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/device-health-check",
+  "title": "Device Health Check — Battery, RAM, Screen & Network | Omegatek",
+  "ogTitle": "Free device health check — see what your browser can tell about your device",
+  "description": "Run a quick health check on your phone, tablet or laptop: battery level and charging, memory, processor cores, screen resolution and network type — straight from your browser.",
+  "css": ["tools"],
+  "js": "tools/device-health",
+  "breadcrumb": [["Free tools", "/tools/"], ["Device health check", "/tools/device-health-check"]],
+  "priority": 0.8,
+  "tool": { "name": "Device Health Check", "icon": "stethoscope", "category": "Test your device", "blurb": "Battery, memory, CPU, screen and network at a glance.", "order": 10, "featured": true },
+  "faq": [
+    ["What does the device health check test?", "It reads what your browser is allowed to report: battery level and charging state (Chrome/Edge on Android and laptops), approximate memory, processor cores, screen resolution and pixel density, and your connection type."],
+    ["Why does it say battery information isn't available?", "Safari and Firefox don't share battery data with websites for privacy reasons. Try Chrome or Edge, or check the battery health in your phone's settings."],
+    ["Can this tell me my battery health percentage?", "No — browsers can't read battery wear. On iPhone go to Settings → Battery → Battery Health. On Android, check Settings → Battery or dial *#*#4636#*#* on some models. On Windows run 'powercfg /batteryreport'."],
+    ["My phone is slow and hot — what should I do?", "Close background apps, free up storage, check for updates and remove its case while charging. If it still overheats, the battery may be swelling — stop using it and have it checked."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › Device health check</nav>
+         <h1>Device health check</h1>
+         <p class="lead">A quick look at your phone, tablet or laptop — battery, memory, processor, screen and connection — using only what your browser can safely report.</p>
+         <p class="tool-privacy"><i class="fas fa-lock" aria-hidden="true"></i> Private: nothing is sent anywhere.</p>
+      </header>
+   </div>
+
+<section class="device-scanner-section" id="device-scanner" aria-label="Device health scanner" style="padding-top:1rem">
+   <div class="scanner-container">
+      <div class="scanner-phone">
+         <div class="scanner-phone-inner">
+            <div class="scanner-beam" id="scanner-beam"></div>
+            <div class="scanner-icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div>
+         </div>
+      </div>
+      <div class="scanner-results-panel">
+         <div class="scanner-header">
+            <button id="start-scan-btn" class="scan-btn" type="button"><i class="fas fa-search" aria-hidden="true"></i> Scan my device</button>
+            <div class="scanner-status" id="scanner-status" aria-live="polite"></div>
+         </div>
+         <div class="scanner-results" id="scanner-results" role="region" aria-label="Scan results"></div>
+         <div class="scanner-cta" id="scanner-cta" style="display:none;">
+            <p class="scanner-cta-text">Something look wrong?</p>
+            <button id="scanner-book-btn" class="tool-btn" type="button"><i class="fab fa-whatsapp" aria-hidden="true"></i> Ask for a free diagnosis</button>
+         </div>
+      </div>
+   </div>
+</section>
+
+   <div class="tools-wrap">
+      <article class="tool-article">
+         <h2>What the results mean</h2>
+         <ul>
+            <li><strong>Battery:</strong> if it drops fast or shuts down above 20%, the battery is worn — replacement is usually far cheaper than a new phone.</li>
+            <li><strong>Memory (RAM):</strong> 2–3 GB phones struggle with modern apps; 4 GB+ is comfortable. Browsers round this figure for privacy.</li>
+            <li><strong>Processor cores:</strong> more cores help multitasking, but age and thermal throttling matter as much.</li>
+            <li><strong>Network:</strong> "slow-2g" or "2g" means a weak signal or congested tower — move closer to a window or switch to Wi-Fi.</li>
+         </ul>
+         <p>Test the rest of the device too: <a href="/tools/dead-pixel-test">screen</a>, <a href="/tools/keyboard-tester">keyboard</a> and <a href="/tools/webcam-mic-test">camera &amp; mic</a>.</p>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

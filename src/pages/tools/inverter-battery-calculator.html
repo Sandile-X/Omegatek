@@ -1,0 +1,98 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/inverter-battery-calculator",
+  "title": "Inverter & Battery Size Calculator for Load-Shedding | Omegatek",
+  "ogTitle": "What size inverter and battery do I need? Free calculator",
+  "description": "Work out the inverter size (VA/kW) and battery capacity (kWh and Ah) you need to keep your fridge, Wi-Fi, TV and lights running through load-shedding or outages. Free South African calculator.",
+  "css": ["tools"],
+  "js": "tools/inverter",
+  "breadcrumb": [["Free tools", "/tools/"], ["Inverter & battery calculator", "/tools/inverter-battery-calculator"]],
+  "priority": 0.9,
+  "tool": { "name": "Inverter & Battery Calculator", "icon": "car-battery", "category": "Power & load-shedding", "blurb": "Size an inverter and battery bank for the things you need during outages.", "order": 4, "featured": true },
+  "faq": [
+    ["What size inverter do I need to run a fridge, TV and Wi-Fi?", "For a typical fridge, TV, decoder, router, a few LED lights and phone charging, the running load is around 300–450 W. Allow for the fridge's start-up surge and headroom: a 1 kVA–1.5 kVA inverter is usually enough. Tick your actual appliances above for a figure that fits your home."],
+    ["How long will my battery last?", "Runtime (hours) ≈ usable battery energy (Wh) × inverter efficiency ÷ load (W). A 2.4 kWh lithium battery used to 90% with a 90%-efficient inverter gives about 1 944 Wh — roughly 5 hours at a 400 W load."],
+    ["Lithium or lead-acid?", "Lithium iron phosphate (LiFePO4) costs more upfront but can safely use about 90% of its capacity and lasts thousands of cycles. Lead-acid/gel batteries should only be drained to about 50%, so you need roughly twice the rated capacity, and they wear out faster with daily cycling."],
+    ["Can an inverter run my geyser, kettle or stove?", "Technically yes with a big enough inverter and battery bank, but it is rarely worth it. High-power heating loads drain batteries in minutes. Most backup systems power essentials only and leave heating appliances on the grid."],
+    ["Do I need an electrician?", "Yes. In South Africa, an inverter connected to your distribution board must be installed by a registered electrician who issues a Certificate of Compliance (CoC). Many municipalities also require you to register the installation."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › Inverter &amp; battery calculator</nav>
+         <h1>Inverter &amp; battery size calculator</h1>
+         <p class="lead">Tick what you want to keep running during load-shedding or an outage, set how long it lasts, and get a recommended inverter size and battery capacity.</p>
+      </header>
+
+      <section class="tool-panel" aria-label="Appliances">
+         <h2>1. What must stay on?</h2>
+         <div class="tool-table-wrap">
+            <table class="tool-table" id="invTable">
+               <thead><tr><th>Use</th><th>Appliance</th><th>Watts</th><th>Qty</th><th>Hours on during outage</th></tr></thead>
+               <tbody></tbody>
+            </table>
+         </div>
+         <p class="tool-note">Wattages are typical values — check the label on your appliance for exact figures.</p>
+      </section>
+
+      <section class="tool-panel tool-cols" aria-label="Battery settings">
+         <div>
+            <h2>2. Your backup setup</h2>
+            <div class="tool-field">
+               <label for="invOutage">Longest outage to cover (hours)</label>
+               <input id="invOutage" class="tool-input" inputmode="decimal" value="4">
+               <span class="hint">Stage 4–6 load-shedding blocks are usually 2–4 hours. Longer for unplanned outages.</span>
+            </div>
+            <div class="tool-field">
+               <label for="invChem">Battery type</label>
+               <select id="invChem" class="tool-select">
+                  <option value="lifepo4" selected>Lithium (LiFePO4) — use ~90%</option>
+                  <option value="lead">Lead-acid / gel — use ~50%</option>
+               </select>
+            </div>
+            <div class="tool-field">
+               <label for="invVolt">System voltage</label>
+               <select id="invVolt" class="tool-select">
+                  <option value="12">12 V (small systems)</option>
+                  <option value="24">24 V</option>
+                  <option value="48" selected>48 V (most home inverters)</option>
+               </select>
+            </div>
+         </div>
+         <div class="tool-result" id="invResult" aria-live="polite">
+            <div class="tool-stats">
+               <div class="tool-stat"><strong id="invLoad">0 W</strong><span>Running load</span></div>
+               <div class="tool-stat"><strong id="invPeak">0 W</strong><span>Start-up peak</span></div>
+               <div class="tool-stat"><strong id="invSize">—</strong><span>Recommended inverter</span></div>
+               <div class="tool-stat"><strong id="invEnergy">0 kWh</strong><span>Energy per outage</span></div>
+               <div class="tool-stat"><strong id="invBattery">—</strong><span>Battery capacity needed</span></div>
+               <div class="tool-stat"><strong id="invAh">—</strong><span>Battery Ah at system voltage</span></div>
+            </div>
+            <p class="tool-note" id="invAdvice"></p>
+         </div>
+      </section>
+
+      <article class="tool-article">
+         <h2>How the calculation works</h2>
+         <ol>
+            <li><strong>Running load</strong> is the sum of watts × quantity for everything ticked.</li>
+            <li><strong>Start-up peak</strong> adds the surge of motors and compressors (fridges, gate motors, pumps), which briefly draw 3–4× their running power.</li>
+            <li><strong>Inverter size</strong> covers the running load with 25% headroom at a 0.8 power factor, and must also handle the start-up peak. We round up to the next common size.</li>
+            <li><strong>Energy per outage</strong> is watts × hours each appliance actually runs.</li>
+            <li><strong>Battery capacity</strong> divides that energy by the usable depth of discharge and a 90% inverter efficiency.</li>
+         </ol>
+         <h2>Tips before you buy</h2>
+         <ul>
+            <li>Only back up essentials. Moving the kettle, geyser and stove off the inverter circuit cuts the system cost dramatically.</li>
+            <li>Buy a bit more battery than you need — batteries lose capacity with age, and outages are not always on schedule.</li>
+            <li>Plan for solar panels later: choose a hybrid inverter with an MPPT charge controller.</li>
+            <li>Use a registered installer and get a Certificate of Compliance — your insurer may ask for it.</li>
+         </ul>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

@@ -1,0 +1,67 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/electricity-cost-calculator",
+  "title": "Electricity Cost Calculator South Africa — Appliance kWh | Omegatek",
+  "ogTitle": "How much does each appliance cost to run? Free calculator",
+  "description": "See what each appliance costs to run per day and per month in rand. Enter your Eskom or municipal tariff (R/kWh) and find out where your prepaid electricity is really going.",
+  "css": ["tools"],
+  "js": "tools/electricity",
+  "breadcrumb": [["Free tools", "/tools/"], ["Electricity cost calculator", "/tools/electricity-cost-calculator"]],
+  "priority": 0.9,
+  "tool": { "name": "Electricity Cost Calculator", "icon": "bolt", "category": "Power & load-shedding", "blurb": "What every appliance costs you per day and per month, in rand.", "order": 5, "featured": true, "schemaCategory": "FinanceApplication" },
+  "faq": [
+    ["How do I calculate an appliance's electricity cost?", "Cost = watts ÷ 1 000 × hours used × tariff per kWh. A 2 000 W kettle used for 15 minutes a day uses 0.5 kWh; at R3.50/kWh that is R1.75 a day, or about R53 a month."],
+    ["What is my electricity tariff?", "It depends on your municipality or Eskom direct supply, your tariff plan and, for some tariffs, how much you have already bought this month (inclining block tariffs). Your prepaid slip or municipal bill shows the rate per kWh. The R3.50 pre-filled here is only an example — replace it with yours."],
+    ["What uses the most electricity at home?", "Usually the geyser (often 30–50% of the bill), then heaters, stove and oven, pool pump, tumble dryer and kettle. Lights, routers and phone chargers cost very little."],
+    ["Does standby power matter?", "A little. TVs, decoders, consoles and microwaves on standby can add up to R30–R80 a month in a typical home. Switching them off at the wall helps, but the geyser and heating are the big wins."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › Electricity cost calculator</nav>
+         <h1>Electricity cost calculator</h1>
+         <p class="lead">Find out what each appliance costs to run, per day and per month, at your own tariff — and where your prepaid units actually go.</p>
+      </header>
+
+      <section class="tool-panel" aria-label="Tariff and appliances">
+         <div class="tool-row" style="margin-bottom:1.6rem">
+            <div class="tool-field" style="margin:0">
+               <label for="elTariff">Your tariff (R per kWh)</label>
+               <input id="elTariff" class="tool-input" inputmode="decimal" value="3.50">
+               <span class="hint">Check your prepaid slip or bill. R3.50 is just an example.</span>
+            </div>
+            <div class="tool-field" style="margin:0">
+               <label for="elDays">Days per month</label>
+               <input id="elDays" class="tool-input" inputmode="numeric" value="30">
+            </div>
+         </div>
+         <div class="tool-table-wrap">
+            <table class="tool-table" id="elTable">
+               <thead><tr><th>Appliance</th><th>Watts</th><th>Qty</th><th>Hours / day</th><th>kWh / month</th><th>Cost / month</th></tr></thead>
+               <tbody></tbody>
+               <tfoot><tr><th colspan="4">Total</th><th id="elTotalKwh">0</th><th id="elTotalCost">R 0,00</th></tr></tfoot>
+            </table>
+         </div>
+         <div class="tool-result" id="elTop" style="margin-top:2rem" aria-live="polite"></div>
+      </section>
+
+      <article class="tool-article">
+         <h2>The formula</h2>
+         <p><code>kWh = watts × quantity × hours ÷ 1 000</code> and <code>cost = kWh × tariff</code>. Multiply by the days in your month for a monthly total.</p>
+         <h2>Cutting your electricity bill</h2>
+         <ul>
+            <li><strong>Geyser:</strong> a timer or geyser blanket, and lowering the thermostat to 55–60 °C, usually saves the most.</li>
+            <li><strong>Heating:</strong> oil heaters and bar heaters are expensive; heat one room, close doors and use blankets.</li>
+            <li><strong>Kettle:</strong> boil only the water you need.</li>
+            <li><strong>Pool pump:</strong> 4–6 hours a day is usually enough outside summer.</li>
+            <li><strong>Lights:</strong> swap remaining incandescent or CFL bulbs for LEDs.</li>
+         </ul>
+         <p>Thinking about backup power? Use the <a href="/tools/inverter-battery-calculator">inverter &amp; battery calculator</a>.</p>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

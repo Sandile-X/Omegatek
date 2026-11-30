@@ -1,0 +1,81 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/download-time-calculator",
+  "title": "Download Time Calculator — Fibre, LTE & 5G Speeds | Omegatek",
+  "ogTitle": "How long will this download take on my fibre or LTE line?",
+  "description": "Calculate how long a game, movie, backup or update takes to download or upload on 10, 25, 50, 100 Mbps or faster fibre, LTE and 5G connections. Free and instant.",
+  "css": ["tools"],
+  "js": "tools/download-time",
+  "breadcrumb": [["Free tools", "/tools/"], ["Download time calculator", "/tools/download-time-calculator"]],
+  "priority": 0.8,
+  "tool": { "name": "Download Time Calculator", "icon": "cloud-arrow-down", "category": "Money & data", "blurb": "How long a game, movie or backup takes on your line speed.", "order": 6 },
+  "faq": [
+    ["Why is my download slower than my fibre speed?", "Line speeds are sold in megabits per second (Mbps) while file sizes are in megabytes (MB) — there are 8 bits in a byte, so a 50 Mbps line downloads at most about 6.25 MB per second. Wi-Fi, server speed and network overheads usually reduce that by 10–20% more."],
+    ["How long does a 100 GB game take on 50 Mbps fibre?", "About 4 hours 30 minutes in theory, and closer to 5 hours in practice once real-world overheads are included."],
+    ["What speed do I need for streaming and gaming?", "Netflix HD needs about 5 Mbps and 4K about 15 Mbps per stream. Online gaming needs low latency more than raw speed, but large game updates are where faster lines help most."],
+    ["Does upload speed matter?", "Yes, for video calls, cloud backups and sending large files. Many LTE and some fibre packages have much slower uploads than downloads — switch the calculator to upload to plan backups."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › Download time calculator</nav>
+         <h1>Download time calculator</h1>
+         <p class="lead">Enter a file size and your line speed to see how long a download or upload will take — with a realistic estimate as well as the theoretical best.</p>
+      </header>
+
+      <section class="tool-panel tool-cols" aria-label="Download time calculator">
+         <div>
+            <div class="tool-row">
+               <div class="tool-field">
+                  <label for="dtSize">File size</label>
+                  <input id="dtSize" class="tool-input big" inputmode="decimal" value="100">
+               </div>
+               <div class="tool-field">
+                  <label for="dtSizeUnit">Unit</label>
+                  <select id="dtSizeUnit" class="tool-select"><option>MB</option><option selected>GB</option><option>TB</option></select>
+               </div>
+            </div>
+            <div class="tool-row">
+               <div class="tool-field">
+                  <label for="dtSpeed">Line speed</label>
+                  <input id="dtSpeed" class="tool-input big" inputmode="decimal" value="50">
+               </div>
+               <div class="tool-field">
+                  <label for="dtSpeedUnit">Unit</label>
+                  <select id="dtSpeedUnit" class="tool-select"><option selected>Mbps</option><option>Gbps</option><option>MB/s</option></select>
+               </div>
+            </div>
+            <div class="tool-field">
+               <span class="tool-label">Common sizes</span>
+               <div class="tool-row" id="dtPresets" style="gap:0.6rem">
+                  <button type="button" class="tool-btn small ghost" data-size="4.5" data-unit="GB">HD movie</button>
+                  <button type="button" class="tool-btn small ghost" data-size="100" data-unit="GB">AAA game</button>
+                  <button type="button" class="tool-btn small ghost" data-size="6" data-unit="GB">Windows update</button>
+                  <button type="button" class="tool-btn small ghost" data-size="256" data-unit="GB">Phone backup</button>
+               </div>
+            </div>
+         </div>
+         <div class="tool-result" aria-live="polite">
+            <div class="tool-big-label">Realistic time (~85% efficiency)</div>
+            <div class="tool-big-number" id="dtReal">—</div>
+            <dl class="tool-kv" style="margin-top:1.6rem">
+               <dt>Theoretical best</dt><dd id="dtBest">—</dd>
+               <dt>Max transfer rate</dt><dd id="dtRate">—</dd>
+            </dl>
+            <h3 style="font-size:1.6rem;margin:2rem 0 1rem">Same file on other speeds</h3>
+            <table class="tool-table"><tbody id="dtCompare"></tbody></table>
+         </div>
+      </section>
+
+      <article class="tool-article">
+         <h2>Megabits vs megabytes</h2>
+         <p>Internet speeds are measured in <strong>megabits</strong> per second (Mbps); files are measured in <strong>megabytes</strong> (MB). Divide your line speed by 8 to get the best-case download rate in MB per second: 100 Mbps ≈ 12.5 MB/s.</p>
+         <p>Real downloads are slower because of Wi-Fi, protocol overhead and the speed of the server you are downloading from. Plug in with a network cable for big downloads.</p>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

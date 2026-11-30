@@ -1,0 +1,80 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/qr-code-generator",
+  "title": "Free QR Code Generator — Links, WhatsApp & Wi-Fi | Omegatek",
+  "ogTitle": "Free QR code generator — no sign-up, no expiry",
+  "description": "Make free QR codes for websites, WhatsApp chats, Wi-Fi logins, phone numbers and plain text. Download as PNG or SVG for print. No sign-up, no watermark, and the codes never expire.",
+  "css": ["tools"],
+  "js": "tools/qr",
+  "breadcrumb": [["Free tools", "/tools/"], ["QR code generator", "/tools/qr-code-generator"]],
+  "priority": 0.9,
+  "tool": { "name": "QR Code Generator", "icon": "qrcode", "category": "Everyday utilities", "blurb": "QR codes for links, WhatsApp, Wi-Fi and more — PNG or SVG.", "order": 12, "featured": true, "schemaCategory": "DesignApplication" },
+  "faq": [
+    ["Do these QR codes expire?", "No. They are static QR codes — the information is stored in the code itself, not on our servers — so they work forever and there's nothing to renew."],
+    ["How do I make a WhatsApp QR code for my business?", "Choose 'WhatsApp', enter your number with the country code (27 for South Africa, without the leading 0) and an optional pre-filled message. Customers scan it and land straight in a chat with you."],
+    ["Can guests join my Wi-Fi by scanning a QR code?", "Yes. Choose 'Wi-Fi', enter the network name and password, and print the code. Most Android phones and iPhones join the network automatically when they scan it."],
+    ["What size should I print a QR code?", "At least 2 × 2 cm for close scanning (business cards) and bigger for posters — roughly a tenth of the scanning distance. Use the SVG download for sharp printing at any size, and keep strong contrast (dark code on a light background)."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › QR code generator</nav>
+         <h1>Free QR code generator</h1>
+         <p class="lead">Create a QR code for a website, WhatsApp chat, Wi-Fi network, phone number or any text. Download as PNG or print-ready SVG — free, no watermark, never expires.</p>
+      </header>
+
+      <section class="tool-panel tool-cols" aria-label="QR code generator">
+         <div>
+            <div class="tool-field">
+               <span class="tool-label" id="qrTypeLabel">QR code for</span>
+               <div class="tool-segment" id="qrType" role="group" aria-labelledby="qrTypeLabel">
+                  <button type="button" data-value="url" aria-pressed="true">Website</button>
+                  <button type="button" data-value="whatsapp" aria-pressed="false">WhatsApp</button>
+                  <button type="button" data-value="wifi" aria-pressed="false">Wi-Fi</button>
+                  <button type="button" data-value="tel" aria-pressed="false">Phone</button>
+                  <button type="button" data-value="text" aria-pressed="false">Text</button>
+               </div>
+            </div>
+            <div data-for="url" class="tool-field"><label for="qrUrl">Web address</label><input id="qrUrl" class="tool-input" inputmode="url" placeholder="https://yourbusiness.co.za"></div>
+            <div data-for="whatsapp" hidden>
+               <div class="tool-field"><label for="qrWaNum">WhatsApp number</label><input id="qrWaNum" class="tool-input" inputmode="tel" placeholder="073 123 4567"><span class="hint">SA numbers are converted to international format automatically.</span></div>
+               <div class="tool-field"><label for="qrWaMsg">Pre-filled message (optional)</label><input id="qrWaMsg" class="tool-input" placeholder="Hi! I'd like a quote."></div>
+            </div>
+            <div data-for="wifi" hidden>
+               <div class="tool-field"><label for="qrSsid">Network name (SSID)</label><input id="qrSsid" class="tool-input" autocomplete="off"></div>
+               <div class="tool-field"><label for="qrWifiPw">Password</label><input id="qrWifiPw" class="tool-input" autocomplete="off"></div>
+               <div class="tool-field"><label for="qrWifiSec">Security</label><select id="qrWifiSec" class="tool-select"><option value="WPA" selected>WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">None (open)</option></select></div>
+            </div>
+            <div data-for="tel" class="tool-field" hidden><label for="qrTel">Phone number</label><input id="qrTel" class="tool-input" inputmode="tel" placeholder="073 123 4567"></div>
+            <div data-for="text" class="tool-field" hidden><label for="qrText">Text</label><textarea id="qrText" class="tool-textarea" rows="4"></textarea></div>
+            <div class="tool-row">
+               <div class="tool-field"><label for="qrFg">Colour</label><input id="qrFg" type="color" value="#1f1a2b" class="tool-input" style="height:4.8rem;padding:0.4rem"></div>
+               <div class="tool-field"><label for="qrEcc">Error correction</label><select id="qrEcc" class="tool-select"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">High</option><option value="H">Max (for logos/print)</option></select></div>
+            </div>
+         </div>
+         <div>
+            <div class="qr-preview" id="qrPreview" aria-live="polite"><p style="color:#666;font-size:1.5rem">Your QR code appears here.</p></div>
+            <p style="margin-top:1.4rem;display:flex;gap:1rem;flex-wrap:wrap">
+               <button type="button" class="tool-btn" id="qrPng" disabled><i class="fas fa-download" aria-hidden="true"></i> PNG</button>
+               <button type="button" class="tool-btn ghost" id="qrSvg" disabled><i class="fas fa-download" aria-hidden="true"></i> SVG (print)</button>
+            </p>
+            <p class="tool-note" id="qrPayload" style="word-break:break-all"></p>
+         </div>
+      </section>
+
+      <article class="tool-article">
+         <h2>Ideas for small businesses</h2>
+         <ul>
+            <li>A <strong>WhatsApp QR</strong> on your counter, delivery bags and business cards so customers can message you in one scan.</li>
+            <li>A <strong>Wi-Fi QR</strong> for your salon, guesthouse or coffee shop so you never have to spell out the password.</li>
+            <li>A <strong>website QR</strong> on flyers and posters linking to your menu, price list or booking page.</li>
+         </ul>
+         <p>Always test a printed QR code with two or three different phones before printing in bulk. Need a website for that QR code to point to? <a href="/web-development">We build fast sites from R2,500</a>.</p>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

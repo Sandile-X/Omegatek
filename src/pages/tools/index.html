@@ -1,0 +1,42 @@
+<!--meta
+{
+  "id": "tools",
+  "path": "/tools/",
+  "title": "Free Online Tech Tools for South Africans | Omegatek",
+  "ogTitle": "Free tech tools for South Africans — no sign-up, nothing uploaded",
+  "description": "Free browser tools built for South Africa: SA ID number checker, 15% VAT calculator, inverter & battery backup sizing, data bundle value, screen, keyboard and webcam tests and more.",
+  "css": ["tools"],
+  "pageType": "CollectionPage",
+  "bodyClass": "tools-body",
+  "breadcrumb": [["Free tools", "/tools/"]],
+  "priority": 1.0,
+  "faq": [
+    ["Are these tools really free?", "Yes. Every tool is free with no sign-up, no limits and no adverts in the way."],
+    ["Is my information uploaded anywhere?", "No. The tools run entirely in your browser. ID numbers, passwords, camera and microphone feeds never leave your device."],
+    ["Do the tools work on my phone?", "Yes. Every tool is built for mobile first and works on Android, iPhone, laptops and desktops. The keyboard tester is most useful with a physical keyboard."],
+    ["Can you add a tool I need?", "Yes — send us a WhatsApp message with the tool idea. We build new tools based on what South Africans ask for."]
+  ]
+}
+-->
+<div class="tools-page">
+   <header class="tools-hero">
+      <span class="eyebrow"><i class="fas fa-toolbox" aria-hidden="true"></i> Free tech tools</span>
+      <h1>Free tech tools built for South Africa</h1>
+      <p>Quick, private tools for everyday tech problems — check an ID number, work out VAT, size an inverter for load-shedding, test a screen before you buy. No sign-up. Nothing leaves your device.</p>
+      <div class="tools-badges">
+         <span><i class="fas fa-lock" aria-hidden="true"></i>Runs in your browser</span>
+         <span><i class="fas fa-bolt" aria-hidden="true"></i>Works on slow connections</span>
+         <span><i class="fas fa-flag" aria-hidden="true"></i>Made in Midrand</span>
+      </div>
+   </header>
+
+   <div class="tools-wrap">
+{{toolHub}}
+
+      <div class="tool-cta">
+         <p><strong>Need a tool that isn't here?</strong> Tell us what you keep googling — we build the most-requested ones next.</p>
+         <a class="tool-btn" href="https://wa.me/{{site.whatsapp}}?text=Hi%20Omegatek%2C%20please%20build%20a%20free%20tool%20for%3A%20" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> Suggest a tool</a>
+      </div>
+{{faq}}
+   </div>
+</div>

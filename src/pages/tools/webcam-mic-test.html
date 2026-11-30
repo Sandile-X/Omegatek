@@ -1,0 +1,73 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/webcam-mic-test",
+  "title": "Webcam & Microphone Test Online — Check Before Your Call | Omegatek",
+  "ogTitle": "Test your webcam and microphone before a Teams or Zoom call",
+  "description": "Check your webcam and microphone in the browser before a Teams, Zoom or Google Meet call. See your camera's resolution and frame rate, a live mic level meter and an instant playback test. Nothing is recorded or uploaded.",
+  "css": ["tools"],
+  "js": "tools/media-test",
+  "breadcrumb": [["Free tools", "/tools/"], ["Webcam & mic test", "/tools/webcam-mic-test"]],
+  "priority": 0.8,
+  "tool": { "name": "Webcam & Mic Test", "icon": "video", "category": "Test your device", "blurb": "Check camera, resolution and mic levels before a video call.", "order": 9 },
+  "faq": [
+    ["Why isn't my webcam showing anything?", "Check the browser permission prompt (the camera icon in the address bar), close other apps that might be using the camera (Teams, Zoom, WhatsApp desktop), and make sure any physical privacy shutter or the F-key camera switch on your laptop is open."],
+    ["My microphone shows no level — what should I check?", "Make sure the right microphone is selected in the drop-down, that the mic isn't muted in Windows/macOS sound settings, and that the browser has permission. On laptops, also check for a mic mute key."],
+    ["Is my video or audio recorded?", "No. Everything stays on your device. The 5-second playback test is stored only in your browser's memory and disappears when you leave the page."],
+    ["Why does my camera look blurry or dark?", "Most laptop cameras are 720p and struggle in low light. Face a window or lamp, wipe the lens, and check that the resolution shown here matches your camera's spec."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › Webcam &amp; mic test</nav>
+         <h1>Webcam &amp; microphone test</h1>
+         <p class="lead">Make sure your camera and mic work before a Teams, Zoom or Google Meet call — and see the real resolution your webcam delivers.</p>
+         <p class="tool-privacy"><i class="fas fa-lock" aria-hidden="true"></i> Private: nothing is recorded to a server or uploaded.</p>
+      </header>
+
+      <section class="tool-panel tool-cols" aria-label="Webcam and microphone test">
+         <div>
+            <div class="tool-stage" id="mtStage"><p style="font-size:1.5rem;padding:2rem;text-align:center">Press start and allow camera &amp; microphone access.</p></div>
+            <p style="margin-top:1.4rem;display:flex;gap:1rem;flex-wrap:wrap">
+               <button type="button" class="tool-btn" id="mtStart"><i class="fas fa-play" aria-hidden="true"></i> Start test</button>
+               <button type="button" class="tool-btn ghost" id="mtStop" disabled><i class="fas fa-stop" aria-hidden="true"></i> Stop</button>
+            </p>
+         </div>
+         <div>
+            <div class="tool-field">
+               <label for="mtCam">Camera</label>
+               <select id="mtCam" class="tool-select" disabled><option>Start the test to list cameras</option></select>
+            </div>
+            <div class="tool-field">
+               <label for="mtMic">Microphone</label>
+               <select id="mtMic" class="tool-select" disabled><option>Start the test to list microphones</option></select>
+            </div>
+            <p class="tool-label">Mic level — speak or clap</p>
+            <div class="tool-meter" aria-hidden="true"><span id="mtLevel"></span></div>
+            <dl class="tool-kv" style="margin-top:1.6rem" id="mtInfo">
+               <dt>Resolution</dt><dd id="mtRes">—</dd>
+               <dt>Frame rate</dt><dd id="mtFps">—</dd>
+               <dt>Mic status</dt><dd id="mtMicState">—</dd>
+            </dl>
+            <p style="margin-top:1.6rem"><button type="button" class="tool-btn small ghost" id="mtRecord" disabled><i class="fas fa-microphone" aria-hidden="true"></i> Record 5 s &amp; play back</button></p>
+            <audio id="mtPlayback" controls hidden style="width:100%;margin-top:1rem"></audio>
+            <p class="tool-note" id="mtError" role="alert"></p>
+         </div>
+      </section>
+
+      <article class="tool-article">
+         <h2>Better video calls in 4 steps</h2>
+         <ol>
+            <li>Face a light source — a window in front of you beats any webcam upgrade.</li>
+            <li>Put the camera at eye level (stack books under the laptop).</li>
+            <li>Use earphones to stop echo, and check your mic level peaks around the middle of the meter.</li>
+            <li>On slow or shared connections, switch off video for others and close background downloads.</li>
+         </ol>
+         <p>Webcam or microphone not detected at all? It may be a driver or hardware fault — <a href="/services">our laptop repair team can help</a>.</p>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

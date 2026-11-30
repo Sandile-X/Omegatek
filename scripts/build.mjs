@@ -138,6 +138,8 @@ async function buildIcons() {
     const used = new Set([...sources.matchAll(/\bfa-([a-z0-9-]+)\b/g)].map((m) => m[0]).filter((c) => !NON_ICON.has(c)));
     // Icons referenced through data-icon="name" (tools hub etc.)
     [...sources.matchAll(/data-icon="([a-z0-9-]+)"/g)].forEach((m) => used.add(`fa-${m[1]}`));
+    // Icons named in tool metadata ("icon": "id-card")
+    [...sources.matchAll(/"icon":\s*"([a-z0-9-]+)"/g)].forEach((m) => used.add(`fa-${m[1]}`));
 
     const styles = { solid: new Set(), regular: new Set(), brands: new Set() };
     const rules = [];
@@ -399,6 +401,37 @@ ${items}
 `;
 }
 
+/* ───────────────────────────── tools ─────────────────────────────── */
+
+function toolCardsHtml(tools) {
+    return `<div class="tool-grid">
+${tools.map(({ meta }) => `    <a class="tool-card" href="${meta.path}">
+        <span class="tool-card-icon"><i class="fas fa-${meta.tool.icon}" aria-hidden="true"></i></span>
+        <span class="tool-card-body"><strong>${escapeHtml(meta.tool.name)}</strong><span>${escapeHtml(meta.tool.blurb)}</span></span>
+    </a>`).join('\n')}
+</div>`;
+}
+
+function toolHubHtml(tools) {
+    const groups = [...new Set(tools.map((t) => t.meta.tool.category))];
+    return groups.map((group) => `<section class="tool-group" aria-labelledby="tg-${group.replace(/\W+/g, '-').toLowerCase()}">
+    <h2 id="tg-${group.replace(/\W+/g, '-').toLowerCase()}">${escapeHtml(group)}</h2>
+    ${toolCardsHtml(tools.filter((t) => t.meta.tool.category === group))}
+</section>`).join('\n');
+}
+
+function relatedToolsHtml(tools, page) {
+    if (!page.meta.tool) return '';
+    const sameGroup = tools.filter((t) => t !== page && t.meta.tool.category === page.meta.tool.category);
+    const others = tools.filter((t) => t !== page && !sameGroup.includes(t));
+    const picks = [...sameGroup, ...others].slice(0, 4);
+    return `<section class="tool-related" aria-labelledby="related-tools">
+    <h2 id="related-tools">More free tools</h2>
+    ${toolCardsHtml(picks)}
+    <p class="tool-related-more"><a href="/tools/">See all free tools <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+</section>`;
+}
+
 /* ───────────────────────────── pages ─────────────────────────────── */
 
 function organizationSchema() {
@@ -449,6 +482,15 @@ function schemaFor(meta) {
             })),
         });
     }
+    if (meta.tool) {
+        graph.push({
+            '@type': 'WebApplication', name: meta.tool.name, url: absoluteUrl(meta.path), description: meta.description,
+            applicationCategory: meta.tool.schemaCategory || 'UtilitiesApplication', operatingSystem: 'Any (runs in your browser)',
+            browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, inLanguage: site.lang,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'ZAR' },
+            publisher: { '@id': `${site.url}/#organization` },
+        });
+    }
     (meta.schema || []).forEach((s) => graph.push(s));
     if (meta.faq?.length) {
         graph.push({
@@ -491,7 +533,8 @@ function renderPage(page, layout, partials) {
     const scripts = [`<script type="module" src="${assetUrl('js/site.js')}"></script>`];
     if (meta.js) scripts.push(`<script type="module" src="${assetUrl(`js/pages/${meta.js}.js`)}"></script>`);
     const preload = (meta.preload || []).map((p) => `<link rel="preload" as="image" href="${p.href}"${p.type ? ` type="${p.type}"` : ''}${p.media ? ` media="${p.media}"` : ''} fetchpriority="high">`).join('\n');
-    const content = render(page.body, { site }) + faqHtml(meta.faq);
+    const body = render(page.body, { site });
+    const content = body.includes('{{faq}}') ? body.replace('{{faq}}', () => faqHtml(meta.faq)) : body + faqHtml(meta.faq);
     const vars = {
         id: meta.id || 'page',
         title: escapeHtml(meta.title),
@@ -575,10 +618,15 @@ async function main() {
     const posts = await loadPosts();
 
     const pages = walk('src/pages', '.html').map(parsePage);
+    const tools = pages.filter((p) => p.meta.tool).sort((a, b) => (a.meta.tool.order ?? 99) - (b.meta.tool.order ?? 99));
     pages.forEach((page) => {
         if (page.meta.id === 'blog') {
             page.body = page.body.replace('{{posts}}', () => blogListingHtml(posts));
         }
+        page.body = page.body
+            .replace('{{toolHub}}', () => toolHubHtml(tools))
+            .replace('{{featuredTools}}', () => toolCardsHtml(tools.filter((t) => t.meta.tool.featured)))
+            .replace('{{relatedTools}}', () => relatedToolsHtml(tools, page));
     });
     pages.push(...buildPostPages(posts));
 

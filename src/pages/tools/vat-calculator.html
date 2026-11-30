@@ -1,0 +1,78 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/vat-calculator",
+  "title": "VAT Calculator South Africa (15%) — Add or Remove VAT | Omegatek",
+  "ogTitle": "South African VAT calculator — add or remove 15% VAT",
+  "description": "Free South African VAT calculator: add 15% VAT to a price or extract VAT from a VAT-inclusive amount. Instant results in rand, plus a quick reference table.",
+  "css": ["tools"],
+  "js": "tools/vat",
+  "breadcrumb": [["Free tools", "/tools/"], ["VAT calculator", "/tools/vat-calculator"]],
+  "priority": 0.9,
+  "tool": { "name": "VAT Calculator (15%)", "icon": "percent", "category": "South African essentials", "blurb": "Add or remove 15% VAT from any rand amount, instantly.", "order": 2, "featured": true, "schemaCategory": "FinanceApplication" },
+  "faq": [
+    ["What is the VAT rate in South Africa?", "The standard VAT rate in South Africa is 15%, in force since 1 April 2018. If the rate changes, or you need to check an older invoice (14% before April 2018), type the rate you need into the calculator."],
+    ["How do I remove VAT from a price?", "Divide the VAT-inclusive price by 1.15 to get the amount excluding VAT. The VAT portion is the inclusive price minus that result — or the inclusive price × 15 ÷ 115."],
+    ["How do I add VAT to a price?", "Multiply the amount excluding VAT by 1.15. The VAT on its own is the amount × 0.15."],
+    ["When must a business register for VAT?", "Registration becomes compulsory once your taxable turnover passes the SARS threshold in any 12-month period, and you can register voluntarily above a lower threshold. The thresholds are reviewed in national budgets, so check the current figures on the SARS website before deciding."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › VAT calculator</nav>
+         <h1>VAT calculator for South Africa (15%)</h1>
+         <p class="lead">Add VAT to a price, or work out how much VAT is inside a VAT-inclusive amount. Results update as you type.</p>
+      </header>
+
+      <section class="tool-panel tool-cols" aria-label="VAT calculator">
+         <div>
+            <div class="tool-field">
+               <span class="tool-label" id="vatModeLabel">What do you have?</span>
+               <div class="tool-segment" id="vatMode" role="group" aria-labelledby="vatModeLabel">
+                  <button type="button" data-value="add" aria-pressed="true">Price excl. VAT</button>
+                  <button type="button" data-value="remove" aria-pressed="false">Price incl. VAT</button>
+               </div>
+            </div>
+            <div class="tool-field">
+               <label for="vatAmount">Amount (R)</label>
+               <input id="vatAmount" class="tool-input big" inputmode="decimal" autocomplete="off" placeholder="1 000.00">
+            </div>
+            <div class="tool-field">
+               <label for="vatRate">VAT rate (%)</label>
+               <input id="vatRate" class="tool-input" inputmode="decimal" value="15">
+               <span class="hint">South Africa's standard rate is 15%.</span>
+            </div>
+         </div>
+         <div class="tool-result" id="vatResult" aria-live="polite">
+            <div class="tool-big-label">Total incl. VAT</div>
+            <div class="tool-big-number" id="vatTotal">R 0,00</div>
+            <dl class="tool-kv" style="margin-top:1.6rem">
+               <dt>Excl. VAT</dt><dd id="vatExcl">—</dd>
+               <dt>VAT</dt><dd id="vatOnly">—</dd>
+               <dt>Incl. VAT</dt><dd id="vatIncl">—</dd>
+            </dl>
+            <p style="margin-top:1.6rem"><button type="button" class="tool-btn small ghost" id="vatCopy"><i class="fas fa-copy" aria-hidden="true"></i> Copy breakdown</button></p>
+         </div>
+      </section>
+
+      <article class="tool-article">
+         <h2>The VAT formulas</h2>
+         <ul>
+            <li><strong>Add VAT:</strong> incl. = excl. × 1.15, and VAT = excl. × 0.15</li>
+            <li><strong>Remove VAT:</strong> excl. = incl. ÷ 1.15, and VAT = incl. × 15 ÷ 115</li>
+         </ul>
+         <p>A common mistake is taking 15% off a VAT-inclusive price. That under-states the original amount: R1 150 incl. VAT is R1 000 excl. VAT, not R977.50.</p>
+         <h2>Quick reference (15%)</h2>
+         <div class="tool-table-wrap">
+            <table class="tool-table">
+               <thead><tr><th>Excl. VAT</th><th>VAT</th><th>Incl. VAT</th></tr></thead>
+               <tbody id="vatTable"></tbody>
+            </table>
+         </div>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>

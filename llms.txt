@@ -4,6 +4,21 @@
 
 Contact: sales@omegateksolutions.co.za · 073 653 8207 · WhatsApp +27736538207
 
+## Free tools
+
+- [Which data bundle is cheapest? Compare cost per GB](https://omegateksolutions.co.za/tools/data-bundle-calculator): Compare mobile data bundles by real cost per GB in rand. Enter the price, size and validity of any Vodacom, MTN, Telkom, Cell C or Rain deal to see which gives the most data for your money.
+- [Free dead pixel test — check any screen in 30 seconds](https://omegateksolutions.co.za/tools/dead-pixel-test): Full-screen colour test to find dead pixels, stuck pixels, backlight bleed and screen burn-in on phones, laptops, monitors and TVs. Use it before buying second-hand or after a screen repair.
+- [Free device health check — see what your browser can tell about your device](https://omegateksolutions.co.za/tools/device-health-check): Run a quick health check on your phone, tablet or laptop: battery level and charging, memory, processor cores, screen resolution and network type — straight from your browser.
+- [How long will this download take on my fibre or LTE line?](https://omegateksolutions.co.za/tools/download-time-calculator): Calculate how long a game, movie, backup or update takes to download or upload on 10, 25, 50, 100 Mbps or faster fibre, LTE and 5G connections. Free and instant.
+- [How much does each appliance cost to run? Free calculator](https://omegateksolutions.co.za/tools/electricity-cost-calculator): See what each appliance costs to run per day and per month in rand. Enter your Eskom or municipal tariff (R/kWh) and find out where your prepaid electricity is really going.
+- [Free tech tools for South Africans — no sign-up, nothing uploaded](https://omegateksolutions.co.za/tools/): Free browser tools built for South Africa: SA ID number checker, 15% VAT calculator, inverter & battery backup sizing, data bundle value, screen, keyboard and webcam tests and more.
+- [What size inverter and battery do I need? Free calculator](https://omegateksolutions.co.za/tools/inverter-battery-calculator): Work out the inverter size (VA/kW) and battery capacity (kWh and Ah) you need to keep your fridge, Wi-Fi, TV and lights running through load-shedding or outages. Free South African calculator.
+- [Online keyboard tester — find dead or sticky keys](https://omegateksolutions.co.za/tools/keyboard-tester): Test every key on a laptop or desktop keyboard in your browser. Keys light up when pressed and turn green once tested — find dead, sticky or double-typing keys in seconds.
+- [Generate a strong password — created on your device, never sent anywhere](https://omegateksolutions.co.za/tools/password-generator): Create strong random passwords or easy-to-type passphrases with a live strength estimate. Generated on your device with secure randomness — nothing is stored or sent.
+- [Free QR code generator — no sign-up, no expiry](https://omegateksolutions.co.za/tools/qr-code-generator): Make free QR codes for websites, WhatsApp chats, Wi-Fi logins, phone numbers and plain text. Download as PNG or SVG for print. No sign-up, no watermark, and the codes never expire.
+- [South African ID number checker — validate & decode instantly](https://omegateksolutions.co.za/tools/sa-id-number-validator): Check if a South African ID number is valid and see the date of birth, age, gender and citizenship it encodes. Free, instant and private — the number never leaves your device.
+- [South African VAT calculator — add or remove 15% VAT](https://omegateksolutions.co.za/tools/vat-calculator): Free South African VAT calculator: add 15% VAT to a price or extract VAT from a VAT-inclusive amount. Instant results in rand, plus a quick reference table.
+- [Test your webcam and microphone before a Teams or Zoom call](https://omegateksolutions.co.za/tools/webcam-mic-test): Check your webcam and microphone in the browser before a Teams, Zoom or Google Meet call. See your camera's resolution and frame rate, a live mic level meter and an instant playback test. Nothing is recorded or uploaded.
 
 ## Guides
 

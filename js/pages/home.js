@@ -308,7 +308,9 @@ function initFrameSequence() {
 
             cards.forEach((card) => card.classList.remove('visible'));
             cta.classList.remove('visible');
-        }, { threshold: 0 });
+            // Only active while the section spans the top of the viewport, so the
+            // fixed overlay never covers content that sits just above it.
+        }, { threshold: 0, rootMargin: '0px 0px -100% 0px' });
 
         observer.observe(section);
     }

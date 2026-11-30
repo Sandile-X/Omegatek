@@ -1,0 +1,62 @@
+<!--meta
+{
+  "id": "tool",
+  "path": "/tools/sa-id-number-validator",
+  "title": "SA ID Number Validator & Decoder (Free, Private) | Omegatek",
+  "ogTitle": "South African ID number checker — validate & decode instantly",
+  "description": "Check if a South African ID number is valid and see the date of birth, age, gender and citizenship it encodes. Free, instant and private — the number never leaves your device.",
+  "css": ["tools"],
+  "js": "tools/sa-id",
+  "breadcrumb": [["Free tools", "/tools/"], ["SA ID number validator", "/tools/sa-id-number-validator"]],
+  "priority": 0.9,
+  "tool": { "name": "SA ID Number Validator", "icon": "id-card", "category": "South African essentials", "blurb": "Check a 13-digit ID and decode birth date, age, gender and citizenship.", "order": 1, "featured": true },
+  "faq": [
+    ["How do I know if a South African ID number is valid?", "A valid SA ID number has 13 digits, a real date of birth in the first six digits, a citizenship digit of 0, 1 or 2, and a last digit that matches the Luhn checksum of the first twelve. This tool checks all four."],
+    ["What does each part of an SA ID number mean?", "YYMMDD is the date of birth, the next four digits (SSSS) give gender — 0000–4999 is female and 5000–9999 is male — the 11th digit is citizenship (0 = SA citizen, 1 = permanent resident, 2 = refugee), the 12th is a legacy digit (usually 8) and the 13th is a check digit."],
+    ["Does a valid result prove the ID belongs to a real person?", "No. It only proves the number is correctly formed. To confirm identity you need Home Affairs (DHA) verification or a registered credit bureau service."],
+    ["Is it safe to type my ID number here?", "Yes. The check happens with JavaScript in your browser. Nothing is sent to a server, saved or logged."]
+  ]
+}
+-->
+<div class="tools-page">
+   <div class="tools-wrap">
+      <header class="tool-head">
+         <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free tools</a> › SA ID number validator</nav>
+         <h1>South African ID number validator &amp; decoder</h1>
+         <p class="lead">Type a 13-digit SA ID number to check that it's valid and see the birth date, age, gender and citizenship status it contains.</p>
+         <p class="tool-privacy"><i class="fas fa-lock" aria-hidden="true"></i> Private: the number is checked on your device and never uploaded.</p>
+      </header>
+
+      <section class="tool-panel tool-cols" aria-label="ID number checker">
+         <div>
+            <div class="tool-field">
+               <label for="idInput">ID number</label>
+               <input id="idInput" class="tool-input big" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="e.g. 9202204720083" spellcheck="false">
+               <span class="hint">13 digits. Spaces are ignored.</span>
+            </div>
+            <button type="button" class="tool-btn ghost small" id="idSample"><i class="fas fa-shuffle" aria-hidden="true"></i> Try a sample number</button>
+         </div>
+         <div class="tool-result" id="idResult" aria-live="polite">
+            <p class="tool-note">Results appear here as you type.</p>
+         </div>
+      </section>
+
+      <article class="tool-article">
+         <h2>How a South African ID number works</h2>
+         <p>Every green ID book and smart ID card carries a 13-digit number in the format <code>YYMMDD SSSS C A Z</code>:</p>
+         <ul>
+            <li><strong>YYMMDD</strong> — date of birth (year, month, day).</li>
+            <li><strong>SSSS</strong> — a sequence number that also records gender: 0000–4999 for females, 5000–9999 for males.</li>
+            <li><strong>C</strong> — citizenship: 0 for South African citizens, 1 for permanent residents, 2 for refugees.</li>
+            <li><strong>A</strong> — a legacy digit, usually 8 on modern IDs (older numbers may show 9). It carries no meaning today.</li>
+            <li><strong>Z</strong> — a check digit calculated from the other twelve digits with the Luhn algorithm, which catches most typing mistakes.</li>
+         </ul>
+         <h2>When this check is useful</h2>
+         <p>Use it to catch typos before submitting forms — SASSA, NSFAS, bank and FICA applications, payroll, school registrations, rental applications or sign-up forms you are building. If a form keeps rejecting an ID number, this tool shows you exactly which part is wrong.</p>
+         <h3>For developers</h3>
+         <p>Validating ID numbers in your own app? Check length and digits, parse the date (watch the century: <code>00–25</code> is most likely 2000s), check the citizenship digit and run the Luhn checksum. Need it built into your system? <a href="/web-development">We build that</a>.</p>
+      </article>
+{{faq}}
+{{relatedTools}}
+   </div>
+</div>
