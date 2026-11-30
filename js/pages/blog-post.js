@@ -1,5 +1,5 @@
 import { fetchBlogPostBySlug } from '../api.js';
-import { bindNewsletterForm, initUi } from '../ui.js';
+import { bindNewsletterForm } from '../ui.js';
 import { initAos, initBackToTop, initSiteChrome, onReady } from '../site-shell.js';
 import DOMPurify from 'https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.es.mjs';
 import { escapeHtml } from '../utils.js';
@@ -109,7 +109,6 @@ async function loadPost() {
 }
 
 async function bootstrapBlogPostPage() {
-    await initUi();
     initSiteChrome();
     initAos({ duration: 1000 });
     initBackToTop();

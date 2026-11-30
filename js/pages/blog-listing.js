@@ -1,5 +1,5 @@
 import { fetchPublishedBlogPosts } from '../api.js';
-import { bindNewsletterForm, initUi } from '../ui.js';
+import { bindNewsletterForm } from '../ui.js';
 import { initAos, initBackToTop, initSiteChrome, onReady } from '../site-shell.js';
 import { escapeHtml } from '../utils.js';
 
@@ -214,7 +214,6 @@ function initBlogFilters() {
 }
 
 async function bootstrapBlogListingPage() {
-    await initUi();
     initSiteChrome();
     initAos();
     initBackToTop();

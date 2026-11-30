@@ -18,7 +18,6 @@ $csrfToken = csrf_token();
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="icon" type="image/png" href="../images2/favicon.png">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <link rel="stylesheet" href="css/dashboard.css">
@@ -54,14 +53,6 @@ $csrfToken = csrf_token();
     <p class="sidebar-label">Overview</p>
     <div class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
         <i class="fas fa-th-large"></i><span>Dashboard</span>
-    </div>
-
-    <p class="sidebar-label">Store</p>
-    <div class="nav-item" data-tab="orders" onclick="switchTab('orders')">
-        <i class="fas fa-shopping-cart"></i><span>Orders</span>
-    </div>
-    <div class="nav-item" data-tab="products" onclick="switchTab('products')">
-        <i class="fas fa-box"></i><span>Products</span>
     </div>
 
     <p class="sidebar-label">Repairs</p>
@@ -114,18 +105,6 @@ $csrfToken = csrf_token();
 
         <!-- Stat Cards — each clickable → goes to its section -->
         <div class="stats-grid">
-            <div class="stat-card" data-accent="purple" onclick="switchTab('orders')">
-                <div class="stat-icon purple"><i class="fas fa-shopping-cart"></i></div>
-                <div class="stat-label">Total Orders</div>
-                <div class="stat-value" id="totalOrders">0</div>
-                <div class="stat-trend up" id="ordersTrend"><i class="fas fa-arrow-up"></i> <span>--</span></div>
-            </div>
-            <div class="stat-card" data-accent="orange" onclick="switchTab('products')">
-                <div class="stat-icon orange"><i class="fas fa-box"></i></div>
-                <div class="stat-label">Total Products</div>
-                <div class="stat-value" id="totalProducts">0</div>
-                <div class="stat-trend neutral" id="productsTrend"><i class="fas fa-database"></i> <span>Catalog</span></div>
-            </div>
             <div class="stat-card" data-accent="blue" onclick="switchTab('blog')">
                 <div class="stat-icon blue"><i class="fas fa-blog"></i></div>
                 <div class="stat-label">Blog Posts</div>
@@ -153,17 +132,11 @@ $csrfToken = csrf_token();
         </div>
 
         <!-- Charts Row -->
-        <div class="dashboard-grid-2" style="margin-bottom:24px">
+        <div style="margin-bottom:24px">
             <div class="card">
                 <div class="card-title"><i class="fas fa-chart-line"></i> Subscriber Growth (Last 30 days)</div>
                 <div style="position:relative;height:220px">
                     <canvas id="subsChart"></canvas>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-title"><i class="fas fa-chart-bar"></i> Orders by Status</div>
-                <div style="position:relative;height:220px">
-                    <canvas id="ordersChart"></canvas>
                 </div>
             </div>
         </div>
@@ -175,17 +148,9 @@ $csrfToken = csrf_token();
                 <div id="saMap" style="height:340px;border-radius:0 0 var(--radius) var(--radius)"></div>
             </div>
             <div class="card">
-                <div class="card-title"><i class="fas fa-clock"></i> Recent Orders</div>
-                <div id="recentOrders" class="space-y-3" style="max-height:300px;overflow-y:auto">
-                    <p class="text-gray-500 text-sm">No orders yet</p>
-                </div>
-                <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px">
+                <div>
                     <div class="card-title" style="margin-bottom:10px"><i class="fas fa-heartbeat"></i> System Status</div>
                     <div class="space-y-2">
-                        <div class="status-row">
-                            <span class="font-medium text-gray-700 text-sm">Store Status</span>
-                            <span class="badge badge-success">Active</span>
-                        </div>
                         <div class="status-row">
                             <span class="font-medium text-gray-700 text-sm">System Health</span>
                             <span class="text-green-600 text-sm"><i class="fas fa-check-circle"></i> Good</span>
@@ -219,151 +184,6 @@ $csrfToken = csrf_token();
 
         <div id="jobsContainer" class="space-y-3">
             <div class="card text-gray-500">Loading repair jobs&hellip;</div>
-        </div>
-    </section>
-
-    <!-- ─── ORDERS ────────────────────────────────────── -->
-    <section id="orders" class="content-section">
-        <div class="section-header">
-            <div>
-                <h1 class="page-title">Orders Management</h1>
-                <p class="page-subtitle">View and manage customer orders</p>
-            </div>
-            <button onclick="location.href='pages/orders-admin.html'" class="btn-primary">
-                <i class="fas fa-external-link-alt"></i> Full View
-            </button>
-        </div>
-        <div class="card">
-            <p class="text-gray-600">Loading orders...</p>
-        </div>
-    </section>
-
-    <!-- ─── PRODUCTS ──────────────────────────────────── -->
-    <section id="products" class="content-section">
-        <div class="section-header">
-            <div>
-                <h1 class="page-title">Store Management</h1>
-                <p class="page-subtitle">Manage your product catalog</p>
-            </div>
-            <button onclick="showAddProductModal()" class="btn-primary">
-                <i class="fas fa-plus"></i> Add Product
-            </button>
-        </div>
-
-        <!-- Sub-tabs -->
-        <div class="flex gap-0 mb-5 border-b border-gray-200">
-            <button id="storeTab-products" onclick="switchStoreTab('products')" class="store-tab store-tab-active">
-                <i class="fas fa-th-large mr-2"></i>Products
-            </button>
-            <button id="storeTab-import" onclick="switchStoreTab('import')" class="store-tab">
-                <i class="fas fa-file-upload mr-2"></i>Import CSV / XLSX
-            </button>
-            <button id="storeTab-images" onclick="switchStoreTab('images')" class="store-tab">
-                <i class="fas fa-images mr-2"></i>Bulk Upload Images
-            </button>
-        </div>
-
-        <!-- Products Grid Panel -->
-        <div id="storePanel-products">
-            <div id="productsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="card"><p class="text-gray-600">Loading products...</p></div>
-            </div>
-        </div>
-
-        <!-- Import Panel -->
-        <div id="storePanel-import" class="hidden">
-            <p class="text-sm text-gray-500 mb-4">Upload your CSV/XLSX pricelist, or sync directly from Google Sheets. Rows are auto-filled (blank Name/Model inherits from the row above). Edit before pushing.</p>
-
-            <!-- ── Google Sheets Sync ──────────────────────────── -->
-            <div class="mb-5 p-4 rounded-xl border border-green-200 bg-green-50">
-                <h4 class="font-bold text-gray-800 mb-1 flex items-center gap-2 text-sm">
-                    <i class="fas fa-table text-green-600"></i> Sync from Google Sheets
-                </h4>
-                <p class="text-xs text-gray-500 mb-3">Make sure the sheet is shared as <strong>Anyone with the link → Viewer</strong>, then paste the CSV export URL below.</p>
-                <div class="flex gap-2">
-                    <input id="sheetsUrl" type="url" value="https://docs.google.com/spreadsheets/d/1K5VWvTwiXh1mlHx8Dv_oVTwDscsZil-C/edit?usp=sharing"
-                        placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv"
-                        class="flex-1 px-3 py-2 text-xs border border-gray-300 rounded-lg outline-none focus:border-green-400 font-mono">
-                    <button onclick="_syncFromGoogleSheets()" id="sheetsSyncBtn" class="btn-primary px-4 py-2 text-sm whitespace-nowrap flex items-center gap-2">
-                        <i class="fas fa-sync"></i> Fetch &amp; Preview
-                    </button>
-                </div>
-                <div id="sheetsStatus" class="hidden mt-2 text-xs text-red-600 font-medium"></div>
-            </div>
-
-            <div class="flex items-center gap-3 mb-5 text-xs text-gray-400">
-                <div class="flex-1 border-t border-gray-200"></div>
-                <span>or upload a file</span>
-                <div class="flex-1 border-t border-gray-200"></div>
-            </div>
-
-            <div id="importDropZone" class="import-drop-zone" onclick="document.getElementById('importFileInput').click()" ondragover="_importDragOver(event)" ondragleave="_importDragLeave(event)" ondrop="_importDrop(event)">
-                <i class="fas fa-cloud-upload-alt text-5xl text-purple-400 mb-3"></i>
-                <p class="font-semibold text-gray-700 text-lg">Drop your Astrum CSV or XLSX here</p>
-                <p class="text-sm text-gray-400 mt-1">or click to browse files</p>
-                <p class="text-xs text-gray-400 mt-2">Supported: .csv &nbsp;&bull;&nbsp; .xlsx &nbsp;&bull;&nbsp; .xls</p>
-                <input type="file" id="importFileInput" accept=".csv,.xlsx,.xls" class="hidden" onchange="_importFileSelected(event)">
-            </div>
-            <div id="importStatus" class="hidden mt-4 p-3 rounded-lg bg-purple-50 border border-purple-200 text-sm text-purple-700 flex items-center gap-2">
-                <i class="fas fa-spinner fa-spin"></i>
-                <span id="importStatusText">Parsing&hellip;</span>
-            </div>
-            <div id="importPreviewWrap" class="hidden mt-5">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <div>
-                        <span class="font-bold text-gray-800 text-lg" id="importRowCount">0</span>
-                        <span class="text-sm text-gray-500 ml-1">product rows ready</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <select id="importBulkCategory" class="px-3 py-1.5 text-sm border border-gray-300 rounded-lg outline-none">
-                            <option value="">-- Bulk set category --</option>
-                            <option>Wearables</option><option>Networking</option><option>Laptop Bags</option>
-                            <option>Accessories</option><option>Camera</option><option>Lighting</option>
-                            <option>TV Mounts</option><option>Mobile Holders</option>
-                            <option>Cable Management</option><option>Cleaning Kits</option>
-                        </select>
-                        <button onclick="_applyBulkCategory()" class="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-lg">Apply to All</button>
-                        <button onclick="_pushImportToSupabase()" id="importPushBtn" class="btn-primary px-5 py-1.5 text-sm">
-                            <i class="fas fa-database mr-2"></i>Push to Supabase
-                        </button>
-                    </div>
-                </div>
-                <div class="import-table-wrap">
-                    <table class="import-table">
-                        <thead>
-                            <tr>
-                                <th>Part No</th><th>Model No</th><th>Name</th>
-                                <th>Colour</th><th>Cost&nbsp;R</th><th>SRP&nbsp;R</th>
-                                <th>Warranty</th><th>New?</th><th>Category</th>
-                                <th>Supplier</th><th>Stock</th><th>&times;</th>
-                            </tr>
-                        </thead>
-                        <tbody id="importPreviewBody"></tbody>
-                    </table>
-                </div>
-                <div id="importResult" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
-            </div>
-        </div>
-
-        <!-- Images Bulk Upload Panel -->
-        <div id="storePanel-images" class="hidden">
-            <div class="mb-4">
-                <h3 class="font-bold text-gray-800 text-lg mb-1">Bulk Image Upload</h3>
-                <p class="text-sm text-gray-500">Name your image files after their <strong>Part No</strong> (e.g. <code class="bg-gray-100 px-1 rounded">A61531-B.jpg</code>). Drop as many as you like — they auto-match and upload to Supabase Storage, then update the product's image URL.</p>
-            </div>
-            <div id="imgDropZone" class="import-drop-zone" onclick="document.getElementById('imgFileInput').click()" ondragover="_imgDragOver(event)" ondragleave="_imgDragLeave(event)" ondrop="_imgDrop(event)">
-                <i class="fas fa-photo-video text-5xl text-pink-400 mb-3"></i>
-                <p class="font-semibold text-gray-700 text-lg">Drop product images here</p>
-                <p class="text-sm text-gray-400 mt-1">or click to browse &mdash; select multiple files at once</p>
-                <p class="text-xs text-gray-400 mt-2">JPG &bull; PNG &bull; WEBP &bull; AVIF &bull; GIF &mdash; filename = Part No</p>
-                <input type="file" id="imgFileInput" accept="image/*" multiple class="hidden" onchange="_imgFilesSelected(event)">
-            </div>
-            <div class="mt-3 p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-start gap-2">
-                <i class="fas fa-info-circle mt-0.5 shrink-0"></i>
-                <span>Images are uploaded to the <strong>product-images</strong> Supabase Storage bucket. Make sure it exists and is set to <strong>Public</strong> in Supabase &rarr; Storage.</span>
-            </div>
-            <div id="imgUploadList" class="hidden mt-5 space-y-2"></div>
-            <div id="imgUploadSummary" class="hidden mt-3 p-3 rounded-lg text-sm font-medium"></div>
         </div>
     </section>
 
@@ -512,7 +332,7 @@ $csrfToken = csrf_token();
                     <button class="ai-qa-btn" onclick="runAIAction('analyze_orders')">
                         <i class="fas fa-chart-bar text-purple-500" style="font-size:.8rem"></i>
                         <div>
-                            <p class="font-semibold text-gray-700 text-xs leading-tight">Analyse Orders</p>
+                            <p class="font-semibold text-gray-700 text-xs leading-tight">Analyse Repair Jobs</p>
                             <p class="text-xs text-gray-400" style="font-size:.68rem">Priorities &amp; tasks</p>
                         </div>
                     </button>
@@ -581,7 +401,7 @@ $csrfToken = csrf_token();
                 <div class="ai-input-bar">
                     <div class="input-row">
                         <textarea id="aiManualCommand" rows="1"
-                            placeholder="Ask anything about your business &mdash; orders, blog posts, newsletters, customer insights&hellip;"
+                            placeholder="Ask anything about your business &mdash; repair jobs, blog posts, newsletters, customer insights&hellip;"
                             onkeydown="handleAIInputKey(event)"
                             oninput="autoResizeTextarea(this)"></textarea>
                         <button onclick="sendManualAICommand()" id="aiSendBtn" class="send-btn">
@@ -599,93 +419,6 @@ $csrfToken = csrf_token();
 <!-- ═══════════════════════════════════════════════════════ -->
 <!--  MODALS                                                -->
 <!-- ═══════════════════════════════════════════════════════ -->
-
-<!-- Add / Edit Product Modal -->
-<div id="addProductModal" class="modal">
-    <div class="modal-content" style="max-width:700px">
-        <div class="flex items-center justify-between mb-4">
-            <h2 id="productModalTitle" class="text-2xl font-bold text-gray-800">Add Product</h2>
-            <button onclick="closeModal('addProductModal')" class="text-gray-500 hover:text-gray-700 text-2xl"><i class="fas fa-times"></i></button>
-        </div>
-        <form onsubmit="handleAddProduct(event)" class="space-y-3">
-            <input type="hidden" id="productEditPartNo">
-            <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Part No <span class="text-red-500">*</span></label>
-                    <input type="text" id="productPartNo" required placeholder="e.g. A61531-B" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Model No</label>
-                    <input type="text" id="productModelNo" placeholder="e.g. MT310" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-                </div>
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Product Name <span class="text-red-500">*</span></label>
-                <input type="text" id="productName" required placeholder="Smart Watch BT Calling..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                <textarea id="productDescription" rows="2" placeholder="Full product specifications..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm"></textarea>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Colour / Variant</label>
-                    <input type="text" id="productColor" placeholder="Black, Blue, Silver..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
-                    <select id="productCategory" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-                        <option value="">-- Select --</option>
-                        <option>Wearables</option><option>Networking</option><option>Laptop Bags</option>
-                        <option>Accessories</option><option>Camera</option><option>Lighting</option>
-                        <option>TV Mounts</option><option>Mobile Holders</option>
-                        <option>Cable Management</option><option>Cleaning Kits</option>
-                    </select>
-                </div>
-            </div>
-            <div class="grid grid-cols-3 gap-3">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Cost Price (R)</label>
-                    <input type="number" id="productCostPrice" step="0.01" min="0" placeholder="0.00" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Sell Price / SRP (R) <span class="text-red-500">*</span></label>
-                    <input type="number" id="productPrice" required step="0.01" min="0" placeholder="0.00" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Stock</label>
-                    <input type="number" id="productStock" min="0" placeholder="0" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-                </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Warranty</label>
-                    <input type="text" id="productWarranty" placeholder="12 Months" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Supplier</label>
-                    <input type="text" id="productSupplier" value="Astrum" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-                </div>
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
-                <input type="text" id="productImageUrl" placeholder="https://..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none text-sm">
-            </div>
-            <div class="flex items-center gap-6 py-1">
-                <label class="flex items-center gap-2 text-sm cursor-pointer">
-                    <input type="checkbox" id="productIsNew" class="rounded"> Mark as New Arrival
-                </label>
-                <label class="flex items-center gap-2 text-sm cursor-pointer">
-                    <input type="checkbox" id="productFeatured" class="rounded"> Featured
-                </label>
-            </div>
-            <div class="flex gap-3 pt-1">
-                <button type="button" onclick="closeModal('addProductModal')" class="px-4 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50">Cancel</button>
-                <button type="submit" id="productSubmitBtn" class="flex-1 btn-primary py-2">Save Product</button>
-            </div>
-        </form>
-    </div>
-</div>
 
 <!-- Add Blog Post Modal -->
 <div id="addBlogModal" class="modal">
@@ -874,8 +607,6 @@ $csrfToken = csrf_token();
 <script src="js/blog.js"></script>
 <script src="js/newsletter.js"></script>
 <script src="js/jobs.js"></script>
-<script src="js/products.js"></script>
-<script src="js/orders.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/app.js"></script>
 <script src="js/dashboard-analytics.js"></script>

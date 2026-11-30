@@ -7,7 +7,6 @@ module.exports = {
     './admin/**/*.html',
     './admin/**/*.php',
     './apps/**/*.html',
-    './payfast/**/*.php',
     './js/**/*.js',
     './admin/**/*.js'
   ],

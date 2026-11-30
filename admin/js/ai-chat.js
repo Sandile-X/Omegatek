@@ -306,7 +306,7 @@ async function callAI(userMessage, systemPrompt) {
 // Quick-action prompts
 const _AI_PROMPTS = {
     analyze_orders:
-        'Analyse the current state of orders and repair tasks at Omegatek Solutions. Identify priorities, flag anything overdue, and give 3-5 clear action items. Be concise.',
+        'Analyse the current state of repair jobs and open tasks at Omegatek Solutions. Identify priorities, flag anything overdue, and give 3-5 clear action items. Be concise.',
     analyze_customers:
         'Analyse the Omegatek Solutions customer base. Identify VIP customers worth nurturing, re-engagement opportunities, and loyalty patterns. Give 3-5 actionable insights.',
     send_reminders:
@@ -315,7 +315,7 @@ const _AI_PROMPTS = {
 
 function runAIAction(action) {
     const labels = {
-        analyze_orders:    'Analyse outstanding orders and tasks',
+        analyze_orders:    'Analyse outstanding repair jobs and tasks',
         analyze_customers: 'Show customer insights and VIP opportunities',
         send_reminders:    'Show overdue items that need follow-up'
     };
@@ -440,7 +440,7 @@ async function runFullAutomation() {
     addSystemMessage('\ud83d\ude80 Full automation sequence started');
     setAIStatus('Automating\u2026', 'busy');
     const steps = [
-        { action: 'analyze_orders',    label: 'Step 1/3 \u2014 Analysing orders & tasks\u2026' },
+        { action: 'analyze_orders',    label: 'Step 1/3 \u2014 Analysing repair jobs & tasks\u2026' },
         { action: 'send_reminders',    label: 'Step 2/3 \u2014 Scanning for overdue items\u2026' },
         { action: 'analyze_customers', label: 'Step 3/3 \u2014 Analysing customer patterns\u2026' },
     ];

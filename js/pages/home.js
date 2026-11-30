@@ -1,4 +1,4 @@
-import { bindNewsletterForm, initUi } from '../ui.js';
+import { bindNewsletterForm } from '../ui.js';
 import {
     initAos,
     initBackToTop,
@@ -362,7 +362,6 @@ function initGlassCards() {
 }
 
 async function bootstrapHomePage() {
-    await initUi();
     initSiteChrome();
     initAos();
     bindNewsletterForm();

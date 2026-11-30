@@ -115,58 +115,6 @@
         } catch (err) { console.error('Subs chart error:', err); }
     }
 
-    // ── Orders by Status Chart ────────────────────────────
-    let ordersChartInst = null;
-    async function renderOrdersChart() {
-        const canvas = document.getElementById('ordersChart');
-        if (!canvas || typeof Chart === 'undefined') return;
-
-        try {
-            const { data: orders } = await _sb
-                .from('orders')
-                .select('status');
-
-            const counts = {};
-            (orders || []).forEach(o => {
-                const s = o.status || 'unknown';
-                counts[s] = (counts[s] || 0) + 1;
-            });
-
-            const labels = Object.keys(counts);
-            const values = Object.values(counts);
-            const colors = labels.map(l => {
-                const map = { pending: '#f59e0b', confirmed: '#3b82f6', shipped: '#8b5cf6', delivered: '#22c55e', cancelled: '#ef4444' };
-                return map[l] || '#94a3b8';
-            });
-
-            if (ordersChartInst) ordersChartInst.destroy();
-            ordersChartInst = new Chart(canvas, {
-                type: 'doughnut',
-                data: {
-                    labels: labels.map(l => l.charAt(0).toUpperCase() + l.slice(1)),
-                    datasets: [{
-                        data: values,
-                        backgroundColor: colors,
-                        borderWidth: 2,
-                        borderColor: '#fff',
-                        hoverOffset: 6,
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '60%',
-                    plugins: {
-                        legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14, font: { size: 11 } } }
-                    }
-                }
-            });
-
-            // Animate orders count
-            animateValue(document.getElementById('totalOrders'), (orders || []).length, 800);
-        } catch (err) { console.error('Orders chart error:', err); }
-    }
-
     // ── South Africa Subscriber Map (live geo only — no dummy data) ────
     let saMapInst = null;
     let mapMarkers = [];
@@ -370,7 +318,6 @@
 
         renderSAMap();
         renderSubsChart();
-        renderOrdersChart();
         updateGalleryCount();
         startRealtimeSubscribers();   // ← live real-time listener
     }

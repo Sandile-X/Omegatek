@@ -1,4 +1,4 @@
-import { bindNewsletterForm, initUi } from '../ui.js';
+import { bindNewsletterForm } from '../ui.js';
 import { initAos, initRevealOnScroll, initSiteChrome, onReady } from '../site-shell.js';
 
 function initShowcaseSlider() {
@@ -103,7 +103,6 @@ function initQuoteForm() {
 }
 
 async function bootstrapWebdevPage() {
-    await initUi();
     initSiteChrome();
     initAos();
     bindNewsletterForm();
