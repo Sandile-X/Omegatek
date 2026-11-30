@@ -2,12 +2,44 @@
 {
   "id": "services",
   "path": "/services",
-  "title": "Our Services | Omegatek Solutions",
-  "description": "Explore Omegatek Solutions's professional electronics repair services in Midrand. We offer expert repairs for computers, laptops, smartphones, game consoles, and more.",
+  "title": "Phone, Laptop & Console Repairs in Midrand | Omegatek",
+  "description": "Screen, battery, charging-port, water-damage and board repairs for phones, laptops, PCs and consoles in Midrand, Gauteng. Free diagnosis and upfront quotes from R300.",
   "css": [
     "services"
   ],
-  "js": "services"
+  "js": "services",
+  "breadcrumb": [
+    [
+      "Device repairs",
+      "/services"
+    ]
+  ],
+  "schema": [
+    {
+      "@type": "Service",
+      "name": "Electronics & device repair",
+      "serviceType": "Electronics repair",
+      "provider": {
+        "@id": "https://omegateksolutions.co.za/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Midrand"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Gauteng"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "ZAR",
+        "price": "300",
+        "description": "Repairs from R300; free diagnosis"
+      }
+    }
+  ]
 }
 -->
 <section class="services-banner">

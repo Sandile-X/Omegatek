@@ -274,10 +274,13 @@ function coverUrl(cover) {
 /** Sanitise CMS HTML at build time (posts are written by the admin AI tool). */
 function sanitizePostHtml(html) {
     return String(html || '')
-        .replace(/<(script|style|iframe|object|embed|form)[\s\S]*?<\/\1>/gi, '')
+        .replace(/<(script|style|iframe|object|embed|form|title|head)[\s\S]*?<\/\1>/gi, '')
+        .replace(/<\/?(html|body|!doctype)[^>]*>/gi, '')
         .replace(/<(script|iframe|object|embed|link|meta)[^>]*>/gi, '')
         .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-        .replace(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi, '$1="#"');
+        .replace(/(href|src)\s*=\s*("|')\s*javascript:[^"']*\2/gi, '$1="#"')
+        // the page already shows the post title as its only <h1>
+        .replace(/<(\/?)h1(\s|>)/gi, '<$1h2$2');
 }
 
 function buildPostPages(posts) {
@@ -311,7 +314,7 @@ function buildPostPages(posts) {
         }
         pages.push({
             meta: {
-                id: 'blog-post', path: `/blog/${urlSlug}`, title: `${post.title} | Omegatek Blog`,
+                id: 'blog-post', path: `/blog/${urlSlug}`, title: post.title.length > 52 ? post.title : `${post.title} | Omegatek`,
                 ogTitle: post.title, description, css: ['blog'], js: 'static-blog-post', ogType: 'article',
                 ogImage: coverUrl(post.cover_image), lastmod: (post.updated_at || post.created_at).slice(0, 10),
                 priority: 0.7,
@@ -589,6 +592,8 @@ async function main() {
     log(`pages: ${pages.length} written`);
 
     const indexable = pages.filter((p) => p.meta.path !== '/404');
+    // Hand-built pages outside src/ (app landing pages) still belong in the sitemap
+    (site.extraPages || []).forEach((extra) => indexable.push({ meta: { ...extra, priority: 0.8 } }));
     write('sitemap.xml', sitemap(indexable));
     write('robots.txt', robots());
     write('blog/feed.xml', rssFeed(posts));

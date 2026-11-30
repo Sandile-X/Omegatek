@@ -126,7 +126,7 @@ if (empty($message) || strlen($message) > 5000) {
     exit;
 }
 
-$to      = 'sales@omegatek.co.za';
+$to      = 'sales@omegateksolutions.co.za';
 $subject = 'New Contact Form Submission from Omegatek Solutions Website';
 
 // Body — plain-text only, no user data in headers
