@@ -1,0 +1,44 @@
+{
+  "name": "Omegatek Solutions",
+  "shortName": "Omegatek",
+  "url": "https://omegateksolutions.co.za",
+  "locale": "en_ZA",
+  "lang": "en-ZA",
+  "email": "sales@omegateksolutions.co.za",
+  "phone": "+27736538207",
+  "phoneDisplay": "073 653 8207",
+  "whatsapp": "27736538207",
+  "street": "Kaalfontein",
+  "locality": "Midrand",
+  "region": "Gauteng",
+  "postalCode": "1685",
+  "country": "ZA",
+  "geo": { "lat": -25.985257577306996, "lng": 28.17866514025525 },
+  "foundingDate": "2018",
+  "founder": "Sandile Milanzi",
+  "logo": "/images2/omegatek-logo.png",
+  "ogImage": "/images2/og-default.jpg",
+  "hours": { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "19:00" },
+  "social": {
+    "facebook": "https://www.facebook.com/sandile.milanzi.10",
+    "instagram": "https://www.instagram.com/djx015/",
+    "linkedin": "https://www.linkedin.com/in/sandile-milanzi-235692276/"
+  },
+  "nav": [
+    { "label": "Free Tools", "href": "/tools/", "match": "/tools" },
+    { "label": "Software", "href": "/#portfolio" },
+    { "label": "Repairs", "href": "/services", "match": "/services" },
+    { "label": "Web & Apps", "href": "/web-development", "match": "/web-development" },
+    { "label": "Audio Plugins", "href": "/audio-software", "match": "/audio-software" },
+    { "label": "Blog", "href": "/blog/", "match": "/blog" },
+    { "label": "About", "href": "/about", "match": "/about" },
+    { "label": "Contact", "href": "/#contact" }
+  ],
+  "analytics": {
+    "ga4": "",
+    "cloudflareToken": "",
+    "googleSiteVerification": "",
+    "bingSiteVerification": ""
+  },
+  "chatwayId": "ZZTU6jAkfm7u"
+}

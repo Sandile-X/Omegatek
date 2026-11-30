@@ -1,23 +1,21 @@
 /**
  * Omegatek Welcome Popup
  * Self-contained: injects its own HTML + CSS into the DOM.
- * - Shows 3s after load (if not dismissed in last 24h)
- * - Shows immediately on 'omegatek:auth-success' event
+ * - Lazy-loaded by js/lib/deferred.js on exit intent or after real engagement
+ *   (never on page load — interstitials hurt mobile UX and Google rankings)
  * - Sends message via WhatsApp (wa.me)
  * - Optional newsletter subscribe via newsletter-api.php
- * - 24h cooldown stored in localStorage
+ * - 7-day cooldown stored in localStorage
  */
-(function () {
-   'use strict';
+'use strict';
 
    let LS_KEY      = 'ot_popup_dismissed';
    let WA_NUMBER   = '27736538207';
-   let COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
-   let SHOW_DELAY  = 3000;                 // 3 seconds after load
+   let COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
    /* ── Paths (absolute so they work from any page depth) ──────────── */
-   let MASCOT_IMG = '/images2/pops.png';
-   let LOGO_IMG   = '/images2/OMEGATEK_SOLUTIONS_9-NO%20BG.png';
+   let MASCOT_IMG = '/images2/pops.webp';
+   let LOGO_IMG   = '/images2/omegatek-logo.webp';
 
    /* ── Utility ──────────────────────────────────────────────────────── */
    function wasCooldownActive() {
@@ -255,15 +253,6 @@
          nlCheck.addEventListener('change', function () {
             if (nlCheck.checked) {
                nlEmail.classList.add('ot-wp-show');
-               /* Auto-fill email if user is logged in (Supabase stores in localStorage) */
-               try {
-                  let sbKeys = Object.keys(localStorage).filter(function (k) { return k.indexOf('supabase.auth') > -1; });
-                  for (let i = 0; i < sbKeys.length; i++) {
-                     let parsed = JSON.parse(localStorage.getItem(sbKeys[i]));
-                     let email = parsed && parsed.user && parsed.user.email;
-                     if (email) { nlEmail.value = email; break; }
-                  }
-               } catch (e) {}
             } else {
                nlEmail.classList.remove('ot-wp-show');
             }
@@ -306,25 +295,13 @@
 
    /* ── Init ─────────────────────────────────────────────────────────── */
    function boot() {
+      if (wasCooldownActive()) return;
       injectStyles();
       injectHTML();
       bindEvents();
-
-      /* Schedule normal show after delay (if cooldown not active) */
-      if (!wasCooldownActive()) {
-         setTimeout(show, SHOW_DELAY);
-      }
-
-      /* Listen for auth success → show immediately (bypass cooldown) */
-      window.addEventListener('omegatek:auth-success', function () {
-         /* Small delay to let auth modal close first */
-         setTimeout(show, 800);
-      });
+      show();
    }
 
-   if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', boot);
-   } else {
+   export function openWelcomePopup() {
       boot();
    }
-})();

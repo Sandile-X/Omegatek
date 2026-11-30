@@ -1,0 +1,34 @@
+/* Blog additions for the static build: real filters, related posts. */
+.blog-category-list button {
+    background: none; border: 0; cursor: pointer; font: inherit; color: inherit;
+    padding: 0.8rem 1.6rem; border-radius: 999px; font-size: 1.5rem;
+}
+.blog-category-list button.active, .blog-category-list button:hover { background: #b30ce6; color: #fff; }
+.blog-no-results { text-align: center; font-size: 1.7rem; padding: 3rem 0; }
+.featured-post h2 a, .post-card h3 a { color: inherit; text-decoration: none; }
+article[hidden] { display: none !important; }
+
+.related-posts { max-width: 1100px; margin: 5rem auto; padding: 0 2rem; }
+.related-posts h2 { font-size: 2.6rem; margin-bottom: 2rem; }
+.related-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.related-card {
+    display: flex; flex-direction: column; gap: 0.8rem; text-decoration: none; color: inherit;
+    border-radius: 14px; overflow: hidden; background: var(--card-bg, #fff);
+    box-shadow: 0 6px 24px rgba(20, 0, 40, 0.08); padding-bottom: 1.6rem; transition: transform 0.2s ease;
+}
+.related-card:hover { transform: translateY(-4px); }
+.related-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.related-card .category { margin: 0 1.6rem; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; color: #b30ce6; }
+.related-card strong { margin: 0 1.6rem; font-size: 1.7rem; line-height: 1.35; }
+.related-cta { margin-top: 2.4rem; text-align: center; }
+[data-theme='dark'] .related-card { background: rgba(255, 255, 255, 0.05); }
+
+/* Mobile: categories as a swipeable chip row instead of a hidden dropdown */
+@media (max-width: 768px) {
+    .blog-category-list {
+        display: flex !important; flex-direction: row; flex-wrap: nowrap; gap: 0.6rem;
+        max-height: none; overflow-x: auto; padding-bottom: 0.6rem; scrollbar-width: none;
+    }
+    .blog-category-list li { width: auto; flex: 0 0 auto; }
+    .blog-search-desktop { display: flex !important; width: 100%; margin-top: 1rem; }
+}

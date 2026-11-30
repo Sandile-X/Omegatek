@@ -24,4 +24,10 @@ jobs:
             **/dev/**
             **/logs/**
             **/.env
-            **/demo/frames/**
+            **/demo/**
+            src/**
+            scripts/**
+            css/bundles/**
+            **/*.md
+            package*.json
+            tailwind*.config.js

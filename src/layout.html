@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{site.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="robots" content="{{robots}}">
+<meta name="theme-color" content="#b30ce6">
+<meta name="color-scheme" content="light dark">
+<script>{{themeScript}}</script>
+<link rel="preload" href="{{asset:fonts/inter-latin-wght-normal.woff2}}" as="font" type="font/woff2" crossorigin>
+{{preload}}
+<link rel="stylesheet" href="{{asset:css/site.css}}">
+{{pageCss}}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/images2/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images2/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="{{site.name}} Blog" href="/blog/feed.xml">
+<meta property="og:site_name" content="{{site.name}}">
+<meta property="og:locale" content="{{site.locale}}">
+<meta property="og:type" content="{{ogType}}">
+<meta property="og:title" content="{{ogTitle}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta name="twitter:card" content="summary_large_image">
+{{verification}}
+{{headExtra}}
+{{schema}}
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin/*"}},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="{{bodyClass}}" data-page="{{id}}">
+<a href="#main-content" class="skip-nav">Skip to main content</a>
+{{header}}
+<main id="main-content">
+{{content}}
+</main>
+{{footer}}
+{{scripts}}
+</body>
+</html>

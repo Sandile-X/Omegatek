@@ -1,0 +1,71 @@
+/* Privacy policy + terms (moved from inline <style>) */
+.legal-content {
+         max-width: 900px;
+         margin: 0 auto;
+         padding: 4rem 2rem;
+      }
+      .legal-content h1 {
+         font-size: 3.5rem;
+         font-weight: 800;
+         color: #334;
+         margin-bottom: 1rem;
+         letter-spacing: -0.02em;
+      }
+      .legal-content h2 {
+         font-size: 2.4rem;
+         font-weight: 700;
+         color: #334;
+         margin-top: 3rem;
+         margin-bottom: 1.5rem;
+         letter-spacing: -0.01em;
+      }
+      .legal-content h3 {
+         font-size: 2rem;
+         font-weight: 600;
+         color: #b30ce6;
+         margin-top: 2rem;
+         margin-bottom: 1rem;
+      }
+      .legal-content p {
+         font-size: 1.6rem;
+         line-height: 1.8;
+         color: #555;
+         margin-bottom: 1.5rem;
+      }
+      .legal-content ul, .legal-content ol {
+         font-size: 1.6rem;
+         line-height: 1.8;
+         color: #555;
+         margin-left: 3rem;
+         margin-bottom: 1.5rem;
+      }
+      .legal-content li {
+         margin-bottom: 0.8rem;
+      }
+      .legal-content strong {
+         color: #334;
+         font-weight: 600;
+      }
+      .legal-content a {
+         color: #b30ce6;
+         text-decoration: underline;
+      }
+      .legal-content a:hover {
+         color: #9333ea;
+      }
+      .last-updated {
+         font-size: 1.4rem;
+         color: #999;
+         font-style: italic;
+         margin-top: 1rem;
+      }
+      .highlight-box {
+         background: rgba(179, 12, 230, 0.05);
+         border-left: 4px solid #b30ce6;
+         padding: 2rem;
+         margin: 2rem 0;
+         border-radius: 8px;
+      }
+      .highlight-box p {
+         margin-bottom: 0;
+      }

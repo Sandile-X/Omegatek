@@ -1,4 +1,4 @@
-import { bindNewsletterForm } from '../ui.js';
+import '../device-scanner.js';
 import {
     initAos,
     initBackToTop,
@@ -232,7 +232,7 @@ function initFrameSequence() {
         return;
     }
 
-    const frameCount = 96;
+    const frameCount = 48;
     const frames = new Array(frameCount);
     const context = canvas.getContext('2d');
     let canvasWidth = 0;
@@ -317,29 +317,35 @@ function initFrameSequence() {
     // Start fetching only once the section is within a screen's reach,
     // so a visitor who never scrolls this far never pays for it.
     let framesLoading = false;
+    const loadFrame = (index) => {
+        const image = new Image();
+        image.decoding = 'async';
+        image.src = `/images2/frames/frame_${String(index + 1).padStart(3, '0')}.webp`;
+        image.onload = () => {
+            frames[index] = image;
+            loadedCount += 1;
+            if (index === 0) {
+                drawFrame(0);
+            }
+        };
+        image.onerror = () => {
+            loadedCount += 1;
+        };
+    };
+    // First frame straight away (it is the visible still); the other frames only
+    // once the visitor actually scrolls — bounce visitors never pay for them.
+    loadFrame(0);
     const loadFrames = () => {
         if (framesLoading) {
             return;
         }
         framesLoading = true;
-
-        for (let index = 0; index < frameCount; index += 1) {
-            const image = new Image();
-            image.decoding = 'async';
-            image.src = `demo/frames/frame_${String(index + 1).padStart(4, '0')}.jpg`;
-            image.onload = () => {
-                frames[index] = image;
-                loadedCount += 1;
-                if (loadedCount === 1) {
-                    drawFrame(0);
-                }
-            };
-            image.onerror = () => {
-                loadedCount += 1;
-            };
-        }
+        window.addEventListener('scroll', () => {
+            for (let index = 1; index < frameCount; index += 1) {
+                loadFrame(index);
+            }
+        }, { once: true, passive: true });
     };
-
     if ('IntersectionObserver' in window) {
         const preloadObserver = new IntersectionObserver((entries) => {
             if (entries[0]?.isIntersecting) {
@@ -364,7 +370,6 @@ function initGlassCards() {
 async function bootstrapHomePage() {
     initSiteChrome();
     initAos();
-    bindNewsletterForm();
     initLightGallery('.gallery .gallery-container');
     initHeroVideoFallback('.hero-video-bg');
     initBackToTop();

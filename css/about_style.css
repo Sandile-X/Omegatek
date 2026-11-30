@@ -920,57 +920,9 @@ body {
         font-size: 2.2rem;
     }
 
-    .header .contact-info {
-        display: none;
-    }
     
-    .header .navbar {
-        padding: 2rem 0;
-        position: relative;
-        display: flex;
-        align-items: center;
-    }
     
-    .header .navbar .logo {
-        left: 1rem;
-    }
     
-    .header .navbar .logo img {
-        width: 140px;
-    }
-    
-    .header .navbar #menu-btn {
-        display: inline-block;
-        position: absolute;
-        top: 50%;
-        right: 2rem;
-        transform: translateY(-50%);
-        z-index: 1002;
-    }
-    
-    .header .navbar .links {
-        position: absolute;
-        top: 99%;
-        left: 0;
-        right: 0;
-        background: #fff;
-        border-top: .2rem solid #334;
-        border-bottom: .2rem solid #334;
-        padding: 1rem 0;
-        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-        transition: .2s linear;
-        margin: 0;
-    }
-    
-    .header .navbar .links.active {
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    }
-    
-    .header .navbar .links a {
-        display: block;
-        margin: 1rem 2rem;
-        font-size: 2rem;
-    }
     
     .about-banner {
         height: 40vh;
@@ -1023,44 +975,6 @@ body {
     .timeline-content h3 {
         font-size: 1.8rem;
     }
-}
-
-.header .navbar .logo {
-  position: absolute;
-  left: 2rem;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1001;
-}
-
-.header .navbar .logo img {
-  width: 180px;
-  height: auto;
-  cursor: pointer;
-}
-
-.header .navbar .links {
-  margin-left: auto;
-  margin-right: 2rem;
-}
-
-.header .navbar .links a {
-  margin-left: 2rem;
-  font-size: 2rem;
-  text-transform: capitalize;
-  color: #334;
-}
-
-.header .navbar .links a:hover {
-  text-decoration: underline;
-  color: #b30ce6;
-}
-
-.header #menu-btn {
-  font-size: 3rem;
-  cursor: pointer;
-  color: #334;
-  display: none;
 }
 
 /* ============================================================

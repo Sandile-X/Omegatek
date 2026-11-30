@@ -1,0 +1,27 @@
+# Omegatek Solutions
+
+> Free, browser-based tech tools and practical tech guides for South Africans, from a Midrand (Gauteng) software and device-repair studio. Also: Android business apps (TrendScan, AlphaGuard, Assetize, StockFlow), the OmegaHertzEQ VST3 plugin, web/app development and device repairs.
+
+Contact: sales@omegateksolutions.co.za · 073 653 8207 · WhatsApp +27736538207
+
+
+## Guides
+
+- [Essential Tips for Saving Data on Your Mobile Device](https://omegateksolutions.co.za/blog/essential-tips-for-saving-data-on-your-mobile-device): Discover effective strategies to save mobile data without compromising on your connectivity and browsing experience. Learn how to manage your data consumption with our expert tips.
+- [5 Essential Maintenance Tips to Double Your Device Lifespan](https://omegateksolutions.co.za/blog/maintenance-tips): 5 essential maintenance habits to extend your device lifespan and avoid costly repairs. Expert electronics care tips from Omegatek Solutions — specialists in Midrand, South Africa.
+- [Solving Overheating Issues in Laptops: A Comprehensive Guide](https://omegateksolutions.co.za/blog/laptop-overheating): Is your laptop overheating? Discover causes and solutions to laptop thermal problems. Comprehensive repair guide from Omegatek Solutions — laptop repair experts in Midrand, South Africa.
+- [10 Proven Ways to Extend Your Smartphone's Battery Life](https://omegateksolutions.co.za/blog/smartphone-battery): Extend your smartphone battery life with 10 proven techniques. Android and iPhone battery optimization tips from Omegatek Solutions — mobile device repair experts in Midrand, South Africa.
+- [DIY RAM Upgrade: A Step-by-Step Guide for All Computer Types](https://omegateksolutions.co.za/blog/diy-ram-upgrade): Step-by-step DIY RAM upgrade guide for desktops, laptops, and tablets. Boost your device performance today — brought to you by Omegatek Solutions, Midrand's trusted tech experts in South Africa.
+- [The 3-2-1 Backup Strategy: Protecting Your Digital Life](https://omegateksolutions.co.za/blog/backup-strategy): Learn the 3-2-1 backup strategy to protect your critical data from loss, theft, and hardware failure. Expert guide from Omegatek Solutions — IT specialists in Midrand, South Africa.
+- [Smart Home Security Vulnerabilities: What You Need to Know](https://omegateksolutions.co.za/blog/smart-home-security): Protect your smart home from cyber threats. Learn about IoT security vulnerabilities and how to safeguard your connected devices — expert cybersecurity advice from Omegatek Solutions, Midrand.
+- [Common Gaming Console Problems and How to Fix Them](https://omegateksolutions.co.za/blog/gaming-console-problems): Fix common PlayStation, Xbox, and Nintendo console problems yourself. Expert troubleshooting guide from Omegatek Solutions — gaming console repair specialists in Midrand, Gauteng, South Africa.
+
+## Company & services
+
+- [About Us | Omegatek Solutions](https://omegateksolutions.co.za/about): Learn about Omegatek Solutions - a leading software development company in Midrand, Gauteng. We create innovative web & mobile applications, e-commerce platforms, and provide comprehensive technology solutions.
+- [Audio Software | Omegatek Solutions](https://omegateksolutions.co.za/audio-software): Professional audio engineering plugins by Omegatek Solutions. Parametric EQs, compressors, limiters, synthesizers and more — studio-grade tools for music producers and engineers.
+- [Omegatek Solutions - Software Development & Technology Solutions | Midrand](https://omegateksolutions.co.za/): Omegatek Solutions &mdash; Android app development, custom software, web development & electronics repair in Midrand, Gauteng. Creators of TrendScan (inventory management), AlphaGuard (asset tracking), OmegaHertz (acoustic measurement), and Assetize (RFID asset management) apps for South African businesses.
+- [Privacy Policy | Omegatek Solutions](https://omegateksolutions.co.za/privacy-policy): Privacy Policy for Omegatek Solutions. Learn how we collect, use, and protect your personal information.
+- [Our Services | Omegatek Solutions](https://omegateksolutions.co.za/services): Explore Omegatek Solutions's professional electronics repair services in Midrand. We offer expert repairs for computers, laptops, smartphones, game consoles, and more.
+- [Terms of Service | Omegatek Solutions](https://omegateksolutions.co.za/terms): Terms of Service for Omegatek Solutions. Read our terms and conditions for using our services.
+- [Web & App Development | Omegatek Solutions](https://omegateksolutions.co.za/web-development): Professional web and mobile app development services from Omegatek Solutions. We build custom websites, e-commerce platforms, and business applications tailored to your needs.

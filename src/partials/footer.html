@@ -1,0 +1,49 @@
+<footer class="footer">
+   <div class="box-container">
+      <div class="box">
+         <h3>explore</h3>
+         <a class="link" href="/tools/"><i class="fas fa-angle-right" aria-hidden="true"></i> free tech tools</a>
+         <a class="link" href="/blog/"><i class="fas fa-angle-right" aria-hidden="true"></i> blog</a>
+         <a class="link" href="/#portfolio"><i class="fas fa-angle-right" aria-hidden="true"></i> our software</a>
+         <a class="link" href="/services"><i class="fas fa-angle-right" aria-hidden="true"></i> device repairs</a>
+         <a class="link" href="/web-development"><i class="fas fa-angle-right" aria-hidden="true"></i> web &amp; app development</a>
+         <a class="link" href="/audio-software"><i class="fas fa-angle-right" aria-hidden="true"></i> audio plugins</a>
+         <a class="link" href="/about"><i class="fas fa-angle-right" aria-hidden="true"></i> about</a>
+      </div>
+      <div class="box">
+         <h3>legal</h3>
+         <a class="link" href="/privacy-policy"><i class="fas fa-shield-alt" aria-hidden="true"></i> Privacy Policy</a>
+         <a class="link" href="/terms"><i class="fas fa-file-contract" aria-hidden="true"></i> Terms of Service</a>
+         <a class="link js-cookie-settings" href="#cookie-settings"><i class="fas fa-cookie-bite" aria-hidden="true"></i> Cookie Preferences</a>
+      </div>
+      <div class="box">
+         <h3>opening hours</h3>
+         <p><span>monday – saturday :</span> 09:00 to 19:00</p>
+         <p><span>sunday :</span> closed</p>
+         <p><span>online tools :</span> always on</p>
+      </div>
+      <div class="box">
+         <h3>contact info</h3>
+         <a href="tel:{{site.phone}}" class="link"><i class="fas fa-phone" aria-hidden="true"></i> {{site.phoneDisplay}}</a>
+         <a href="https://wa.me/{{site.whatsapp}}" class="link" rel="noopener" target="_blank"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp us</a>
+         <a href="mailto:{{site.email}}" class="link"><i class="fas fa-envelope" aria-hidden="true"></i> {{site.email}}</a>
+         <p class="link"><i class="fas fa-map" aria-hidden="true"></i> {{site.street}}, {{site.locality}}, {{site.region}}</p>
+      </div>
+      <div class="box">
+         <h3>newsletter</h3>
+         <p>New free tools &amp; tech guides for South Africans — no spam.</p>
+         <form id="newsletterForm">
+            <label for="newsletterEmail" class="sr-only">Email address</label>
+            <input type="email" name="email" placeholder="enter your email" id="newsletterEmail" class="email" autocomplete="email" required>
+            <input type="submit" value="subscribe" class="btn">
+         </form>
+         <div id="newsletterMessage" role="status" style="margin-top:1rem;font-size:1.4rem;display:none"></div>
+         <div class="share">
+            <a href="{{site.social.facebook}}" class="fab fa-facebook-f" aria-label="Facebook" rel="noopener" target="_blank"></a>
+            <a href="{{site.social.instagram}}" class="fab fa-instagram" aria-label="Instagram" rel="noopener" target="_blank"></a>
+            <a href="{{site.social.linkedin}}" class="fab fa-linkedin" aria-label="LinkedIn" rel="noopener" target="_blank"></a>
+         </div>
+      </div>
+   </div>
+   <p class="credit">© {{year}} {{site.name}} · Built in Midrand by <a href="/about">Sandile Milanzi</a></p>
+</footer>

@@ -1,5 +1,4 @@
 import { fetchBlogPostBySlug } from '../api.js';
-import { bindNewsletterForm } from '../ui.js';
 import { initAos, initBackToTop, initSiteChrome, onReady } from '../site-shell.js';
 import DOMPurify from 'https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.es.mjs';
 import { escapeHtml } from '../utils.js';
@@ -78,7 +77,7 @@ async function loadPost() {
         document.title = `${post.title} | Omegatek Solutions`;
 
         const image = post.cover_image && !post.cover_image.startsWith('http') && !post.cover_image.startsWith('/')
-            ? `../${post.cover_image}`
+            ? `/${post.cover_image}`.replace(/ /g, '%20')
             : (post.cover_image || '');
 
         const publishedDate = new Date(post.created_at).toLocaleDateString('en-ZA', {
@@ -112,7 +111,6 @@ async function bootstrapBlogPostPage() {
     initSiteChrome();
     initAos({ duration: 1000 });
     initBackToTop();
-    bindNewsletterForm();
     bindShareActions();
     await loadPost();
 }

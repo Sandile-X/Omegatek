@@ -46,6 +46,10 @@ demo/frames/
 
 # ── Video & Large Binary Assets (too large for git) ─────────
 *.mp4
+# …except the background videos the site actually uses
+!images2/hero1.mp4
+!images2/webdev.mp4
+!images2/music-hero.mp4
 *.3gp
 *.mov
 *.avi

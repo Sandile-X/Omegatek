@@ -1,4 +1,3 @@
-import { bindNewsletterForm } from '../ui.js';
 import { initAos, initBackToTop, initSiteChrome, onReady } from '../site-shell.js';
 
 function bindShareActions() {
@@ -30,12 +29,35 @@ function bindShareActions() {
     });
 }
 
+function initReadingProgress() {
+    const bar = document.querySelector('.reading-progress');
+    const article = document.querySelector('.blog-single');
+    if (!bar || !article) {
+        return;
+    }
+    let pending = false;
+    const update = () => {
+        pending = false;
+        const rect = article.getBoundingClientRect();
+        const total = rect.height - window.innerHeight;
+        const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 1;
+        bar.style.width = `${(progress * 100).toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', () => {
+        if (!pending) {
+            pending = true;
+            requestAnimationFrame(update);
+        }
+    }, { passive: true });
+    update();
+}
+
 async function bootstrapStaticBlogPost() {
     initSiteChrome();
     initAos({ duration: 1000, offset: 100 });
     initBackToTop();
-    bindNewsletterForm();
     bindShareActions();
+    initReadingProgress();
 }
 
 onReady(() => {

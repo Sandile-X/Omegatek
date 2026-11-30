@@ -1,4 +1,4 @@
-﻿
+
 
 (function() {
     'use strict';
@@ -284,12 +284,4 @@ if (document.readyState === 'loading') {
         init();
     }
 
-    /* ── Load welcome popup on every page ──────────────────────────── */
-    (function () {
-        var s = document.createElement('script');
-        s.src = '/js/welcome-popup.js';
-        s.defer = true;
-        document.head.appendChild(s);
-    })();
-    
 })();

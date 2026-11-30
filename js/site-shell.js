@@ -1,3 +1,6 @@
+import { initReveal } from './lib/reveal.js';
+import { initLightbox } from './lib/lightbox.js';
+
 function asArray(value) {
     if (Array.isArray(value)) {
         return value;
@@ -23,36 +26,22 @@ export function onReady(callback) {
     callback();
 }
 
-export function initAos(options = {}) {
-    if (!window.AOS) {
-        return;
-    }
-
-    window.AOS.init({
-        duration: 800,
-        easing: 'ease-out-cubic',
-        once: true,
-        offset: 100,
-        ...options
-    });
+export function initAos() {
+    initReveal();
 }
 
 export function refreshAos() {
-    if (!window.AOS) {
-        return;
-    }
-
-    if (typeof window.AOS.refreshHard === 'function') {
-        window.AOS.refreshHard();
-        return;
-    }
-
-    if (typeof window.AOS.refresh === 'function') {
-        window.AOS.refresh();
-    }
+    initReveal();
 }
 
+let siteChromeReady = false;
+
 export function initSiteChrome(options = {}) {
+    if (siteChromeReady) {
+        return;
+    }
+    siteChromeReady = true;
+
     const {
         menuButtonSelector = '#menu-btn',
         linksSelector = '.header .navbar .links',
@@ -86,6 +75,8 @@ export function initSiteChrome(options = {}) {
         const syncMenuState = () => {
             const isOpen = navbarLinks.classList.contains('active');
             menuButton.classList.toggle('fa-times', isOpen);
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+            menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
             backdrop.style.opacity = isOpen ? '1' : '0';
             backdrop.style.pointerEvents = isOpen ? 'auto' : 'none';
             document.body.style.overflow = isOpen ? 'hidden' : '';
@@ -186,61 +177,27 @@ export function initSiteChrome(options = {}) {
 }
 
 export function initLightGallery(selector) {
-    if (typeof window.lightGallery !== 'function') {
-        return;
-    }
-
-    const target = document.querySelector(selector);
-    if (!target || target.dataset.galleryBound === 'true') {
-        return;
-    }
-
-    target.dataset.galleryBound = 'true';
-    window.lightGallery(target);
+    initLightbox(selector);
 }
 
+/** Pause the (lazily attached) hero video while it is off-screen. The poster
+ *  image always stays visible, so phones get a real hero instead of a blank box. */
 export function initHeroVideoFallback(selector = '.hero-video-bg') {
     const video = document.querySelector(selector);
-    if (!video) {
+    if (!video || !('IntersectionObserver' in window)) {
         return;
     }
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.innerWidth <= 768;
-    const isSlowConnection = Boolean(
-        navigator.connection?.effectiveType &&
-        ['slow-2g', '2g'].includes(navigator.connection.effectiveType)
-    );
-
-    if (isMobile || isSlowConnection || prefersReducedMotion) {
-        video.style.display = 'none';
-        return;
-    }
-
-    video.playbackRate = 1;
-    video.volume = 0;
-
-    video.addEventListener('error', () => {
-        video.style.display = 'none';
-    });
-
-    if (!('IntersectionObserver' in window)) {
-        void video.play().catch(() => {});
-        return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
+    video.addEventListener('error', () => video.removeAttribute('src'));
+    new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
+            if (!video.currentSrc) return;
             if (entry.isIntersecting) {
                 void video.play().catch(() => {});
-                return;
+            } else {
+                video.pause();
             }
-
-            video.pause();
         });
-    }, { threshold: 0.1 });
-
-    observer.observe(video);
+    }, { threshold: 0.1 }).observe(video);
 }
 
 export function initBackToTop(selector = '.back-to-top, #scrollToTop', threshold = 400) {

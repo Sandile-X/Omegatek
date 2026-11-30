@@ -1,0 +1,107 @@
+/* Site-wide additions for the 2026 build (accessibility, motion, lightbox). */
+
+/* Cross-document view transitions — native page-to-page fade, zero JS */
+@view-transition { navigation: auto; }
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-nav {
+    position: absolute; top: -40px; left: 6px; z-index: 10001;
+    background: #b30ce6; color: #fff; padding: 8px 12px; border-radius: 4px;
+    font-size: 14px; text-decoration: none;
+}
+.skip-nav:focus { top: 6px; }
+
+:focus-visible { outline: 3px solid #b30ce6; outline-offset: 2px; }
+.btn:focus-visible { outline-color: #fff; }
+
+/* Header buttons that used to be <div>s */
+#menu-btn { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+.header .contact-info a { color: inherit; text-decoration: none; }
+
+/* Footer credit line */
+.footer .credit { margin-top: 2rem; text-align: center; font-size: 1.4rem; color: #9ca3af; }
+.footer .credit a { color: #b30ce6; }
+
+/* ── Scroll reveal (replaces the AOS library) ─────────────────────── */
+.aos-enabled [data-aos] {
+    transition-property: opacity, transform;
+    transition-duration: 800ms;
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.aos-enabled [data-aos]:not(.aos-animate) { opacity: 0; }
+.aos-enabled [data-aos='fade-up']:not(.aos-animate) { transform: translate3d(0, 40px, 0); }
+.aos-enabled [data-aos='fade-down']:not(.aos-animate) { transform: translate3d(0, -40px, 0); }
+.aos-enabled [data-aos='fade-left']:not(.aos-animate) { transform: translate3d(40px, 0, 0); }
+.aos-enabled [data-aos='fade-right']:not(.aos-animate) { transform: translate3d(-40px, 0, 0); }
+.aos-enabled [data-aos='zoom-in']:not(.aos-animate) { transform: scale(0.92); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    @view-transition { navigation: none; }
+}
+
+/* ── Lightbox (replaces lightGallery) ─────────────────────────────── */
+dialog.lightbox {
+    border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible;
+}
+dialog.lightbox::backdrop { background: rgba(5, 2, 15, 0.92); }
+dialog.lightbox img { display: block; max-width: 96vw; max-height: 90vh; border-radius: 10px; object-fit: contain; }
+dialog.lightbox button {
+    position: fixed; border: 0; cursor: pointer; color: #fff; background: rgba(255, 255, 255, 0.12);
+    width: 48px; height: 48px; border-radius: 50%; font-size: 2.8rem; line-height: 1;
+}
+dialog.lightbox button:hover { background: #b30ce6; }
+.lightbox-close { top: 16px; right: 16px; }
+.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+/* ── FAQ blocks (generated from page metadata) ────────────────────── */
+.faq { max-width: 900px; margin: 4rem auto; padding: 0 2rem; }
+.faq h2 { font-size: 2.6rem; margin-bottom: 1.6rem; }
+.faq-item { border: 1px solid rgba(179, 12, 230, 0.18); border-radius: 12px; padding: 1.4rem 1.8rem; margin-bottom: 1rem; background: var(--card-bg, #fff); }
+.faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.7rem; }
+.faq-item p { margin-top: 1rem; font-size: 1.55rem; line-height: 1.7; color: var(--text-secondary, #555); }
+[data-theme='dark'] .faq-item { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); }
+[data-theme='dark'] .faq-item p { color: #c9c9d6; }
+
+/* ── 404 ──────────────────────────────────────────────────────────── */
+.not-found { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14rem 2rem 6rem; }
+.not-found-code { font-size: clamp(8rem, 20vw, 16rem); font-weight: 900; line-height: 1; background: linear-gradient(135deg, #b30ce6, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.not-found h1 { font-size: clamp(2.4rem, 4vw, 3.4rem); margin: 1.6rem 0 1rem; }
+.not-found p { font-size: 1.7rem; color: var(--text-secondary, #666); max-width: 52rem; }
+.not-found-links { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; margin-top: 3rem; }
+
+/* ── Header: keep 8 nav links clear of the logo on laptop/tablet widths ── */
+.header .navbar .links { display: flex; align-items: center; flex-wrap: nowrap; }
+.header .navbar .links a { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 1280px) {
+    .header .navbar .links { margin-left: 21rem; }
+    .header .navbar .links a { font-size: 1.3rem; padding: 0.5rem 0.75rem; margin-left: 0.15rem; }
+}
+@media (min-width: 769px) and (max-width: 991px) {
+    .header .navbar .links { margin-left: 17rem; }
+    .header .navbar .links a { font-size: 1.25rem; padding: 0.45rem 0.55rem; }
+}
+@media (max-width: 768px) {
+    .header .navbar .links { display: block; }
+}
+
+/* ── Mobile: slim contact strip + compact cookie banner ───────────── */
+@media (max-width: 768px) {
+    .header .contact-info { display: flex !important; flex-wrap: nowrap; gap: 1.4rem; padding: 0.5rem 1rem; font-size: 1.15rem; }
+    .header .contact-info p:first-child { display: none; }
+    .header .contact-info p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .cookie-consent-banner { padding: 1.2rem 1.4rem !important; }
+    .cookie-consent-container { gap: 1rem !important; }
+    .cookie-consent-content { flex-direction: row !important; text-align: left !important; gap: 1rem !important; }
+    .cookie-icon { display: none; }
+    .cookie-text h3 { font-size: 1.5rem !important; margin-bottom: 0.3rem !important; }
+    .cookie-text p { font-size: 1.25rem !important; line-height: 1.45 !important; }
+    .cookie-consent-actions { flex-direction: row !important; flex-wrap: wrap; gap: 0.6rem !important; }
+    .cookie-consent-actions .cookie-btn { flex: 1 1 30%; padding: 1rem 0.6rem !important; font-size: 1.25rem !important; }
+}

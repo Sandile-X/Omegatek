@@ -24,6 +24,31 @@ RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
 # ---------------------------------------
+# 2026 site restructure — permanent redirects from legacy URLs
+# ---------------------------------------
+# Removed online store / accounts / PayFast: 410 Gone so search engines drop them
+RewriteRule ^pages/(products|checkout|order-tracking|order-confirmation|account)(\.html)?/?$ - [G,L]
+RewriteRule ^payfast/ - [G,L]
+
+RewriteRule ^pages/about(\.html)?/?$ /about [R=301,L]
+RewriteRule ^pages/services(\.html)?/?$ /services [R=301,L]
+RewriteRule ^pages/webdev(\.html)?/?$ /web-development [R=301,L]
+RewriteRule ^pages/audio-software(\.html)?/?$ /audio-software [R=301,L]
+RewriteRule ^pages/privacy-policy(\.html)?/?$ /privacy-policy [R=301,L]
+RewriteRule ^pages/terms-of-service(\.html)?/?$ /terms [R=301,L]
+RewriteRule ^pages/(blog|404)(\.html)?/?$ /blog/ [R=301,L]
+RewriteRule ^blog(\.html)?$ /blog/ [R=301,L]
+RewriteRule ^blog/blog-page[0-9]+(\.html)?/?$ /blog/ [R=301,L]
+RewriteRule ^blog/blog-post-([a-z0-9-]+?)(\.html)?/?$ /blog/$1 [R=301,L]
+
+# Canonical form: no "index.html", no ".html" (admin and apps keep theirs)
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+RewriteCond %{REQUEST_URI} !^/(admin|apps|demo)/
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+
+# ---------------------------------------
 # Brotli Compression (preferred over gzip)
 # ---------------------------------------
 <IfModule mod_brotli.c>
@@ -211,7 +236,8 @@ ErrorDocument 500 /404.html
 # Deny access to specific directories
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(newsletter_data|order_data|dev|config|logs)/.*$ - [F,L]
+    RewriteRule ^(newsletter_data|order_data|dev|config|logs|src|scripts|node_modules)/.*$ - [F,L]
+    RewriteRule ^admin/(order_data|newsletter_data|rate_limit_data)/ - [F,L]
     # Block direct access to APK files outside the secure download API
     RewriteRule ^downloads/apks/.*\.apk$ - [F,L]
 </IfModule>

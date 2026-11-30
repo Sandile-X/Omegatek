@@ -1,4 +1,5 @@
 /* device-scanner.js — Interactive Device Health Scanner
+   Icons used dynamically (kept for the icon subsetter): fa-battery-half fa-desktop fa-microchip fa-server fa-wifi fa-mobile-alt fa-laptop
    Reads real browser/device APIs and presents a fun "diagnostic"
    that naturally leads to a repair booking CTA.
 */

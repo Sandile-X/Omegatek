@@ -1,0 +1,61 @@
+<!--meta
+{
+  "id": "blog",
+  "path": "/blog/",
+  "title": "Tech Guides & Repair Tips for South Africans | Omegatek Blog",
+  "ogTitle": "Omegatek Blog — practical tech guides for South Africans",
+  "description": "Plain-English guides to keep your phone, laptop and home tech running longer: battery life, overheating, backups, RAM upgrades, data saving and more.",
+  "css": ["blog"],
+  "js": "blog-listing",
+  "pageType": "CollectionPage",
+  "breadcrumb": [["Blog", "/blog/"]],
+  "priority": 0.9
+}
+-->
+<section class="blog-banner">
+    <div class="blog-overlay"></div>
+    <div class="blog-content">
+        <h1>
+            <span class="title-line">Tech Guides &amp; Repair</span>
+            <span class="title-line featured">Advice</span>
+        </h1>
+        <p>Practical, no-nonsense guides to get more life out of your devices — written in Midrand.</p>
+    </div>
+</section>
+
+<div class="blog-categories">
+    <div class="container">
+        <div class="blog-nav-content">
+            <ul class="blog-category-list" id="blog-category-list" aria-label="Filter by category"></ul>
+            <div class="blog-search blog-search-desktop">
+                <label for="blog-search" class="sr-only">Search articles</label>
+                <input type="search" id="blog-search" placeholder="Search articles..." autocomplete="off">
+                <i class="fas fa-search" aria-hidden="true"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="blog-posts" id="all" aria-live="polite">
+    <div class="container" id="blogPostsContainer">
+{{posts}}
+        <p id="blogNoResults" class="blog-no-results" hidden>No articles match that search yet.</p>
+    </div>
+</section>
+
+<section class="blog-newsletter">
+    <div class="container">
+        <div class="newsletter-content">
+            <div class="newsletter-text">
+                <h2>Get new guides &amp; free tools first</h2>
+                <p>One short email when we publish something useful. No spam, unsubscribe anytime.</p>
+            </div>
+            <form class="newsletter-form" id="blogNewsletterForm">
+                <label for="blogNewsletterEmail" class="sr-only">Email address</label>
+                <input type="email" id="blogNewsletterEmail" placeholder="Your email address" autocomplete="email" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+            <div id="blogNewsletterMessage" role="status" style="margin-top:1rem;font-size:1.5rem;display:none;text-align:center"></div>
+        </div>
+    </div>
+</section>

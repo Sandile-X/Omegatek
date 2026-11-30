@@ -1,0 +1,41 @@
+<!--meta
+{
+  "id": "blog-post-live",
+  "path": "/blog/post",
+  "title": "Article | Omegatek Blog",
+  "description": "An article from the Omegatek blog.",
+  "css": ["blog"],
+  "js": "blog-post",
+  "noindex": true
+}
+-->
+<section class="blog-single">
+   <div class="container">
+      <div id="loadingState" style="text-align:center;padding:5rem 0;">
+         <i class="fas fa-spinner fa-spin" style="color:#b30ce6;font-size:2.5rem;"></i>
+         <p style="margin-top:1.5rem;color:#666;font-size:1.6rem;">Loading post&hellip;</p>
+      </div>
+      <div id="postWrapper" style="display:none;">
+         <div class="post-header">
+            <a href="/blog/" style="color:#b30ce6;display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.5rem;font-size:1.4rem;text-decoration:none;"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+            <h1 id="postTitle"></h1>
+            <div class="post-meta" id="postMeta"></div>
+            <div class="post-image" id="postImage"></div>
+         </div>
+         <div class="post-content" id="postBody"></div>
+         <div class="social-share">
+            <h2>Share this article:</h2>
+            <div class="share-buttons">
+               <a href="#" class="share-btn facebook" data-share-network="facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+               <a href="#" class="share-btn linkedin" data-share-network="linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
+               <a href="#" class="share-btn whatsapp" data-share-network="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+         </div>
+      </div>
+      <div id="errorState" style="display:none;text-align:center;padding:5rem 0;">
+         <i class="fas fa-exclamation-circle" style="color:#e74c3c;font-size:3rem;"></i>
+         <p id="errorMessage" style="margin-top:1.5rem;color:#e74c3c;font-size:1.6rem;"></p>
+         <a href="/blog/" class="btn" style="display:inline-block;margin-top:2rem;">&larr; Back to Blog</a>
+      </div>
+   </div>
+</section>
