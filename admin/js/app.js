@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 // ── Tab Navigation (with persistence) ─────────────────────
-const VALID_TABS = ['dashboard','visits','jobs','blog','newsletter','gallery','gemini-ai'];
+const VALID_TABS = ['dashboard','visits','reviews','jobs','blog','newsletter','gallery','gemini-ai'];
 
 function switchTab(tabName) {
     if (!VALID_TABS.includes(tabName)) tabName = 'dashboard';
@@ -28,6 +28,7 @@ function switchTab(tabName) {
     sessionStorage.setItem('adm_active_tab', tabName);
 
     if (tabName === 'visits') loadVisits();
+    if (tabName === 'reviews') loadReviews();
     if (tabName === 'blog') loadBlogPosts();
     if (tabName === 'newsletter') loadNewsletterSection();
     if (tabName === 'jobs') loadJobs();
@@ -168,6 +169,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     loadBlogPosts();
     loadNewsletterData();
     if (typeof loadVisits === 'function') loadVisits();
+    if (typeof loadReviews === 'function') loadReviews();
     loadRepairs();
     if (typeof loadGallery === 'function') loadGallery();
     document.getElementById('lastUpdate').textContent = new Date().toLocaleString('en-ZA');

@@ -10,9 +10,11 @@ import { initDeferred } from './lib/deferred.js';
 import { initLazyVideos } from './lib/lazy-video.js';
 import { logPageView } from './lib/visits.js';
 import { bindNewsletterForm } from './ui.js';
+import { initNavDropdowns } from './lib/nav-dropdown.js';
 
 onReady(() => {
     initSiteChrome();
+    initNavDropdowns();
     initReveal();
     initBackToTop();
     bindNewsletterForm();

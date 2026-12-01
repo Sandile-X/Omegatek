@@ -13,6 +13,7 @@ import {
     onReady,
     refreshAos
 } from '../site-shell.js';
+import { fetchReviews, reviewCard, summaryHtml } from '../lib/reviews.js';
 
 function initContactForm() {
     const contactForm = document.getElementById('contactForm');
@@ -142,49 +143,15 @@ function initBookingModal() {
     });
 }
 
-function initReviewsSlider() {
-    const reviewsSlides = Array.from(document.querySelectorAll('.reviews-slide'));
-    const navigationDots = Array.from(document.querySelectorAll('.reviews-nav .dot'));
-    if (!reviewsSlides.length || !navigationDots.length) {
-        return;
-    }
-
-    let currentSlide = 0;
-    let intervalId = null;
-
-    const showSlide = (slideIndex) => {
-        reviewsSlides.forEach((slide) => slide.classList.remove('active'));
-        navigationDots.forEach((dot) => dot.classList.remove('active'));
-        reviewsSlides[slideIndex]?.classList.add('active');
-        navigationDots[slideIndex]?.classList.add('active');
-        currentSlide = slideIndex;
-    };
-
-    const nextSlide = () => {
-        showSlide((currentSlide + 1) % reviewsSlides.length);
-    };
-
-    const start = () => {
-        intervalId = window.setInterval(nextSlide, 90000);
-    };
-
-    const stop = () => {
-        window.clearInterval(intervalId);
-    };
-
-    navigationDots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-            stop();
-            showSlide(index);
-            start();
-        });
-    });
-
-    document.querySelector('.reviews-container')?.addEventListener('mouseenter', stop);
-    document.querySelector('.reviews-container')?.addEventListener('mouseleave', start);
-
-    showSlide(0);
-    start();
+async function initHomeReviews() {
+    const list = document.getElementById('homeRvList');
+    if (!list) return;
+    const data = await fetchReviews();
+    const summary = document.getElementById('homeRvSummary');
+    if (summary) summary.innerHTML = summaryHtml(data);
+    list.innerHTML = data.reviews.length
+        ? `<div class="rv-grid">${data.reviews.slice(0, 3).map(reviewCard).join('')}</div>`
+        : '<p class="rv-empty">No reviews yet. Had a repair, app or website from us? You could be the first to leave one.</p>';
 }
 
 function activatePortfolioTab(tabName, scrollIntoView = false) {
@@ -382,7 +349,7 @@ async function bootstrapHomePage() {
     initTypewriter();
     initContactForm();
     initBookingModal();
-    initReviewsSlider();
+    initHomeReviews();
     initPortfolioTabs();
     initFrameSequence();
     initCursorGlow('#cursorGlow');

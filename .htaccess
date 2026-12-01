@@ -239,7 +239,7 @@ ErrorDocument 500 /404.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^(newsletter_data|order_data|dev|config|logs|src|scripts|node_modules)/.*$ - [F,L]
-    RewriteRule ^admin/(order_data|newsletter_data|rate_limit_data|visit_data)/ - [F,L]
+    RewriteRule ^admin/(order_data|newsletter_data|rate_limit_data|visit_data|review_data)/ - [F,L]
     # Block direct access to APK files outside the secure download API
     RewriteRule ^downloads/apks/.*\.apk$ - [F,L]
 </IfModule>

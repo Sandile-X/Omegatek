@@ -1,0 +1,93 @@
+<!--meta
+{
+  "id": "reviews",
+  "path": "/reviews",
+  "title": "Customer Reviews | Omegatek Solutions, Midrand",
+  "description": "Read what customers say about Omegatek's device repairs, business software and websites, or leave your own review. Every review is from a real customer.",
+  "js": "reviews",
+  "breadcrumb": [
+    [
+      "Reviews",
+      "/reviews"
+    ]
+  ],
+  "priority": 0.6
+}
+-->
+<section class="rv-page">
+   <div class="rv-wrap">
+      <header class="rv-head">
+         <p class="rv-eyebrow">Real customers, unedited</p>
+         <h1>Customer reviews</h1>
+         <p class="rv-lead">Had a repair, an app or a website from us? Tell others how it went. Good or bad, every honest review helps.</p>
+         <div class="rv-actions" style="margin-top:2rem">
+            <a class="rv-btn" href="#write"><i class="fas fa-pen" aria-hidden="true"></i> Write a review</a>
+            <a class="rv-btn ghost" href="{{site.google.profileUrl}}" target="_blank" rel="noopener"><i class="fab fa-google" aria-hidden="true"></i> See us on Google</a>
+         </div>
+      </header>
+
+      <div class="rv-summary" id="rvSummary" aria-live="polite"></div>
+      <div id="rvList"><p class="rv-empty">Loading reviews…</p></div>
+
+      <div class="rv-form-wrap" id="write">
+         <form class="rv-form" id="rvForm" data-google="{{site.google.reviewUrl}}" novalidate>
+            <h2>Write a review</h2>
+            <p class="rv-hint">Reviews appear after a quick check that they're genuine. We never publish your email address.</p>
+
+            <fieldset class="rv-field rv-rating">
+               <legend>Your rating</legend>
+               <div class="rv-star-input">
+                  <input type="radio" id="rvStar5" name="rating" value="5"><label class="star" for="rvStar5" title="5 stars - excellent">★</label>
+                  <input type="radio" id="rvStar4" name="rating" value="4"><label class="star" for="rvStar4" title="4 stars - good">★</label>
+                  <input type="radio" id="rvStar3" name="rating" value="3"><label class="star" for="rvStar3" title="3 stars - okay">★</label>
+                  <input type="radio" id="rvStar2" name="rating" value="2"><label class="star" for="rvStar2" title="2 stars - poor">★</label>
+                  <input type="radio" id="rvStar1" name="rating" value="1"><label class="star" for="rvStar1" title="1 star - bad">★</label>
+               </div>
+            </fieldset>
+
+            <div class="rv-row">
+               <div class="rv-field">
+                  <label for="rvName">Your name</label>
+                  <input id="rvName" name="name" autocomplete="name" maxlength="60" required placeholder="e.g. Thabo M.">
+               </div>
+               <div class="rv-field">
+                  <label for="rvLocation">Area <span style="font-weight:400">(optional)</span></label>
+                  <input id="rvLocation" name="location" maxlength="60" placeholder="e.g. Midrand">
+               </div>
+            </div>
+
+            <div class="rv-row">
+               <div class="rv-field">
+                  <label for="rvService">What did we help with?</label>
+                  <select id="rvService" name="service">
+                     <option value="repair">Device repair</option>
+                     <option value="software">Business software</option>
+                     <option value="web">Website / app</option>
+                     <option value="audio">Audio plugin</option>
+                     <option value="tools">Free tools</option>
+                     <option value="other">Something else</option>
+                  </select>
+               </div>
+               <div class="rv-field">
+                  <label for="rvEmail">Email <span style="font-weight:400">(optional, never shown)</span></label>
+                  <input id="rvEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="So we can reply to you">
+               </div>
+            </div>
+
+            <div class="rv-field">
+               <label for="rvText">Your review</label>
+               <textarea id="rvText" name="text" maxlength="1500" required placeholder="What did you bring in or ask for, and how did it go?"></textarea>
+            </div>
+
+            <div class="rv-hp" aria-hidden="true"><label for="rvWebsite">Website</label><input id="rvWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+
+            <label class="rv-consent"><input type="checkbox" name="consent" required> <span>I'm a real customer and Omegatek may publish this review with my name and area on this website. (See our <a href="/privacy-policy">privacy policy</a>.)</span></label>
+
+            <div style="display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap">
+               <button type="submit" class="rv-btn"><i class="fas fa-paper-plane" aria-hidden="true"></i> Submit review</button>
+               <p class="rv-status" id="rvStatus" role="status"></p>
+            </div>
+         </form>
+      </div>
+   </div>
+</section>

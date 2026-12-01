@@ -133,7 +133,7 @@ async function buildIcons() {
     }
 
     const sources = [
-        ...walk('src', '.html'), ...walk('js', '.js'),
+        ...walk('src', '.html'), ...walk('js', '.js'), 'scripts/build.mjs',
     ].map(read).join('\n');
     const NON_ICON = new Set(['fa-solid', 'fa-regular', 'fa-brands', 'fa-spin', 'fa-pulse', 'fa-fw', 'fa-lg', 'fa-xl', 'fa-2x', 'fa-3x', 'fa-4x', 'fa-5x', 'fa-xs', 'fa-sm', 'fa-beat', 'fa-bounce', 'fa-fade', 'fa-shake', 'fa-flip', 'fa-li', 'fa-ul', 'fa-stack', 'fa-inverse', 'fa-border', 'fa-rotate-90']);
     const used = new Set([...sources.matchAll(/\bfa-([a-z0-9-]+)\b/g)].map((m) => m[0]).filter((c) => !NON_ICON.has(c)));
@@ -513,9 +513,15 @@ ${faq.map(([q, a]) => `    <details class="faq-item"><summary>${escapeHtml(q)}</
 }
 
 function navHtml(currentPath) {
+    const isActive = (item) => [].concat(item.match || []).some((m) => currentPath.startsWith(m));
     return site.nav.map((item) => {
-        const active = item.match && currentPath.startsWith(item.match);
-        return `         <a href="${item.href}"${active ? ' class="active" aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`;
+        const active = isActive(item);
+        const link = `<a href="${item.href}"${active ? ' class="active" aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`;
+        if (!item.children) return `         ${link}`;
+        // Dropdown: the parent link still works on its own (hub page); the menu opens on hover/focus on desktop
+        // and is listed inline in the mobile menu.
+        const children = item.children.map((c) => `<a href="${c.href}" class="nav-dd-item"><span>${escapeHtml(c.label)}</span>${c.note ? `<small>${escapeHtml(c.note)}</small>` : ''}</a>`).join('');
+        return `         <div class="nav-dd">${link}<button type="button" class="nav-dd-toggle" aria-expanded="false" aria-label="${escapeHtml(item.label)} menu"><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="nav-dd-menu">${children}</div></div>`;
     }).join('\n');
 }
 

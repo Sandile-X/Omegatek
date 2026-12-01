@@ -45,23 +45,36 @@
       "match": "/tools"
     },
     {
-      "label": "Software",
-      "href": "/#portfolio"
-    },
-    {
       "label": "Repairs",
       "href": "/services",
       "match": "/services"
     },
     {
-      "label": "Web & Apps",
-      "href": "/web-development",
-      "match": "/web-development"
-    },
-    {
-      "label": "Audio Plugins",
-      "href": "/audio-software",
-      "match": "/audio-software"
+      "label": "Software",
+      "href": "/software",
+      "match": [
+        "/software",
+        "/web-development",
+        "/audio-software",
+        "/apps"
+      ],
+      "children": [
+        {
+          "label": "Business apps",
+          "href": "/software#business",
+          "note": "Stock-taking, access control, asset tracking"
+        },
+        {
+          "label": "Web & app development",
+          "href": "/web-development",
+          "note": "Websites, dashboards, custom apps"
+        },
+        {
+          "label": "Audio plugins",
+          "href": "/audio-software",
+          "note": "VST3 plugins for producers"
+        }
+      ]
     },
     {
       "label": "Blog",
@@ -96,5 +109,9 @@
       "title": "AlphaGuard — SA driver licence & vehicle disc access control",
       "description": "Reads SA driver licence and licence-disc barcodes on Chainway scanners and logs access offline."
     }
-  ]
+  ],
+  "google": {
+    "profileUrl": "https://www.google.com/search?kgmid=/g/11vq9msl2v&q=Omegatek+Solutions",
+    "reviewUrl": "https://www.google.com/search?kgmid=/g/11vq9msl2v&q=Omegatek+Solutions"
+  }
 }

@@ -31,6 +31,7 @@
 .fa-chart-line::before{content:"\f201"}
 .fa-check::before{content:"\f00c"}
 .fa-check-circle::before{content:"\f058"}
+.fa-chevron-down::before{content:"\f078"}
 .fa-circle::before{content:"\f111"}
 .fa-circle-check::before{content:"\f058"}
 .fa-circle-xmark::before{content:"\f057"}
@@ -65,6 +66,7 @@
 .fa-folder::before{content:"\f07b"}
 .fa-globe::before{content:"\f0ac"}
 .fa-globe-africa::before{content:"\f57c"}
+.fa-google::before{content:"\f1a0"}
 .fa-graduation-cap::before{content:"\f19d"}
 .fa-handshake::before{content:"\f2b5"}
 .fa-headphones::before{content:"\f025"}
@@ -94,6 +96,8 @@
 .fa-music::before{content:"\f001"}
 .fa-node-js::before{content:"\f3d3"}
 .fa-paint-brush::before{content:"\f1fc"}
+.fa-paper-plane::before{content:"\f1d8"}
+.fa-pen::before{content:"\f304"}
 .fa-percent::before{content:"\25"}
 .fa-phone::before{content:"\f095"}
 .fa-php::before{content:"\f457"}
@@ -103,7 +107,6 @@
 .fa-power-off::before{content:"\f011"}
 .fa-python::before{content:"\f3e2"}
 .fa-qrcode::before{content:"\f029"}
-.fa-quote-right::before{content:"\f10e"}
 .fa-react::before{content:"\f41b"}
 .fa-redo::before{content:"\f01e"}
 .fa-rocket::before{content:"\f135"}
@@ -124,7 +127,6 @@
 .fa-sort-amount-up::before{content:"\f161"}
 .fa-spinner::before{content:"\f110"}
 .fa-star::before{content:"\f005"}
-.fa-star-half-alt::before{content:"\f5c0"}
 .fa-stethoscope::before{content:"\f0f1"}
 .fa-stop::before{content:"\f04d"}
 .fa-store::before{content:"\f54e"}
@@ -143,7 +145,6 @@
 .fa-twitter::before{content:"\f099"}
 .fa-undo::before{content:"\f0e2"}
 .fa-user::before{content:"\f007"}
-.fa-user-circle::before{content:"\f2bd"}
 .fa-users::before{content:"\f0c0"}
 .fa-vial::before{content:"\f492"}
 .fa-video::before{content:"\f03d"}

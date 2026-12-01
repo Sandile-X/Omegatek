@@ -91,6 +91,7 @@ Thumbs.db
 desktop.ini
 # first-party visit log (server data, never commit)
 admin/visit_data/
+admin/review_data/
 
 # local FTP deploy state
 .deploy-state.json

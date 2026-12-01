@@ -59,6 +59,9 @@ $csrfToken = csrf_token();
     <div class="nav-item" data-tab="visits" onclick="switchTab('visits')">
         <i class="fas fa-chart-line"></i><span>Visits</span>
     </div>
+    <div class="nav-item" data-tab="reviews" onclick="switchTab('reviews')">
+        <i class="fas fa-star"></i><span>Reviews</span><span id="reviewsPendingBadge" class="nav-badge" style="display:none;margin-left:auto;background:#b30ce6;color:#fff;border-radius:999px;font-size:11px;padding:1px 8px"></span>
+    </div>
 
     <p class="sidebar-label">Repairs</p>
     <div class="nav-item" data-tab="jobs" onclick="switchTab('jobs')">
@@ -208,6 +211,30 @@ $csrfToken = csrf_token();
             <div class="card"><div class="card-title"><i class="fas fa-mobile-alt"></i> Devices &amp; browsers</div><div id="visitsDevices"></div>
                 <div class="card-title" style="margin-top:18px"><i class="fas fa-bullhorn"></i> Campaigns &amp; countries</div><div id="visitsCampaigns"></div></div>
         </div>
+    </section>
+
+    <!-- ─── REVIEWS ───────────────────────────────────── -->
+    <section id="reviews" class="content-section">
+        <div class="section-header" style="border-left:4px solid #f5a623">
+            <div>
+                <h1 class="page-title">Reviews</h1>
+                <p class="page-subtitle">Reviews from /reviews only appear on the site after you approve them &mdash; <span id="reviewsStatus"></span></p>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+                <select id="reviewsFilter" onchange="renderReviews()" class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                    <option value="pending">Waiting for approval</option>
+                    <option value="approved">Published</option>
+                    <option value="rejected">Hidden</option>
+                    <option value="all">All</option>
+                </select>
+                <button onclick="loadReviews()" class="btn-primary"><i class="fas fa-sync-alt"></i> Refresh</button>
+            </div>
+        </div>
+        <div class="card" style="margin-bottom:16px;font-size:13px;line-height:1.6">
+            <strong>Ask customers for a review:</strong> send them <a href="https://omegateksolutions.co.za/reviews#write" target="_blank" rel="noopener" style="color:#b30ce6">omegateksolutions.co.za/reviews#write</a>.
+            After submitting, they're offered a one-tap way to post the same review on your Google profile.
+        </div>
+        <div id="reviewsList"></div>
     </section>
 
     <!-- ─── REPAIR JOBS ───────────────────────────────── -->
@@ -657,6 +684,7 @@ $csrfToken = csrf_token();
 <script src="js/newsletter.js"></script>
 <script src="js/jobs.js"></script>
 <script src="js/visits.js"></script>
+<script src="js/reviews.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/app.js"></script>
 <script src="js/dashboard-analytics.js"></script>
