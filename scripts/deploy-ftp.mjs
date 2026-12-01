@@ -100,7 +100,18 @@ async function saveState(remoteToo) {
 }
 
 if (!DRY) {
-    await connect();
+    // The host sometimes refuses a CI runner's address for a while: retry the first
+    // connection with backoff, but never retry a rejected login (cPanel locks those out).
+    for (let attempt = 1; ; attempt += 1) {
+        try {
+            await connect();
+            break;
+        } catch (error) {
+            if (/^5\d\d/.test(String(error.code)) || attempt >= 5) throw error;
+            console.log(`  could not connect (${error.code || error.message}) — retrying in ${attempt * 20}s…`);
+            await new Promise((r) => setTimeout(r, attempt * 20000));
+        }
+    }
     console.log(`· connected to ${host}${secure ? ' (FTPS)' : ''}`);
 }
 const localState = fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : {};
