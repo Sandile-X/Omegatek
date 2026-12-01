@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Parlor - Elegant Bodysuits for Every Occasion</title>
+    <link rel="stylesheet" href="styles.css">    <link rel="stylesheet" href="mobile-fixes.css">    <link rel="stylesheet" href="cart-mobile-fix.css">    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <span>Body Parlor</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#products" class="nav-link">Products</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#" class="nav-link cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay muted loop playsinline id="heroVideo">
+            <source src="videos/promo.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text" id="heroText" style="opacity: 0;">
+                <h1 class="hero-title">
+                    <span class="title-line">Elegance</span>
+                    <span class="title-line">Redefined</span>
+                </h1>
+                <p class="hero-subtitle">Where sophistication meets confidence. Discover bodysuits that transform every occasion into an unforgettable moment.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">
+                        <span>Explore Collection</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <span>Our Story</span>
+                        <i class="fas fa-play"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <p>Scroll to explore</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-image" data-scroll>
+                <img src="images/1.jpg" alt="Body Parlor Elegance">
+                <div class="about-image-overlay">
+                    <div class="floating-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Premium Quality</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content" data-scroll>
+                <span class="section-label">About Us</span>
+                <h2 class="section-title">Crafting Confidence, One Bodysuit at a Time</h2>
+                <p class="about-description">
+                    Body Parlor was born from a singular vision: to create bodysuits that don't just fit your body, but celebrate it. Each piece is a masterwork of design, blending timeless elegance with contemporary edge.
+                </p>
+                <div class="about-features">
+                    <div class="feature-card">
+                        <i class="fas fa-crown"></i>
+                        <h3>Premium Materials</h3>
+                        <p>Luxurious fabrics that feel as good as they look</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <h3>Artisan Crafted</h3>
+                        <p>Meticulous attention to every stitch and seam</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-infinity"></i>
+                        <h3>Timeless Design</h3>
+                        <p>Styles that transcend fleeting trends</p>
+                    </div>
+                </div>
+                <a href="#products" class="btn btn-primary">
+                    <span>View Collection</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Preview Section -->
+    <section id="products" class="products">
+        <div class="products-header" data-scroll>
+            <span class="section-label">Our Collection</span>
+            <h2 class="section-title">Signature Pieces</h2>
+            <p class="section-subtitle">Discover bodysuits designed to make you feel unstoppable</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card" data-scroll>
+                <div class="product-image">
+                    <img src="images/NECK.jpg" alt="Neck Metrical Jumpsuit" class="product-img">
+                    <div class="product-overlay">
+                        <button class="quick-view"><i class="fas fa-eye"></i> Quick View</button>
+                        <button class="add-to-cart"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+                    </div>
+                    <span class="product-badge new">New</span>
+                </div>
+                <div class="product-info">
+                    <h3>Neck Metrical Jumpsuit</h3>
+                    <p>Elegant jumpsuit with unique neckline design</p>
+                    <div class="product-price">
+                        <span class="price">R300</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-scroll>
+                <div class="product-image">
+                    <img src="images/LONG.jpg" alt="Long Two Piece" class="product-img">
+                    <div class="product-overlay">
+                        <button class="quick-view"><i class="fas fa-eye"></i> Quick View</button>
+                        <button class="add-to-cart"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+                    </div>
+                    <span class="product-badge bestseller">Bestseller</span>
+                </div>
+                <div class="product-info">
+                    <h3>Long Two Piece</h3>
+                    <p>Sophisticated two-piece set for versatile styling</p>
+                    <div class="product-price">
+                        <span class="price">R350</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-scroll>
+                <div class="product-image">
+                    <img src="images/BACK OPEN.jpg" alt="Backopen Jumpsuit" class="product-img">
+                    <div class="product-overlay">
+                        <button class="quick-view"><i class="fas fa-eye"></i> Quick View</button>
+                        <button class="add-to-cart"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Backopen Jumpsuit</h3>
+                    <p>Stunning jumpsuit with elegant open-back design</p>
+                    <div class="product-price">
+                        <span class="price">R350</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-scroll>
+                <div class="product-image">
+                    <img src="images/RIBBED LONG.jpg" alt="Ribbed Long Sleeve Jumpsuit" class="product-img">
+                    <div class="product-overlay">
+                        <button class="quick-view"><i class="fas fa-eye"></i> Quick View</button>
+                        <button class="add-to-cart"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+                    </div>
+                    <span class="product-badge limited">Limited</span>
+                </div>
+                <div class="product-info">
+                    <h3>Ribbed Long Sleeve Jumpsuit</h3>
+                    <p>Textured ribbed jumpsuit perfect for any occasion</p>
+                    <div class="product-price">
+                        <span class="price">R350</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-scroll>
+                <div class="product-image">
+                    <img src="images/RIBBED SHORT.jpg" alt="Ribbed Short Jumpsuit" class="product-img">
+                    <div class="product-overlay">
+                        <button class="quick-view"><i class="fas fa-eye"></i> Quick View</button>
+                        <button class="add-to-cart"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Ribbed Short Jumpsuit</h3>
+                    <p>Chic ribbed jumpsuit with modern short sleeves</p>
+                    <div class="product-price">
+                        <span class="price">R250</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-scroll>
+                <div class="product-image">
+                    <img src="images/OUTDOOR.jpg" alt="Outdoor Yoga Jumpsuit" class="product-img">
+                    <div class="product-overlay">
+                        <button class="quick-view"><i class="fas fa-eye"></i> Quick View</button>
+                        <button class="add-to-cart"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+                    </div>
+                    <span class="product-badge new">New</span>
+                </div>
+                <div class="product-info">
+                    <h3>Outdoor Yoga Jumpsuit</h3>
+                    <p>Premium activewear jumpsuit for yoga and fitness</p>
+                    <div class="product-price">
+                        <span class="price">R450</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="products-cta" data-scroll>
+            <a href="products.html" class="btn btn-primary btn-large">
+                <span>View Full Collection</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div> -->
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="gallery-header" data-scroll>
+            <span class="section-label">Gallery</span>
+            <h2 class="section-title">Visual Stories</h2>
+            <p class="section-subtitle">A glimpse into the Body Parlor universe</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-scroll>
+                <img src="images/2.jpg" alt="Gallery Image 1">
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+            <div class="gallery-item video-item" data-scroll>
+                <video loop muted>
+                    <source src="videos/1.mp4" type="video/mp4">
+                </video>
+                <div class="gallery-overlay">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            <div class="gallery-item" data-scroll>
+                <img src="images/3.jpg" alt="Gallery Image 2">
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+            <div class="gallery-item" data-scroll>
+                <img src="images/4.jpg" alt="Gallery Image 3">
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+            <div class="gallery-item video-item" data-scroll>
+                <video loop muted>
+                    <source src="videos/2.mp4" type="video/mp4">
+                </video>
+                <div class="gallery-overlay">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            <div class="gallery-item video-item" data-scroll>
+                <video loop muted>
+                    <source src="videos/3.mp4" type="video/mp4">
+                </video>
+                <div class="gallery-overlay">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <div class="contact-info" data-scroll>
+                <span class="section-label">Get In Touch</span>
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="contact-description">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+                
+                <div class="contact-details">
+                    <!--
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>Nelson Mandela Square, Sandton City, Johannesburg</p>
+                        </div>
+                    </div>
+                    -->
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>064 807 9732</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp Us</h4>
+                            <p>064 807 9732</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>hello@bodyparlor.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Mon - Sat: 10AM - 8PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper" data-scroll>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" required>
+                        <label for="name">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Your Email</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone">
+                        <label for="phone">Phone Number</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" rows="5" required></textarea>
+                        <label for="message">Your Message</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!--
+        <div class="map-container" data-scroll>
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.7837486891897!2d28.04796631501791!3d-26.107481283474934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e950c68f0406a51%3A0x238ac9d9b1d34041!2sNelson%20Mandela%20Square!5e0!3m2!1sen!2sza!4v1699555555555!5m2!1sen!2sza" 
+                width="100%" 
+                height="500" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        -->
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-gem"></i>
+                    <span>Body Parlor</span>
+                </div>
+                <p>Elevating your style, one bodysuit at a time. Experience fashion that celebrates your unique beauty.</p>
+                <div class="newsletter">
+                    <h4>Join Our Style Community</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Body Parlor. All rights reserved. Designed by <a href="https://www.facebook.com/sandile.milanzi.10/" target="_blank" style="color: var(--primary); text-decoration: none; transition: var(--transition-base);">Omegatek Solutions</a>.</p>
+            <div class="payment-icons">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <i class="fab fa-cc-paypal"></i>
+                <i class="fab fa-cc-apple-pay"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Quick View Modal -->
+    <div class="quick-view-modal" id="quickViewModal">
+        <div class="quick-view-content">
+            <button class="quick-view-close" id="quickViewClose">&times;</button>
+            <div class="quick-view-product">
+                <div class="quick-view-icon">
+                    <div id="quickViewIcon" class="quick-view-image-container">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                </div>
+                <div class="quick-view-details">
+                    <h2 id="quickViewName">Product Name</h2>
+                    <p id="quickViewDescription">Product description</p>
+                    <div class="quick-view-price" id="quickViewPrice">R300</div>
+                    <div class="quick-view-sizes">
+                        <h4>Select Size:</h4>
+                        <div class="size-options">
+                            <button class="size-option" data-size="XS">XS</button>
+                            <button class="size-option" data-size="S">S</button>
+                            <button class="size-option selected" data-size="M">M</button>
+                            <button class="size-option" data-size="L">L</button>
+                            <button class="size-option" data-size="XL">XL</button>
+                        </div>
+                    </div>
+                    <div class="quick-view-actions">
+                        <button class="btn btn-primary" id="quickViewAddToCart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                        <button class="btn btn-secondary" id="quickViewClose2">
+                            <span>Close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Overlay -->
+    <div class="quick-view-overlay" id="quickViewOverlay"></div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-bag"></i> Your Cart</h2>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-empty" id="cartEmpty">
+            <i class="fas fa-shopping-bag"></i>
+            <p>Your cart is empty</p>
+            <a href="#products" class="btn btn-primary">Start Shopping</a>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cartTotal">R0</span>
+            </div>
+            <button class="btn btn-primary btn-whatsapp" id="whatsappCheckout">
+                <i class="fab fa-whatsapp"></i>
+                <span>Checkout via WhatsApp</span>
+            </button>
+            <button class="btn btn-secondary" id="clearCart">
+                <i class="fas fa-trash"></i>
+                <span>Clear Cart</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

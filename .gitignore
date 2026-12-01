@@ -46,6 +46,7 @@ demo/frames/
 
 # ── Video & Large Binary Assets (too large for git) ─────────
 *.mp4
+!clients/**/*.mp4
 # …except the background videos the site actually uses
 !images2/hero1.mp4
 !images2/webdev.mp4

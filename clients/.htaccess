@@ -1,0 +1,5 @@
+# Client sites showcased from omegateksolutions.co.za/clients/.
+# Keep them out of search results here (the clients own the brand and content).
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, follow"
+</IfModule>
