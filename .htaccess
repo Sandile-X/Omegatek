@@ -45,6 +45,8 @@ RewriteRule ^blog/blog-post-([a-z0-9-]+?)(\.html)?/?$ /blog/$1 [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
 RewriteRule ^ /%1 [R=301,L]
 RewriteCond %{REQUEST_URI} !^/(admin|apps|demo)/
+# Search-engine verification files must be served at their exact .html URL
+RewriteCond %{REQUEST_URI} !^/google[0-9a-f]+\.html$
 RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[\s?]
 RewriteRule ^ /%1 [R=301,L]
 
