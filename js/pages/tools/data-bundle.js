@@ -24,13 +24,13 @@ if (body) {
 
     const draw = () => {
         body.innerHTML = rows.map((r, i) => `<tr data-row="${i}">
-            <td>${field(i, 'name', r.name, 'aria-label="Bundle name"')}</td>
-            <td>${field(i, 'price', r.price, 'inputmode="decimal" aria-label="Price in rand" style="max-width:9rem"')}</td>
-            <td>${field(i, 'size', r.size, 'inputmode="decimal" aria-label="Size" style="max-width:8rem"')}</td>
-            <td><select class="tool-select" data-i="${i}" data-k="unit" aria-label="Unit" style="max-width:8rem"><option${r.unit === 'GB' ? ' selected' : ''}>GB</option><option${r.unit === 'MB' ? ' selected' : ''}>MB</option></select></td>
-            <td>${field(i, 'days', r.days, 'inputmode="numeric" aria-label="Validity in days" style="max-width:7rem"')}</td>
-            <td class="pg"></td><td class="pd"></td>
-            <td><button type="button" class="tool-btn small ghost" data-del="${i}" aria-label="Remove ${escapeHtml(r.name)}"><i class="fas fa-trash" aria-hidden="true"></i></button></td>
+            <td class="full" data-label="Bundle">${field(i, 'name', r.name, 'aria-label="Bundle name"')}</td>
+            <td data-label="Price (R)">${field(i, 'price', r.price, 'inputmode="decimal" aria-label="Price in rand" style="max-width:9rem"')}</td>
+            <td data-label="Size">${field(i, 'size', r.size, 'inputmode="decimal" aria-label="Size" style="max-width:8rem"')}</td>
+            <td data-label="Unit"><select class="tool-select" data-i="${i}" data-k="unit" aria-label="Unit" style="max-width:8rem"><option${r.unit === 'GB' ? ' selected' : ''}>GB</option><option${r.unit === 'MB' ? ' selected' : ''}>MB</option></select></td>
+            <td data-label="Valid (days)">${field(i, 'days', r.days, 'inputmode="numeric" aria-label="Validity in days" style="max-width:7rem"')}</td>
+            <td class="pg" data-label="Per GB"></td><td class="pd" data-label="Per day"></td>
+            <td class="del"><button type="button" class="tool-btn small ghost" data-del="${i}" aria-label="Remove ${escapeHtml(r.name)}"><i class="fas fa-trash" aria-hidden="true"></i></button></td>
         </tr>`).join('');
         compute();
     };

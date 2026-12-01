@@ -231,6 +231,10 @@ function initFrameSequence() {
     if (!section || !sticky || !canvas || !cta || !cards.length) {
         return;
     }
+    // Phones get the static stacked version (see style.css) — no frames, no scroll handler.
+    if (window.matchMedia('(max-width: 768px)').matches) {
+        return;
+    }
 
     const frameCount = 48;
     const frames = new Array(frameCount);

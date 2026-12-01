@@ -21,11 +21,11 @@ const body = $('#invTable tbody');
 if (body) {
     const rows = APPLIANCES.map((a) => ({ ...a, qty: a.qty ?? 1, on: Boolean(a.essential) }));
     body.innerHTML = rows.map((r, i) => `<tr>
-        <td><input type="checkbox" class="tool-check" data-i="${i}" data-k="on" ${r.on ? 'checked' : ''} aria-label="Include ${escapeHtml(r.name)}"></td>
-        <td>${escapeHtml(r.name)}</td>
-        <td><input class="tool-input" data-i="${i}" data-k="watts" value="${r.watts}" inputmode="numeric" style="max-width:8rem" aria-label="${escapeHtml(r.name)} watts"></td>
-        <td><input class="tool-input" data-i="${i}" data-k="qty" value="${r.qty}" inputmode="numeric" style="max-width:6rem" aria-label="${escapeHtml(r.name)} quantity"></td>
-        <td><input class="tool-input" data-i="${i}" data-k="hours" value="${r.hours}" inputmode="decimal" style="max-width:7rem" aria-label="${escapeHtml(r.name)} hours"></td>
+        <td class="chk" data-label="Include"><input type="checkbox" class="tool-check" data-i="${i}" data-k="on" ${r.on ? 'checked' : ''} aria-label="Include ${escapeHtml(r.name)}"></td>
+        <td class="name">${escapeHtml(r.name)}</td>
+        <td data-label="Watts"><input class="tool-input" data-i="${i}" data-k="watts" value="${r.watts}" inputmode="numeric" style="max-width:8rem" aria-label="${escapeHtml(r.name)} watts"></td>
+        <td data-label="Qty"><input class="tool-input" data-i="${i}" data-k="qty" value="${r.qty}" inputmode="numeric" style="max-width:6rem" aria-label="${escapeHtml(r.name)} quantity"></td>
+        <td data-label="Hours on"><input class="tool-input" data-i="${i}" data-k="hours" value="${r.hours}" inputmode="decimal" style="max-width:7rem" aria-label="${escapeHtml(r.name)} hours"></td>
     </tr>`).join('');
 
     const outageEl = $('#invOutage');

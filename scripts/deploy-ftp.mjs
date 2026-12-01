@@ -8,7 +8,7 @@
  *   npm run deploy -- --all   re-upload everything
  *
  * Credentials come from .env (gitignored): FTP_HOST, FTP_USER, FTP_PASSWORD,
- * optional FTP_DIR (default /public_html), FTP_SECURE (default true).
+ * optional FTP_DIR (default: the FTP account's home, which is public_html), FTP_SECURE (default true).
  * Uploads git-tracked files plus the build output, minus the same excludes as
  * the workflow. Never deletes anything on the server.
  */
@@ -43,10 +43,10 @@ function loadEnv() {
 }
 
 const env = { ...loadEnv(), ...process.env };
-const host = env.FTP_HOST || 'omegateksolutions.co.za';
+const host = env.FTP_HOST || 'cp78.domains.co.za';
 const user = env.FTP_USER || env.FTP_USERNAME;
 const password = env.FTP_PASSWORD;
-const remoteRoot = (env.FTP_DIR || '/public_html').replace(/\/$/, '');
+const remoteRoot = (env.FTP_DIR ?? '').replace(/\/$/, '');
 const secure = (env.FTP_SECURE ?? 'true') !== 'false';
 
 if (!DRY && (!user || !password)) {
@@ -78,30 +78,57 @@ if (!changed.length) {
     process.exit(0);
 }
 
-const client = new Client(60000);
-try {
+// Upload in an order that keeps the live site consistent: assets first, HTML last.
+const rank = (f) => (f.startsWith('assets/') ? 0 : f.endsWith('.html') ? 2 : 1);
+changed.sort(([a], [b]) => rank(a) - rank(b));
+
+// Shared hosts drop long FTPS sessions, so reconnect and resume instead of stopping.
+const MAX_RETRIES = 8;
+let client = null;
+let currentDir = null;
+async function connect() {
+    if (client) client.close();
+    client = new Client(60000);
     await client.access({ host, user, password, secure, secureOptions: { servername: host } });
+    currentDir = null;
+}
+
+let done = 0;
+let retries = 0;
+try {
+    await connect();
     console.log(`· connected to ${host}${secure ? ' (FTPS)' : ''}`);
-    // Upload in an order that keeps the live site consistent: assets first, HTML last.
-    const rank = (f) => (f.startsWith('assets/') ? 0 : f.endsWith('.html') ? 2 : 1);
-    changed.sort(([a], [b]) => rank(a) - rank(b));
-    let done = 0;
-    for (const [file, hash] of changed) {
+    for (let i = 0; i < changed.length; ) {
+        const [file, hash] = changed[i];
         const remote = `${remoteRoot}/${file}`;
-        await client.ensureDir(path.posix.dirname(remote));
-        await client.uploadFrom(path.join(ROOT, file), path.posix.basename(remote));
-        state[file] = hash;
-        done += 1;
-        if (done % 25 === 0 || done === changed.length) {
-            fs.writeFileSync(STATE_FILE, JSON.stringify(state));
-            console.log(`  ${done}/${changed.length}`);
+        const dir = path.posix.dirname(remote);
+        try {
+            if (dir !== currentDir) {
+                await client.ensureDir(dir);
+                currentDir = dir;
+            }
+            await client.uploadFrom(path.join(ROOT, file), path.posix.basename(remote));
+        } catch (error) {
+            if (/^5\d\d/.test(String(error.code)) || retries >= MAX_RETRIES) throw error;
+            retries += 1;
+            console.log(`  connection lost (${error.message}) — reconnecting ${retries}/${MAX_RETRIES}…`);
+            await new Promise((r) => setTimeout(r, 3000 * retries));
+            await connect();
+            continue; // retry the same file
         }
+        state[file] = hash;
+        fs.writeFileSync(STATE_FILE, JSON.stringify(state));
+        done += 1;
+        retries = 0;
+        i += 1;
+        if (done % 25 === 0 || done === changed.length) console.log(`  ${done}/${changed.length}`);
     }
     console.log('· deploy complete');
 } catch (error) {
     fs.writeFileSync(STATE_FILE, JSON.stringify(state));
-    console.error(`· deploy failed: ${error.message}`);
+    console.error(`· deploy failed after ${done}/${changed.length}: ${error.message}`);
+    console.error('  run it again to resume where it stopped');
     process.exitCode = 1;
 } finally {
-    client.close();
+    if (client) client.close();
 }

@@ -15,11 +15,11 @@ const body = $('#elTable tbody');
 if (body) {
     const rows = APPLIANCES.map((a) => ({ name: a.name, watts: a.watts, qty: a.qty ?? 1, hours: DAILY_HOURS[a.name] ?? a.hours }));
     body.innerHTML = rows.map((r, i) => `<tr>
-        <td>${escapeHtml(r.name)}</td>
-        <td><input class="tool-input" data-i="${i}" data-k="watts" value="${r.watts}" inputmode="numeric" style="max-width:8rem" aria-label="${escapeHtml(r.name)} watts"></td>
-        <td><input class="tool-input" data-i="${i}" data-k="qty" value="${r.qty}" inputmode="numeric" style="max-width:6rem" aria-label="${escapeHtml(r.name)} quantity"></td>
-        <td><input class="tool-input" data-i="${i}" data-k="hours" value="${r.hours}" inputmode="decimal" style="max-width:7rem" aria-label="${escapeHtml(r.name)} hours per day"></td>
-        <td class="kwh"></td><td class="cost"></td>
+        <td class="name">${escapeHtml(r.name)}</td>
+        <td data-label="Watts"><input class="tool-input" data-i="${i}" data-k="watts" value="${r.watts}" inputmode="numeric" style="max-width:8rem" aria-label="${escapeHtml(r.name)} watts"></td>
+        <td data-label="Qty"><input class="tool-input" data-i="${i}" data-k="qty" value="${r.qty}" inputmode="numeric" style="max-width:6rem" aria-label="${escapeHtml(r.name)} quantity"></td>
+        <td data-label="Hours / day"><input class="tool-input" data-i="${i}" data-k="hours" value="${r.hours}" inputmode="decimal" style="max-width:7rem" aria-label="${escapeHtml(r.name)} hours per day"></td>
+        <td class="kwh" data-label="kWh / month"></td><td class="cost" data-label="Cost / month"></td>
     </tr>`).join('');
 
     const tariffEl = $('#elTariff');
