@@ -263,7 +263,7 @@ body {
 
 .about-text p {
     font-size: 1.6rem;
-    color: #777;
+    color: #5f5f5f;
     line-height: 1.8;
     margin-bottom: 2rem;
     font-family: 'Montserrat', sans-serif;
@@ -374,7 +374,7 @@ body {
 
 .timeline-content p {
     font-size: 1.5rem;
-    color: #777;
+    color: #5f5f5f;
     line-height: 1.6;
 }
 
@@ -747,7 +747,7 @@ body {
 
 .cta-section p {
     font-size: 1.8rem;
-    color: #777;
+    color: #5f5f5f;
     margin-bottom: 2rem;
 }
 

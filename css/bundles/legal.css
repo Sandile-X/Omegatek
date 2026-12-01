@@ -1,2 +1,3 @@
 /* Bundle entry: legal */
 @import "../legal.css";
+@import "../generated/dark-legal.css";

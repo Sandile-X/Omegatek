@@ -1,2 +1,3 @@
 /* Bundle entry: services */
 @import "../services_style.css";
+@import "../generated/dark-services.css";

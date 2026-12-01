@@ -1,2 +1,3 @@
 /* Bundle entry: about */
 @import "../about_style.css";
+@import "../generated/dark-about.css";

@@ -680,7 +680,7 @@ section {
 .code-showcase-body .kw { color: #c678dd; }
 .code-showcase-body .fn { color: #61afef; }
 .code-showcase-body .str { color: #98c379; }
-.code-showcase-body .cm { color: #5c6370; font-style: italic; }
+.code-showcase-body .cm { color: #8b93a3; font-style: italic; }
 .code-showcase-body .op { color: #56b6c2; }
 .code-showcase-body .num { color: #d19a66; }
 .code-showcase-label {
@@ -738,7 +738,7 @@ section {
 .fun-fact .box p {
   font-size: 1.5rem;
   line-height: 2;
-  color: #777;
+  color: #5f5f5f;
   padding-top: .5rem;
 }
 
@@ -784,7 +784,7 @@ section {
   font-size: 1.6rem;
   font-weight: 400;
   line-height: 1.8;
-  color: #777;
+  color: #5f5f5f;
   padding: 1rem 0;
   letter-spacing: 0.01em;
 }
@@ -852,7 +852,7 @@ section {
   font-size: 1.5rem;
   font-weight: 400;
   line-height: 1.75;
-  color: #777;
+  color: #5f5f5f;
   letter-spacing: 0.01em;
 }
 
@@ -929,7 +929,7 @@ section {
 .facilities .box-container .box p {
   font-size: 1.4rem;
   line-height: 2;
-  color: #777;
+  color: #5f5f5f;
 }
 
 .team .box-container {
@@ -970,7 +970,7 @@ section {
 .team .box-container .box .content p {
   font-size: 1.4rem;
   line-height: 2;
-  color: #777;
+  color: #5f5f5f;
   padding: .5rem 0;
 }
 
@@ -1076,7 +1076,7 @@ section {
 .reviews .box-container .box .text p {
   font-size: 1.5rem;
   line-height: 2;
-  color: #777;
+  color: #5f5f5f;
 }
 
 .reviews .box-container .box .user {
@@ -1173,7 +1173,7 @@ section {
 .contact .row form .inputBox input, .contact .row form textarea {
   padding: 1.2rem 1.4rem;
   font-size: 1.6rem;
-  color: #777;
+  color: #5f5f5f;
   margin: .7rem 0;
   border: 0.2rem solid #334;
 }
@@ -1805,7 +1805,7 @@ h1, .heading {
 }
 
 .close-modal {
-  color: #777;
+  color: #5f5f5f;
   float: right;
   font-size: 3rem;
   font-weight: bold;
@@ -1831,7 +1831,7 @@ h1, .heading {
   width: 100%;
   padding: 1.2rem 1.4rem;
   font-size: 1.6rem;
-  color: #777;
+  color: #5f5f5f;
   margin: .7rem 0;
   border: 0.2rem solid #334;
 }
@@ -1974,7 +1974,7 @@ h1, .heading {
 
 .pricing .price-box .price span {
   font-size: 1.5rem;
-  color: #777;
+  color: #5f5f5f;
   font-weight: normal;
 }
 
@@ -1990,7 +1990,7 @@ h1, .heading {
 
 .pricing .price-box ul li {
   font-size: 1.6rem;
-  color: #777;
+  color: #5f5f5f;
   padding: 1rem 0;
   border-bottom: 1px solid #eee;
   text-align: left;
@@ -2207,7 +2207,7 @@ select:focus {
 
 input::placeholder,
 textarea::placeholder {
-  color: #999;
+  color: #6b6b6b;
   font-weight: 400;
 }
 
@@ -2232,7 +2232,7 @@ textarea::placeholder {
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.6;
-  color: #777;
+  color: #5f5f5f;
 }
 
 .card-hover {
@@ -2709,7 +2709,7 @@ button:focus-visible,
 .section-subtitle {
   text-align: center;
   font-size: 1.7rem;
-  color: #777;
+  color: #5f5f5f;
   margin-top: -2rem;
   margin-bottom: 3.5rem;
 }

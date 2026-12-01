@@ -22,6 +22,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildDarkOverrides } from './dark-overrides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const r = (...p) => path.join(ROOT, ...p);
@@ -610,6 +611,7 @@ async function main() {
     cleanAssets();
     await buildIcons();
     buildTailwind();
+    log(`dark mode: ${buildDarkOverrides(ROOT)} generated overrides`);
     await buildCss();
     await buildJs();
 
