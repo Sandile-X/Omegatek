@@ -30,26 +30,9 @@ jobs:
       - name: Build site (pulls latest published blog posts from Supabase)
         run: npm run build
 
-      - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: cp78.domains.co.za
-          protocol: ftps
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ./
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            **/dev/**
-            **/logs/**
-            **/.env
-            **/demo/**
-            src/**
-            scripts/**
-            css/bundles/**
-            css/generated/**
-            **/*.md
-            package*.json
-            tailwind*.config.js
+      - name: Deploy via FTPS (only changed files; reconnects and resumes)
+        run: node scripts/deploy-ftp.mjs --no-build
+        env:
+          FTP_HOST: cp78.domains.co.za
+          FTP_USER: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}

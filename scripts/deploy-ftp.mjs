@@ -13,6 +13,7 @@
  * the workflow. Never deletes anything on the server.
  */
 import { Client } from 'basic-ftp';
+import { Readable, Writable } from 'node:stream';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -24,6 +25,7 @@ const STATE_FILE = path.join(ROOT, '.deploy-state.json');
 const args = new Set(process.argv.slice(2));
 const DRY = args.has('--dry');
 const ALL = args.has('--all');
+const SKIP_BUILD = args.has('--no-build');
 
 const EXCLUDE = [
     /^\.git/, /(^|\/)node_modules\//, /^dev\//, /^logs\//, /(^|\/)\.env/, /^demo\//, /^src\//, /^scripts\//,
@@ -54,15 +56,56 @@ if (!DRY && (!user || !password)) {
     process.exit(1);
 }
 
-console.log('· building…');
-execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { cwd: ROOT, stdio: 'inherit' });
+if (!SKIP_BUILD) {
+    console.log('· building…');
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts/build.mjs')], { cwd: ROOT, stdio: 'inherit' });
+}
 
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8' })
     .split('\n').filter(Boolean)
     .filter((f) => !EXCLUDE.some((re) => re.test(f)))
     .filter((f) => fs.existsSync(path.join(ROOT, f)));
 
-const state = !ALL && fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : {};
+// Shared hosts drop long FTPS sessions, so reconnect and resume instead of stopping.
+const MAX_RETRIES = 8;
+const REMOTE_STATE = `${remoteRoot}/.deploy-state.json`;
+let client = null;
+let currentDir = null;
+async function connect() {
+    if (client) client.close();
+    client = new Client(60000);
+    await client.access({ host, user, password, secure, secureOptions: { servername: host } });
+    currentDir = null;
+}
+// The upload record lives on the server too, so GitHub Actions and this PC
+// both upload only what changed since the last deploy from either place.
+async function readRemoteState() {
+    const chunks = [];
+    const sink = new Writable({ write(chunk, _enc, cb) { chunks.push(chunk); cb(); } });
+    try {
+        await client.downloadTo(sink, REMOTE_STATE);
+        return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    } catch {
+        return null;
+    }
+}
+async function saveState(remoteToo) {
+    fs.writeFileSync(STATE_FILE, JSON.stringify(state));
+    if (!remoteToo || !client || client.closed) return;
+    try {
+        await client.uploadFrom(Readable.from([JSON.stringify(state)]), REMOTE_STATE);
+    } catch (error) {
+        console.log(`  (could not save upload record on server: ${error.message})`);
+    }
+}
+
+if (!DRY) {
+    await connect();
+    console.log(`· connected to ${host}${secure ? ' (FTPS)' : ''}`);
+}
+const localState = fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : {};
+const remoteState = DRY || ALL ? null : await readRemoteState();
+const state = ALL ? {} : remoteState || localState;
 const hashOf = (f) => createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex');
 const changed = files.map((f) => [f, hashOf(f)]).filter(([f, h]) => state[f] !== h);
 const bytes = changed.reduce((sum, [f]) => sum + fs.statSync(path.join(ROOT, f)).size, 0);
@@ -75,6 +118,7 @@ if (DRY) {
 }
 if (!changed.length) {
     console.log('· nothing to deploy');
+    client.close();
     process.exit(0);
 }
 
@@ -82,22 +126,9 @@ if (!changed.length) {
 const rank = (f) => (f.startsWith('assets/') ? 0 : f.endsWith('.html') ? 2 : 1);
 changed.sort(([a], [b]) => rank(a) - rank(b));
 
-// Shared hosts drop long FTPS sessions, so reconnect and resume instead of stopping.
-const MAX_RETRIES = 8;
-let client = null;
-let currentDir = null;
-async function connect() {
-    if (client) client.close();
-    client = new Client(60000);
-    await client.access({ host, user, password, secure, secureOptions: { servername: host } });
-    currentDir = null;
-}
-
 let done = 0;
 let retries = 0;
 try {
-    await connect();
-    console.log(`· connected to ${host}${secure ? ' (FTPS)' : ''}`);
     for (let i = 0; i < changed.length; ) {
         const [file, hash] = changed[i];
         const remote = `${remoteRoot}/${file}`;
@@ -117,15 +148,20 @@ try {
             continue; // retry the same file
         }
         state[file] = hash;
-        fs.writeFileSync(STATE_FILE, JSON.stringify(state));
         done += 1;
         retries = 0;
         i += 1;
-        if (done % 25 === 0 || done === changed.length) console.log(`  ${done}/${changed.length}`);
+        if (done % 25 === 0 || done === changed.length) {
+            console.log(`  ${done}/${changed.length}`);
+            await saveState(true);
+            currentDir = null; // saving the record may change the working directory
+        } else {
+            fs.writeFileSync(STATE_FILE, JSON.stringify(state));
+        }
     }
     console.log('· deploy complete');
 } catch (error) {
-    fs.writeFileSync(STATE_FILE, JSON.stringify(state));
+    await saveState(true);
     console.error(`· deploy failed after ${done}/${changed.length}: ${error.message}`);
     console.error('  run it again to resume where it stopped');
     process.exitCode = 1;
