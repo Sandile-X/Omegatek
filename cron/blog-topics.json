@@ -1,0 +1,319 @@
+[
+ {
+  "slug": "inverter-size-guide-south-africa",
+  "title": "How Big an Inverter and Battery Do You Really Need?",
+  "angle": "Size an inverter + lithium battery for a typical SA home through load-shedding stages; worked examples; common mistakes.",
+  "links": [
+   "/tools/inverter-battery-calculator",
+   "/tools/electricity-cost-calculator"
+  ],
+  "category": "Power",
+  "icon": "bolt"
+ },
+ {
+  "slug": "what-your-appliances-cost-to-run-eskom",
+  "title": "What Your Geyser, Kettle and Aircon Really Cost to Run",
+  "angle": "Explain kWh, municipal vs Eskom tariffs, worked rand examples for common appliances, practical savings.",
+  "links": [
+   "/tools/electricity-cost-calculator"
+  ],
+  "category": "Power",
+  "icon": "plug"
+ },
+ {
+  "slug": "cheapest-data-per-gb-south-africa",
+  "title": "How to Work Out the Real Cost of Data per GB",
+  "angle": "Compare bundle types (monthly, night, social, validity) by cost per GB; traps like expiring data and out-of-bundle rates; no invented prices.",
+  "links": [
+   "/tools/data-bundle-calculator"
+  ],
+  "category": "Data",
+  "icon": "signal"
+ },
+ {
+  "slug": "fibre-vs-lte-vs-5g-home-internet",
+  "title": "Fibre vs LTE vs 5G: Which Home Internet Suits You?",
+  "angle": "Speed, latency, caps, contracts, coverage and load-shedding resilience for SA homes; who should pick what.",
+  "links": [
+   "/tools/download-time-calculator",
+   "/tools/data-bundle-calculator"
+  ],
+  "category": "Internet",
+  "icon": "wifi"
+ },
+ {
+  "slug": "check-second-hand-phone-before-buying",
+  "title": "How to Check a Second-Hand Phone Before You Pay",
+  "angle": "Step-by-step checklist for Marketplace/Gumtree phone buying in SA: blacklisting/IMEI, iCloud/Google lock, screen, battery, buttons, safe meeting.",
+  "links": [
+   "/tools/dead-pixel-test",
+   "/tools/device-health-check",
+   "/tools/keyboard-tester"
+  ],
+  "category": "Smartphones",
+  "icon": "mobile-screen-button"
+ },
+ {
+  "slug": "sa-id-number-explained",
+  "title": "What the 13 Digits in Your SA ID Number Mean",
+  "angle": "Explain the structure (DOB, gender, citizenship, checksum), why validation matters for businesses, ID-related fraud warning signs.",
+  "links": [
+   "/tools/sa-id-number-validator"
+  ],
+  "category": "Security",
+  "icon": "id-card"
+ },
+ {
+  "slug": "sars-efiling-scam-emails",
+  "title": "How to Spot Fake SARS and eFiling Emails",
+  "angle": "Common SARS-themed phishing patterns, how SARS really contacts you, what to do if you clicked.",
+  "links": [
+   "/tools/password-generator"
+  ],
+  "category": "Security",
+  "icon": "user-shield"
+ },
+ {
+  "slug": "whatsapp-scams-south-africa",
+  "title": "WhatsApp Scams Doing the Rounds in South Africa",
+  "angle": "Account takeover via 6-digit code, 'hi mom' scams, fake job offers; turning on two-step verification; recovering an account.",
+  "links": [
+   "/tools/password-generator"
+  ],
+  "category": "Security",
+  "icon": "shield-halved"
+ },
+ {
+  "slug": "sim-swap-fraud-protect-yourself",
+  "title": "SIM Swap Fraud: Warning Signs and How to Protect Yourself",
+  "angle": "How SIM swaps work, signs (sudden no signal), bank and network protections in SA, steps if it happens.",
+  "links": [
+   "/tools/password-generator"
+  ],
+  "category": "Security",
+  "icon": "sim-card"
+ },
+ {
+  "slug": "vat-on-quotes-small-business",
+  "title": "VAT on Quotes and Invoices: A Plain Guide for Small Businesses",
+  "angle": "Adding vs removing 15% VAT, inclusive vs exclusive pricing, when you must register (threshold), common invoice mistakes. Recommend checking SARS for current rules.",
+  "links": [
+   "/tools/vat-calculator"
+  ],
+  "category": "Business",
+  "icon": "calculator"
+ },
+ {
+  "slug": "qr-codes-for-small-business",
+  "title": "Smart Ways Small Businesses Can Use QR Codes",
+  "angle": "Menus, WhatsApp chat links, Wi-Fi sharing, reviews, payments; printing tips; QR scam warning.",
+  "links": [
+   "/tools/qr-code-generator"
+  ],
+  "category": "Business",
+  "icon": "qrcode"
+ },
+ {
+  "slug": "laptop-battery-health-replace",
+  "title": "Is Your Laptop Battery Dying? How to Check and When to Replace",
+  "angle": "Check battery health on Windows/macOS, swelling danger signs, calibration myths, replacement vs new laptop.",
+  "links": [
+   "/tools/device-health-check",
+   "/services"
+  ],
+  "category": "Computers",
+  "icon": "battery-half"
+ },
+ {
+  "slug": "phone-water-damage-first-steps",
+  "title": "Dropped Your Phone in Water? What to Do in the First Hour",
+  "angle": "Do's and don'ts (no rice myth nuance, power off, no charging), corrosion timeline, when to bring it in.",
+  "links": [
+   "/services"
+  ],
+  "category": "Repairs",
+  "icon": "droplet"
+ },
+ {
+  "slug": "keep-wifi-on-during-load-shedding",
+  "title": "How to Keep Your Wi-Fi Running During Load-Shedding",
+  "angle": "Router/ONT power needs, mini DC UPS vs inverter, fibre provider backup at the street cabinet, runtime maths.",
+  "links": [
+   "/tools/inverter-battery-calculator"
+  ],
+  "category": "Power",
+  "icon": "wifi"
+ },
+ {
+  "slug": "secure-your-home-wifi-router",
+  "title": "Lock Down Your Home Wi-Fi in 15 Minutes",
+  "angle": "Change default admin password, WPA2/WPA3, guest network, firmware updates, ISP-supplied router specifics.",
+  "links": [
+   "/tools/password-generator",
+   "/tools/qr-code-generator"
+  ],
+  "category": "Security",
+  "icon": "lock"
+ },
+ {
+  "slug": "password-managers-explained",
+  "title": "Why You Need a Password Manager (and How to Start)",
+  "angle": "Reused passwords risk, passphrases, free vs paid managers, 2FA; realistic setup in an afternoon.",
+  "links": [
+   "/tools/password-generator"
+  ],
+  "category": "Security",
+  "icon": "key"
+ },
+ {
+  "slug": "console-overheating-summer",
+  "title": "Why Your PS5 or Xbox Overheats in Summer and How to Fix It",
+  "angle": "Ventilation, dust, thermal paste, safe cleaning, warning signs that need a repair.",
+  "links": [
+   "/services"
+  ],
+  "category": "Gaming",
+  "icon": "gamepad"
+ },
+ {
+  "slug": "student-laptop-buying-guide",
+  "title": "Buying a Laptop for Varsity: What Actually Matters",
+  "angle": "CPU/RAM/SSD minimums by course, battery for load-shedding, refurbished options, warranties, NSFAS allowance tips without invented figures.",
+  "links": [
+   "/tools/device-health-check",
+   "/tools/keyboard-tester"
+  ],
+  "category": "Computers",
+  "icon": "laptop"
+ },
+ {
+  "slug": "free-up-phone-storage-photos",
+  "title": "Phone Storage Full? Free Up Space Without Losing Photos",
+  "angle": "Back up to Google Photos/iCloud, clear WhatsApp media, offload apps, SD cards; data cost of backups on mobile vs Wi-Fi.",
+  "links": [
+   "/tools/data-bundle-calculator",
+   "/tools/download-time-calculator"
+  ],
+  "category": "Smartphones",
+  "icon": "cloud-arrow-up"
+ },
+ {
+  "slug": "test-second-hand-laptop",
+  "title": "Testing a Second-Hand Laptop Before You Buy",
+  "angle": "Keyboard, screen, ports, battery, webcam/mic, BIOS passwords, stolen-goods warning signs.",
+  "links": [
+   "/tools/keyboard-tester",
+   "/tools/dead-pixel-test",
+   "/tools/webcam-mic-test"
+  ],
+  "category": "Computers",
+  "icon": "keyboard"
+ },
+ {
+  "slug": "ace-your-online-interview-setup",
+  "title": "Look and Sound Professional in Online Interviews",
+  "angle": "Webcam/mic test, lighting, background, data usage per hour of video, load-shedding backup plan.",
+  "links": [
+   "/tools/webcam-mic-test",
+   "/tools/data-bundle-calculator"
+  ],
+  "category": "Work",
+  "icon": "video"
+ },
+ {
+  "slug": "streaming-data-usage-netflix-youtube",
+  "title": "How Much Data Do Netflix, YouTube and Showmax Use?",
+  "angle": "Data per hour by quality setting, how to lower it, when uncapped fibre beats mobile data.",
+  "links": [
+   "/tools/data-bundle-calculator",
+   "/tools/download-time-calculator"
+  ],
+  "category": "Data",
+  "icon": "film"
+ },
+ {
+  "slug": "protect-electronics-power-surges",
+  "title": "Protect Your Electronics from Power Surges When the Power Returns",
+  "angle": "Why surges happen after outages, surge protectors vs plugs, what to unplug, insurance tips.",
+  "links": [
+   "/tools/electricity-cost-calculator",
+   "/services"
+  ],
+  "category": "Power",
+  "icon": "plug-circle-bolt"
+ },
+ {
+  "slug": "speed-up-old-android-phone",
+  "title": "Make an Old Android Phone Fast Again",
+  "angle": "Storage, background apps, lite apps, updates, factory reset safely, when it's time to replace.",
+  "links": [
+   "/tools/device-health-check"
+  ],
+  "category": "Smartphones",
+  "icon": "gauge-high"
+ },
+ {
+  "slug": "cracked-screen-repair-or-replace",
+  "title": "Cracked Screen: Repair It or Replace the Phone?",
+  "angle": "Costs logic (no invented prices), original vs aftermarket screens, data safety during repair, choosing a trustworthy repairer.",
+  "links": [
+   "/services",
+   "/tools/dead-pixel-test"
+  ],
+  "category": "Repairs",
+  "icon": "screwdriver-wrench"
+ },
+ {
+  "slug": "phone-not-charging-fixes",
+  "title": "Phone Not Charging? Fixes to Try Before a Repair",
+  "angle": "Cable/adapter checks, lint in port, software causes, battery wear, when the charging port needs replacing.",
+  "links": [
+   "/services",
+   "/tools/device-health-check"
+  ],
+  "category": "Repairs",
+  "icon": "charging-station"
+ },
+ {
+  "slug": "start-selling-online-south-africa",
+  "title": "Starting to Sell Online in South Africa: A Practical First Step Guide",
+  "angle": "WhatsApp Business, social selling, simple websites vs marketplaces, payment options, delivery; when a proper site pays off.",
+  "links": [
+   "/web-development",
+   "/tools/qr-code-generator"
+  ],
+  "category": "Business",
+  "icon": "cart-shopping"
+ },
+ {
+  "slug": "small-business-website-what-you-need",
+  "title": "What a Small Business Website Actually Needs",
+  "angle": "Must-have pages, Google Business Profile, mobile speed, WhatsApp button, reviews; avoid common mistakes.",
+  "links": [
+   "/web-development",
+   "/tools/qr-code-generator"
+  ],
+  "category": "Business",
+  "icon": "globe"
+ },
+ {
+  "slug": "stock-taking-small-shop",
+  "title": "Stock-Taking for Small Shops: From Notebook to Barcode Scanner",
+  "angle": "Why stock counts drift, cycle counts, barcode scanning on Android, offline-first apps for load-shedding.",
+  "links": [
+   "/software"
+  ],
+  "category": "Business",
+  "icon": "barcode"
+ },
+ {
+  "slug": "dead-pixels-explained",
+  "title": "Dead Pixels, Stuck Pixels and Screen Burn-In Explained",
+  "angle": "Differences, how to test, whether they spread, warranty and return tips in SA.",
+  "links": [
+   "/tools/dead-pixel-test"
+  ],
+  "category": "Computers",
+  "icon": "display"
+ }
+]

@@ -274,6 +274,12 @@ function coverUrl(cover) {
     return ('/' + cover.replace(/^\.?\.?\//, '')).replace(/ /g, '%20');
 }
 
+/** Social networks can't show SVG, so SVG covers share the site's default image. */
+function socialImage(cover) {
+    const url = coverUrl(cover);
+    return /\.svg(\?|$)/i.test(url) ? site.ogImage : url;
+}
+
 /** Sanitise CMS HTML at build time (posts are written by the admin AI tool). */
 function sanitizePostHtml(html) {
     return String(html || '')
@@ -319,12 +325,12 @@ function buildPostPages(posts) {
             meta: {
                 id: 'blog-post', path: `/blog/${urlSlug}`, title: post.title.length > 52 ? post.title : `${post.title} | Omegatek`,
                 ogTitle: post.title, description, css: ['blog'], js: 'static-blog-post', ogType: 'article',
-                ogImage: coverUrl(post.cover_image), lastmod: (post.updated_at || post.created_at).slice(0, 10),
+                ogImage: socialImage(post.cover_image), lastmod: (post.updated_at || post.created_at).slice(0, 10),
                 priority: 0.7,
                 breadcrumb: [['Blog', '/blog/'], [post.title, `/blog/${urlSlug}`]],
                 schema: [{
                     '@type': 'BlogPosting', headline: post.title, description,
-                    image: absoluteUrl(coverUrl(post.cover_image)),
+                    image: absoluteUrl(socialImage(post.cover_image)),
                     datePublished: post.created_at, dateModified: post.updated_at || post.created_at,
                     author: { '@type': 'Person', name: site.founder, url: `${site.url}/about` },
                     publisher: { '@id': `${site.url}/#organization` },

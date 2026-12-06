@@ -174,7 +174,7 @@
             document.getElementById('loading').classList.add('active');
             
             try {
-                const res = await fetch('admin/newsletter-api.php?action=unsubscribe', {
+                const res = await fetch('/admin/newsletter-api.php?action=unsubscribe', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ token })

@@ -266,7 +266,7 @@ try {
                         <p>Thanks for subscribing to Omegatek Solutions. You'll now get updates on our latest services, tech tips, and special offers.</p>
                         <p>Best regards,<br>The Omegatek Team</p>
                         <hr><p style='font-size:12px;color:#999;'>
-                            <a href='https://omegateksolutions.co.za/unsubscribe.php?token=" . urlencode($token) . "'>Unsubscribe</a>
+                            <a href='https://omegateksolutions.co.za/api/unsubscribe.php?token=" . urlencode($token) . "'>Unsubscribe</a>
                         </p>
                     </body></html>";
                 sendEmail($email, 'Welcome to Omegatek Solutions Newsletter!', $welcomeBody);
@@ -347,7 +347,7 @@ try {
                         <hr style='margin-top:30px;'>
                         <p style='font-size:12px;color:#999;text-align:center;'>
                             Don't want these emails?
-                            <a href='https://omegateksolutions.co.za/unsubscribe.php?token=" . urlencode($sub['unsubscribe_token']) . "'>Unsubscribe</a>
+                            <a href='https://omegateksolutions.co.za/api/unsubscribe.php?token=" . urlencode($sub['unsubscribe_token']) . "'>Unsubscribe</a>
                         </p>";
                     if (sendEmail($sub['email'], $newsletter['subject'], $personalised)) {
                         $sentCount++;
