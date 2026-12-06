@@ -8,31 +8,51 @@
   "phone": "+27736538207",
   "phoneDisplay": "073 653 8207",
   "whatsapp": "27736538207",
-  "street": "Kaalfontein",
+  "street": "66 Snapdragon St",
+  "suburb": "Allandale View",
   "locality": "Midrand",
   "region": "Gauteng",
   "postalCode": "1685",
   "country": "ZA",
   "geo": {
-    "lat": -25.985257577306996,
-    "lng": 28.17866514025525
+    "lat": -25.9942478,
+    "lng": 28.1635431
   },
+  "mapsUrl": "https://maps.google.com/?cid=13883460960155480567",
   "foundingDate": "2018",
   "founder": "Sandile Milanzi",
   "logo": "/images2/omegatek-logo.png",
   "ogImage": "/images2/og-default.jpg",
-  "hours": {
-    "days": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday"
-    ],
-    "opens": "09:00",
-    "closes": "19:00"
-  },
+  "hours": [
+    {
+      "label": "Monday – Friday",
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "label": "Saturday",
+      "days": [
+        "Saturday"
+      ],
+      "opens": "08:00",
+      "closes": "17:00"
+    },
+    {
+      "label": "Sunday",
+      "days": [
+        "Sunday"
+      ],
+      "opens": "09:00",
+      "closes": "14:30"
+    }
+  ],
   "social": {
     "facebook": "https://www.facebook.com/sandile.milanzi.10",
     "instagram": "https://www.instagram.com/djx015/",

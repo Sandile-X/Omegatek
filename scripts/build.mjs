@@ -448,14 +448,15 @@ function organizationSchema() {
         foundingDate: site.foundingDate,
         founder: { '@type': 'Person', name: site.founder },
         address: {
-            '@type': 'PostalAddress', streetAddress: site.street, addressLocality: site.locality,
+            '@type': 'PostalAddress', streetAddress: `${site.street}, ${site.suburb}`, addressLocality: site.locality,
             addressRegion: site.region, postalCode: site.postalCode, addressCountry: site.country,
         },
         geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
         areaServed: { '@type': 'Country', name: 'South Africa' },
-        openingHoursSpecification: [{
-            '@type': 'OpeningHoursSpecification', dayOfWeek: site.hours.days, opens: site.hours.opens, closes: site.hours.closes,
-        }],
+        hasMap: site.mapsUrl,
+        openingHoursSpecification: site.hours.map((h) => ({
+            '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes,
+        })),
         priceRange: 'R–RRR',
         sameAs: Object.values(site.social),
     };
@@ -604,6 +605,8 @@ function llmsTxt(pages) {
 > Free, browser-based tech tools and practical tech guides for South Africans, from a Midrand (Gauteng) software and device-repair studio. Also: Android business apps (TrendScan, AlphaGuard, Assetize, StockFlow), the OmegaHertzEQ VST3 plugin, web/app development and device repairs.
 
 Contact: ${site.email} · ${site.phoneDisplay} · WhatsApp +${site.whatsapp}
+Address: ${site.street}, ${site.suburb}, ${site.locality}, ${site.postalCode}, ${site.region}, South Africa
+Hours: ${site.hours.map((h) => `${h.label} ${h.opens}–${h.closes}`).join('; ')}
 
 ${section('Free tools', (p) => p.meta.path.startsWith('/tools'))}
 ${section('Guides', (p) => p.meta.path.startsWith('/blog/') && p.meta.path !== '/blog/')}
