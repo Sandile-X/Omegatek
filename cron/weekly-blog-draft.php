@@ -126,17 +126,17 @@ TXT;
 
     $admin = SITE_URL . '/admin/admin-dashboard.php#blog';
     $coverUrl = SITE_URL . '/' . $cover;
-    send_mail(OWNER_EMAIL, "New blog draft ready: $title", "
-        <div style='font-family:Arial,sans-serif;max-width:640px;margin:auto;line-height:1.6;color:#222'>
-          <p style='color:#b30ce6;font-weight:bold;margin:0'>This week's blog post is ready for you to check</p>
-          <h2 style='margin:6px 0 10px'>" . htmlspecialchars($title) . "</h2>
-          <p style='color:#555'>" . htmlspecialchars($excerpt) . "</p>
-          <p><img src='" . htmlspecialchars($coverUrl) . "' alt='' width='600' style='max-width:100%;border-radius:10px'></p>
-          <p><strong>$words words</strong> · category " . htmlspecialchars($topic['category']) . "</p>
-          <p>Read it in the dashboard, fix anything that's off, then press <strong>Publish</strong>. It goes live with the nightly rebuild (04:00) and is then emailed to your newsletter subscribers.</p>
-          <p><a href='$admin' style='background:#b30ce6;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold'>Open the Blog tab</a></p>
-          <hr><div style='font-size:14px'>$html</div>
-        </div>");
+    $body = "
+      <p style='margin:0 0 4px;color:#b30ce6;font-weight:bold;font-size:14px;letter-spacing:.5px'>THIS WEEK'S DRAFT IS READY</p>
+      <h1 style='margin:0 0 10px;font-size:24px;line-height:1.3;color:#14091f'>" . htmlspecialchars($title) . "</h1>
+      <p style='margin:0 0 16px;color:#4a3f5c'>" . htmlspecialchars($excerpt) . "</p>
+      <img src='" . htmlspecialchars($coverUrl) . "' alt='' width='544' style='display:block;width:100%;max-width:544px;height:auto;border-radius:12px;margin:0 0 14px'>
+      <p style='margin:0 0 14px'><strong>$words words</strong> &middot; " . htmlspecialchars($topic['category']) . "</p>
+      <p style='margin:0 0 18px'>Give it a read, fix anything that's off (prices and facts especially), then press <strong>Publish</strong>. It goes live with the 04:00 rebuild and your subscribers get it that morning.</p>
+      <p style='margin:0 0 24px'>" . email_button('Open the Blog tab', $admin) . "</p>
+      <hr style='border:0;border-top:1px solid #e6dff0;margin:0 0 18px'>
+      <div style='font-size:15px'>$html</div>";
+    send_mail(OWNER_EMAIL, "📝 New blog draft ready: $title", omegatek_email(['preheader' => $excerpt, 'body' => $body]));
     out('Owner notified');
 } catch (Throwable $e) {
     out('FAILED: ' . $e->getMessage());

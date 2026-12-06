@@ -12,6 +12,7 @@
  * Uploads git-tracked files plus the build output, minus the same excludes as
  * the workflow. Never deletes anything on the server.
  */
+import dns from 'node:dns';
 import { Client } from 'basic-ftp';
 import { Readable, Writable } from 'node:stream';
 import { execFileSync } from 'node:child_process';
@@ -19,6 +20,9 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// GitHub runners have no IPv6 route; the host's AAAA record made some connects fail with ENETUNREACH.
+dns.setDefaultResultOrder('ipv4first');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const STATE_FILE = path.join(ROOT, '.deploy-state.json');

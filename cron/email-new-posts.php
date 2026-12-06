@@ -48,22 +48,24 @@ try {
         $excerpt = htmlspecialchars((string) ($p['excerpt'] ?? ''));
 
         $count = 0;
+        $seen = [];
         foreach ($subs as $s) {
-            $name = htmlspecialchars($s['name'] ?: 'there');
+            $key = strtolower(trim((string) $s['email']));
+            if ($key === '' || isset($seen[$key])) continue;   // one email per address, even if stored twice
+            $seen[$key] = true;
+            $name  = htmlspecialchars(trim((string) $s['name']) ?: 'there');
             $unsub = SITE_URL . '/api/unsubscribe.php?token=' . urlencode((string) $s['unsubscribe_token']);
-            $html = "
-            <div style='font-family:Arial,sans-serif;max-width:600px;margin:auto;line-height:1.6;color:#222'>
-              <p style='color:#b30ce6;font-weight:bold;margin:0 0 6px'>New on the Omegatek blog</p>
-              <p>Hi $name,</p>
-              " . ($coverUrl ? "<a href='$url'><img src='" . htmlspecialchars($coverUrl) . "' alt='' width='600' style='max-width:100%;border-radius:10px'></a>" : '') . "
-              <h2 style='margin:14px 0 8px'><a href='$url' style='color:#14091f;text-decoration:none'>$title</a></h2>
-              <p style='color:#444'>$excerpt</p>
-              <p><a href='$url' style='background:#b30ce6;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold'>Read the article</a></p>
-              <p style='color:#666;font-size:14px'>Free tools for everyday tech questions: <a href='" . SITE_URL . "/tools/'>omegateksolutions.co.za/tools</a></p>
-              <hr style='margin-top:28px'>
-              <p style='font-size:12px;color:#888;text-align:center'>You're getting this because you subscribed at omegateksolutions.co.za.
-              <a href='$unsub'>Unsubscribe</a></p>
-            </div>";
+            $body = "
+              <p style='margin:0 0 4px;color:#b30ce6;font-weight:bold;font-size:14px;letter-spacing:.5px'>FRESH OFF THE BLOG 🔥</p>
+              <p style='margin:0 0 16px'>Howzit $name, this week's one is a goodie. Grab a coffee (or a Stoney), it's a quick read.</p>
+              " . ($coverUrl ? "<a href='$url'><img src='" . htmlspecialchars($coverUrl) . "' alt='' width='544' style='display:block;width:100%;max-width:544px;height:auto;border-radius:12px;border:0'></a>" : '') . "
+              <h2 style='margin:18px 0 8px;font-size:22px;line-height:1.3'><a href='$url' style='color:#14091f;text-decoration:none'>$title</a></h2>
+              <p style='margin:0 0 20px;color:#4a3f5c'>$excerpt</p>
+              <p style='margin:0 0 22px'>" . email_button('Read it now', $url) . email_button('Free tools', SITE_URL . '/tools/', false) . "</p>
+              <p style='margin:0 0 4px'>Sharp,</p>
+              <p style='margin:0 0 12px'><strong>Sandile</strong><br><span style='color:#6b5f80'>Omegatek Solutions &middot; Midrand</span></p>
+              <p style='margin:0;font-size:14px;color:#6b5f80'>Know someone who needs this? Forward it. They'll owe you one.</p>";
+            $html = omegatek_email(['preheader' => (string) ($p['excerpt'] ?? $p['title']), 'body' => $body, 'unsubscribe' => $unsub]);
             if ($dry || send_mail($s['email'], $p['title'], $html)) $count++;
         }
         out(($dry ? '[dry] would email ' : 'Emailed ') . "\"{$p['title']}\" to $count subscriber(s)");

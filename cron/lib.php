@@ -11,6 +11,7 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require_once __DIR__ . '/../config/secure-config.php';
+require_once __DIR__ . '/../config/email-template.php';
 
 const SITE_URL    = 'https://omegateksolutions.co.za';
 const OWNER_EMAIL = 'sales@omegateksolutions.co.za';

@@ -190,7 +190,7 @@
    function subscribeNewsletter(email) {
       if (!email) return;
       let xhr = new XMLHttpRequest();
-      xhr.open('POST', '/admin/newsletter-api.php', true);
+      xhr.open('POST', '/admin/newsletter-api.php?action=subscribe', true);
       xhr.setRequestHeader('Content-Type', 'application/json');
       xhr.send(JSON.stringify({ action: 'subscribe', email: email }));
    }

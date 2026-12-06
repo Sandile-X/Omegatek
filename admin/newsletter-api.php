@@ -51,6 +51,7 @@ header("Content-Security-Policy: default-src 'self' https:; script-src 'self' ht
 
 // Configuration
 require_once __DIR__ . '/../config/secure-config.php';
+require_once __DIR__ . '/../config/email-template.php';
 
 // ── Supabase REST helpers (use service key → bypasses RLS) ────────────────
 
@@ -149,7 +150,7 @@ function sendEmail(string $to, string $subject, string $htmlBody): bool {
     $headers .= "MIME-Version: 1.0\r\n";
     $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
     $headers .= "X-Mailer: PHP/" . phpversion();
-    return @mail($to, $subject, $htmlBody, $headers);
+    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $htmlBody, $headers);
 }
 
 // ── Auth guard for admin actions ──────────────────────────────────────────
@@ -184,6 +185,98 @@ function requireSupabaseAuth(): string {
     exit;
 }
 
+
+// ── Subscribe (one row and at most one welcome email per address) ────────
+
+function welcomeEmailHtml(string $name, string $token): string {
+    $site  = 'https://omegateksolutions.co.za';
+    $hello = $name !== '' ? 'Howzit ' . htmlspecialchars($name, ENT_QUOTES) . '!' : 'Howzit!';
+    $li = fn($icon, $text) => "<tr><td style='padding:6px 10px 6px 0;vertical-align:top;font-size:20px'>$icon</td><td style='padding:6px 0'>$text</td></tr>";
+    $body = "
+      <h1 style='margin:0 0 6px;font-size:26px;line-height:1.25;color:#14091f'>$hello Welcome to the crew. 🙌</h1>
+      <p style='margin:0 0 18px;color:#6b5f80;font-size:15px'>Sharp sharp, you're officially on the list.</p>
+      <p style='margin:0 0 14px'>Eish, another newsletter? Relax. We don't do spam, and we definitely don't do &ldquo;kindly do the needful.&rdquo;</p>
+      <p style='margin:0 0 10px'>When we publish something worth your data, it lands right here:</p>
+      <table role='presentation' cellpadding='0' cellspacing='0' style='margin:0 0 18px'>
+        " . $li('⚡', '<strong>Load-shedding maths that makes sense:</strong> inverters, batteries and what your geyser is really costing you.') . "
+        " . $li('🛡️', '<strong>Scam radar:</strong> the WhatsApp, eFiling and &ldquo;too good to be true&rdquo; Marketplace tricks doing the rounds.') . "
+        " . $li('🛠️', '<strong>Fix-it-yourself tips</strong>, plus honest advice on when it&rsquo;s time to call a pro.') . "
+        " . $li('🧰', '<strong>New free tools</strong> that work right in your browser. No sign-up, no nonsense.') . "
+      </table>
+      <p style='margin:0 0 16px'>No need to wait for the first email, though. Check an SA ID number, size an inverter, or see if that data bundle is actually a bargain:</p>
+      <p style='margin:0 0 22px'>" . email_button('Try the free tools', "$site/tools/") . email_button('Read the blog', "$site/blog/", false) . "</p>
+      <p style='margin:0 0 4px'>Speak soon,</p>
+      <p style='margin:0 0 20px'><strong>Sandile</strong><br><span style='color:#6b5f80'>Omegatek Solutions &middot; Midrand</span></p>
+      <p style='margin:0 0 8px;font-size:14px;color:#6b5f80'>P.S. Cracked screen or a laptop that sounds like a taxi revving? Just reply to this email or <a href='https://wa.me/27736538207' style='color:#b30ce6'>WhatsApp us</a>.</p>";
+    return omegatek_email([
+        'preheader'   => "No spam, no 'kindly do the needful'. Just tech that actually helps.",
+        'body'        => $body,
+        'unsubscribe' => "$site/api/unsubscribe.php?token=" . urlencode($token),
+    ]);
+}
+
+/** True (and remembered) if this address hasn't had a welcome email in the last 30 days. */
+function claimWelcome(string $email): bool {
+    $dir = __DIR__ . '/newsletter_data/welcomed';
+    if (!is_dir($dir)) @mkdir($dir, 0700, true);
+    $file = $dir . '/' . md5($email);
+    if (file_exists($file) && time() - (int) @file_get_contents($file) < 30 * 86400) return false;
+    file_put_contents($file, (string) time());
+    return true;
+}
+
+function handleSubscribe(array $input): array {
+    $email = filter_var(strtolower(trim((string) ($input['email'] ?? ''))), FILTER_VALIDATE_EMAIL);
+    $name  = substr(trim(strip_tags((string) ($input['name'] ?? ''))), 0, 100);
+    if (!$email) return ['success' => false, 'message' => 'That email address doesn\'t look right. Try again?'];
+
+    $clientIp = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    if (!checkRateLimit($clientIp . ':subscribe', 5, 3600)) {
+        http_response_code(429);
+        return ['success' => false, 'message' => 'Too many signup attempts. Please try again in an hour.', 'error_code' => 'RATE_LIMIT'];
+    }
+
+    // Serialise sign-ups for the same address so double-clicks can't race each other.
+    $lockDir = __DIR__ . '/newsletter_data/locks';
+    if (!is_dir($lockDir)) @mkdir($lockDir, 0700, true);
+    $lock = fopen($lockDir . '/' . md5($email) . '.lock', 'c');
+    if ($lock) flock($lock, LOCK_EX);
+
+    try {
+        $found = sbGet('newsletter_subscribers', ['email' => 'eq.' . $email, 'select' => 'id,status,unsubscribe_token'], SUPABASE_SERVICE_KEY);
+        $rows  = is_array($found['data'] ?? null) ? $found['data'] : [];
+
+        if ($rows) {
+            foreach ($rows as $r) {
+                if (($r['status'] ?? '') === 'active') {
+                    return ['success' => true, 'message' => "You're already on the list. Sharp!"];
+                }
+            }
+            $patch = sbPatch('newsletter_subscribers', 'email', $email, ['status' => 'active', 'unsubscribed_at' => null], SUPABASE_SERVICE_KEY);
+            if ($patch['code'] >= 300) return ['success' => false, 'message' => 'Subscription error. Please try again later.'];
+            $token = (string) $rows[0]['unsubscribe_token'];
+            $message = 'Welcome back! You\'re subscribed again.';
+        } else {
+            $token = bin2hex(random_bytes(32));
+            $ins = sbInsert('newsletter_subscribers', [
+                'email' => $email, 'name' => $name, 'status' => 'active', 'unsubscribe_token' => $token,
+            ], SUPABASE_SERVICE_KEY);
+            if ($ins['code'] >= 300) {
+                // Lost a race with another request for the same address: it's already stored.
+                return ['success' => true, 'message' => "You're already on the list. Sharp!"];
+            }
+            $message = "You're in! Check your inbox for a welcome email.";
+        }
+
+        if (claimWelcome($email)) {
+            sendEmail($email, "Sharp sharp, you're in! 🙌", welcomeEmailHtml($name, $token));
+        }
+        return ['success' => true, 'message' => $message];
+    } finally {
+        if ($lock) { flock($lock, LOCK_UN); fclose($lock); }
+    }
+}
+
 // Set headers
 header('Content-Type: application/json');
 
@@ -200,78 +293,7 @@ try {
         // ── Public: subscribe ────────────────────────────────────────────
         case 'subscribe':
             if ($method === 'POST') {
-                $email = filter_var($input['email'] ?? '', FILTER_VALIDATE_EMAIL);
-                $name  = substr(strip_tags(htmlspecialchars($input['name'] ?? '', ENT_QUOTES, 'UTF-8')), 0, 100);
-
-                if (!$email) { $response = ['success' => false, 'message' => 'Invalid email address']; break; }
-
-                $clientIp = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-                if (!checkRateLimit($clientIp . ':subscribe', 5, 3600)) {
-                    http_response_code(429);
-                    $response = ['success' => false, 'message' => 'Too many signup attempts. Please try again in an hour.', 'error_code' => 'RATE_LIMIT'];
-                    break;
-                }
-
-                // Try INSERT first (works for new subscribers via public INSERT RLS policy)
-                $token = bin2hex(random_bytes(32));
-
-                // Geo-locate subscriber from IP (best-effort, non-blocking)
-                $geo = ['city' => null, 'lat' => null, 'lon' => null];
-                if ($clientIp !== 'unknown' && $clientIp !== '127.0.0.1') {
-                    $geoCtx = stream_context_create(['http' => ['timeout' => 2]]);
-                    $geoRaw = @file_get_contents("http://ip-api.com/json/{$clientIp}?fields=status,city,lat,lon", false, $geoCtx);
-                    if ($geoRaw) {
-                        $geoData = json_decode($geoRaw, true);
-                        if (($geoData['status'] ?? '') === 'success') {
-                            $geo['city'] = substr($geoData['city'] ?? '', 0, 100);
-                            $geo['lat']  = is_numeric($geoData['lat'] ?? null) ? (float)$geoData['lat'] : null;
-                            $geo['lon']  = is_numeric($geoData['lon'] ?? null) ? (float)$geoData['lon'] : null;
-                        }
-                    }
-                }
-
-                $insertData = [
-                    'email'             => $email,
-                    'name'              => $name,
-                    'status'            => 'active',
-                    'unsubscribe_token' => $token,
-                ];
-                if ($geo['city'])  $insertData['city']      = $geo['city'];
-                if ($geo['lat'] !== null)  $insertData['latitude']  = $geo['lat'];
-                if ($geo['lon'] !== null)  $insertData['longitude'] = $geo['lon'];
-
-                // Use service key to bypass RLS for server-side insert
-                $ins = sbInsert('newsletter_subscribers', $insertData, SUPABASE_SERVICE_KEY);
-
-                if ($ins['code'] >= 300) {
-                    // Already exists — re-activate if unsubscribed
-                    $patch = sbPatch('newsletter_subscribers', 'email', $email, [
-                        'status'          => 'active',
-                        'name'            => $name ?: '',
-                        'unsubscribed_at' => null,
-                    ], SUPABASE_SERVICE_KEY);
-                    if ($patch['code'] >= 300) {
-                        $response = ['success' => false, 'message' => 'Subscription error — please try again later.'];
-                        break;
-                    }
-                    $response = ['success' => true, 'message' => "You're already on our list — stay tuned!"];
-                    break;
-                }
-
-                // Welcome email
-                $welcomeBody = "
-                    <html><body style='font-family:Arial,sans-serif;line-height:1.6;'>
-                        <h2 style='color:#b30ce6;'>Welcome to Our Newsletter!</h2>
-                        <p>Hi " . htmlspecialchars($name ?: 'there', ENT_QUOTES) . ",</p>
-                        <p>Thanks for subscribing to Omegatek Solutions. You'll now get updates on our latest services, tech tips, and special offers.</p>
-                        <p>Best regards,<br>The Omegatek Team</p>
-                        <hr><p style='font-size:12px;color:#999;'>
-                            <a href='https://omegateksolutions.co.za/api/unsubscribe.php?token=" . urlencode($token) . "'>Unsubscribe</a>
-                        </p>
-                    </body></html>";
-                sendEmail($email, 'Welcome to Omegatek Solutions Newsletter!', $welcomeBody);
-
-                $response = ['success' => true, 'message' => 'Successfully subscribed to newsletter'];
+                $response = handleSubscribe($input);
             }
             break;
 
@@ -285,7 +307,7 @@ try {
                 sbPatch('newsletter_subscribers', 'unsubscribe_token', $token, [
                     'status'          => 'unsubscribed',
                     'unsubscribed_at' => date('c'),
-                ]);
+                ], SUPABASE_SERVICE_KEY);
                 // Always return success to prevent token enumeration
                 $response = ['success' => true, 'message' => 'Successfully unsubscribed'];
             }
@@ -337,18 +359,21 @@ try {
                 $subscribers = $subRes['data'] ?: [];
 
                 $sentCount = 0;
+                $seen = [];
                 foreach ($subscribers as $sub) {
+                    $key = strtolower(trim($sub['email']));
+                    if (isset($seen[$key])) continue;   // never mail the same address twice
+                    $seen[$key] = true;
                     $personalised = str_replace(
                         ['{{name}}',  '{{email}}'],
                         [htmlspecialchars($sub['name'] ?: 'Valued Customer', ENT_QUOTES), htmlspecialchars($sub['email'], ENT_QUOTES)],
                         $newsletter['content']
                     );
-                    $personalised .= "
-                        <hr style='margin-top:30px;'>
-                        <p style='font-size:12px;color:#999;text-align:center;'>
-                            Don't want these emails?
-                            <a href='https://omegateksolutions.co.za/api/unsubscribe.php?token=" . urlencode($sub['unsubscribe_token']) . "'>Unsubscribe</a>
-                        </p>";
+                    $personalised = omegatek_email([
+                        'preheader'   => $newsletter['subject'],
+                        'body'        => $personalised,
+                        'unsubscribe' => 'https://omegateksolutions.co.za/api/unsubscribe.php?token=' . urlencode($sub['unsubscribe_token']),
+                    ]);
                     if (sendEmail($sub['email'], $newsletter['subject'], $personalised)) {
                         $sentCount++;
                     }
