@@ -1,3 +1,4 @@
+import { initCountdown } from '../lib/countdown.js';
 import '../device-scanner.js';
 import {
     initAos,
@@ -350,6 +351,7 @@ async function bootstrapHomePage() {
     initContactForm();
     initBookingModal();
     initHomeReviews();
+    initCountdown('#mmCountdown');
     initPortfolioTabs();
     initFrameSequence();
     initCursorGlow('#cursorGlow');

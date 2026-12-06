@@ -23,7 +23,7 @@ const BORDER = 'rgba(255, 255, 255, 0.1)';
 
 // Things that must keep their light colours: test screens, QR codes, logos, print, admin, the dark tools UI.
 const SKIP_SELECTOR = /qr|pixel|swatch|canvas|logo|print|admin|cookie|toast|kbd|key-|keyboard|tool-|tools-|scanner-screen|video|badge-live|whatsapp|wa-/i;
-const SKIP_FILES = new Set(['generated/tailwind-public.css', 'fonts.css', 'generated/icons.css', 'tools.css', 'cookie-consent.css']);
+const SKIP_FILES = new Set(['generated/tailwind-public.css', 'fonts.css', 'generated/icons.css', 'tools.css', 'cookie-consent.css', 'launch-mzansimatch.css']);
 
 const NAMED = { white: [255, 255, 255], black: [0, 0, 0], '#fff': [255, 255, 255], '#ffffff': [255, 255, 255] };
 
