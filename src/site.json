@@ -19,6 +19,20 @@
     "lng": 28.1635431
   },
   "mapsUrl": "https://maps.google.com/?cid=13883460960155480567",
+  "description": "Omegatek Solutions is a software studio and device-repair shop in Midrand, Gauteng, South Africa, founded in 2018 by Sandile Milanzi. It builds Android business apps, websites and web apps, VST3 audio plugins and the MzansiMatch dating app, repairs phones, laptops, PCs and consoles, and publishes free online tech tools for South Africans.",
+  "makes": [
+    { "kind": "Audio plugins (VST3)", "name": "OmegaHertzEQ", "what": "8-band dynamic EQ VST3 and standalone app for Windows, with 12 Mzansi Mix presets for amapiano, gqom and kwaito", "url": "/audio-software" },
+    { "kind": "Android business apps", "name": "TrendScan", "what": "offline stock-taking with barcode scanning, Excel import/export and Zebra/Xprinter label printing", "url": "/apps/trendscan/" },
+    { "kind": "Android business apps", "name": "AlphaGuard", "what": "offline access control that reads SA driver licence and vehicle licence-disc barcodes on Chainway scanners", "url": "/apps/alphaguard/" },
+    { "kind": "Android business apps", "name": "StockFlow", "what": "inventory management app and web dashboard with live cloud sync", "url": "/software#business" },
+    { "kind": "Android business apps", "name": "Assetize", "what": "RFID asset tracking app and web dashboard", "url": "/software#business" },
+    { "kind": "Android apps", "name": "OmegaVision", "what": "OCR app that turns photos and scans into editable text, PDF and DOCX", "url": "/software#business" },
+    { "kind": "Android apps", "name": "OmegaHerts", "what": "RT60 room-acoustics measurement app for studios and music engineers", "url": "/software#business" },
+    { "kind": "Consumer apps", "name": "MzansiMatch", "what": "location-first South African dating app for Android, launching 20 January 2027", "url": "/#mzansimatch" },
+    { "kind": "Websites and web apps", "name": "Website, online store and app development", "what": "custom websites from R2,500, online stores from R5,000 and Android/iOS apps from R10,000", "url": "/web-development" },
+    { "kind": "Device repairs", "name": "Phone, laptop, PC and console repairs", "what": "screens, batteries, charging ports, water damage and board repairs, free diagnosis, from R300", "url": "/services" },
+    { "kind": "Free online tools", "name": "Free tech tools for South Africans", "what": "SA ID number checker, 15% VAT calculator, inverter and battery backup sizing, data bundle value, screen, keyboard and webcam tests", "url": "/tools/" }
+  ],
   "foundingDate": "2018",
   "founder": "Sandile Milanzi",
   "logo": "/images2/omegatek-logo.png",

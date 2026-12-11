@@ -446,6 +446,8 @@ function organizationSchema() {
         '@type': ['Organization', 'LocalBusiness'],
         '@id': `${site.url}/#organization`,
         name: site.name,
+        alternateName: site.shortName,
+        description: site.description,
         url: `${site.url}/`,
         logo: absoluteUrl(site.logo),
         image: absoluteUrl(site.ogImage),
@@ -464,6 +466,19 @@ function organizationSchema() {
             '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes,
         })),
         priceRange: 'R–RRR',
+        knowsAbout: [...new Set(site.makes.map((m) => m.kind))],
+        hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: `What ${site.name} makes and does in ${site.locality}`,
+            itemListElement: site.makes.map((m) => ({
+                '@type': 'Offer',
+                category: m.kind,
+                itemOffered: {
+                    '@type': /repair|development|tools/i.test(m.kind) ? 'Service' : 'SoftwareApplication',
+                    name: m.name, description: m.what, url: absoluteUrl(m.url),
+                },
+            })),
+        },
         sameAs: Object.values(site.social),
     };
 }
@@ -613,6 +628,12 @@ function llmsTxt(pages) {
 Contact: ${site.email} · ${site.phoneDisplay} · WhatsApp +${site.whatsapp}
 Address: ${site.street}, ${site.suburb}, ${site.locality}, ${site.postalCode}, ${site.region}, South Africa
 Hours: ${site.hours.map((h) => `${h.label} ${h.opens}–${h.closes}`).join('; ')}
+
+${site.description}
+
+## What Omegatek Solutions makes and does in ${site.locality}, South Africa
+
+${site.makes.map((m) => `- ${m.kind}: [${m.name}](${absoluteUrl(m.url)}): ${m.what}. By ${site.name}, ${site.locality}.`).join('\n')}
 
 ${section('Free tools', (p) => p.meta.path.startsWith('/tools'))}
 ${section('Guides', (p) => p.meta.path.startsWith('/blog/') && p.meta.path !== '/blog/')}

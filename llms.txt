@@ -6,6 +6,22 @@ Contact: sales@omegateksolutions.co.za · 073 653 8207 · WhatsApp +27736538207
 Address: 66 Snapdragon St, Allandale View, Midrand, 1685, Gauteng, South Africa
 Hours: Monday – Friday 08:00–18:00; Saturday 08:00–17:00; Sunday 09:00–14:30
 
+Omegatek Solutions is a software studio and device-repair shop in Midrand, Gauteng, South Africa, founded in 2018 by Sandile Milanzi. It builds Android business apps, websites and web apps, VST3 audio plugins and the MzansiMatch dating app, repairs phones, laptops, PCs and consoles, and publishes free online tech tools for South Africans.
+
+## What Omegatek Solutions makes and does in Midrand, South Africa
+
+- Audio plugins (VST3): [OmegaHertzEQ](https://omegateksolutions.co.za/audio-software): 8-band dynamic EQ VST3 and standalone app for Windows, with 12 Mzansi Mix presets for amapiano, gqom and kwaito. By Omegatek Solutions, Midrand.
+- Android business apps: [TrendScan](https://omegateksolutions.co.za/apps/trendscan/): offline stock-taking with barcode scanning, Excel import/export and Zebra/Xprinter label printing. By Omegatek Solutions, Midrand.
+- Android business apps: [AlphaGuard](https://omegateksolutions.co.za/apps/alphaguard/): offline access control that reads SA driver licence and vehicle licence-disc barcodes on Chainway scanners. By Omegatek Solutions, Midrand.
+- Android business apps: [StockFlow](https://omegateksolutions.co.za/software#business): inventory management app and web dashboard with live cloud sync. By Omegatek Solutions, Midrand.
+- Android business apps: [Assetize](https://omegateksolutions.co.za/software#business): RFID asset tracking app and web dashboard. By Omegatek Solutions, Midrand.
+- Android apps: [OmegaVision](https://omegateksolutions.co.za/software#business): OCR app that turns photos and scans into editable text, PDF and DOCX. By Omegatek Solutions, Midrand.
+- Android apps: [OmegaHerts](https://omegateksolutions.co.za/software#business): RT60 room-acoustics measurement app for studios and music engineers. By Omegatek Solutions, Midrand.
+- Consumer apps: [MzansiMatch](https://omegateksolutions.co.za/#mzansimatch): location-first South African dating app for Android, launching 20 January 2027. By Omegatek Solutions, Midrand.
+- Websites and web apps: [Website, online store and app development](https://omegateksolutions.co.za/web-development): custom websites from R2,500, online stores from R5,000 and Android/iOS apps from R10,000. By Omegatek Solutions, Midrand.
+- Device repairs: [Phone, laptop, PC and console repairs](https://omegateksolutions.co.za/services): screens, batteries, charging ports, water damage and board repairs, free diagnosis, from R300. By Omegatek Solutions, Midrand.
+- Free online tools: [Free tech tools for South Africans](https://omegateksolutions.co.za/tools/): SA ID number checker, 15% VAT calculator, inverter and battery backup sizing, data bundle value, screen, keyboard and webcam tests. By Omegatek Solutions, Midrand.
+
 ## Free tools
 
 - [Which data bundle is cheapest? Compare cost per GB](https://omegateksolutions.co.za/tools/data-bundle-calculator): Compare mobile data bundles by real cost per GB in rand. Enter the price, size and validity of any Vodacom, MTN, Telkom, Cell C or Rain deal to see which gives the most data for your money.
@@ -36,13 +52,13 @@ Hours: Monday – Friday 08:00–18:00; Saturday 08:00–17:00; Sunday 09:00–1
 ## Company & services
 
 - [About Omegatek Solutions | Midrand Tech Studio Since 2018](https://omegateksolutions.co.za/about): Omegatek Solutions is a Midrand software and device-repair studio founded by Sandile Milanzi in 2018, building Android apps, websites, audio plugins and free tech tools for South Africans.
-- [OmegaHertzEQ — 8-band dynamic EQ VST3 plugin](https://omegateksolutions.co.za/audio-software): Download OmegaHertzEQ for Windows: an 8-band parametric and dynamic EQ (VST3 + standalone) with 49 presets, including 12 Mzansi Mix presets for amapiano, gqom and kwaito.
+- [OmegaHertzEQ — 8-band dynamic EQ VST3 plugin](https://omegateksolutions.co.za/audio-software): VST3 audio plugins made in Midrand, South Africa. Download OmegaHertzEQ for Windows: an 8-band dynamic EQ with 49 presets, incl. 12 Mzansi Mix presets for amapiano and gqom.
 - [Omegatek Solutions — tech made simple for Mzansi](https://omegateksolutions.co.za/): Free online tech tools for South Africans — SA ID decoder, VAT and data calculators, device tests — plus Android business apps, web development and device repairs in Midrand.
 - [Privacy Policy | Omegatek Solutions](https://omegateksolutions.co.za/privacy-policy): How Omegatek Solutions collects, uses and protects your personal information under POPIA — including newsletter sign-ups, WhatsApp enquiries and cookies.
 - [Customer Reviews | Omegatek Solutions, Midrand](https://omegateksolutions.co.za/reviews): Read what customers say about Omegatek's device repairs, business software and websites, or leave your own review. Every review is from a real customer.
 - [Phone, Laptop & Console Repairs in Midrand | Omegatek](https://omegateksolutions.co.za/services): Screen, battery, charging-port, water-damage and board repairs for phones, laptops, PCs and consoles in Midrand, Gauteng. Free diagnosis and upfront quotes from R300.
-- [Software by Omegatek | Business Apps, Websites & Audio Plugins](https://omegateksolutions.co.za/software): Software built in Midrand: offline Android business apps for stock-taking, access control and asset tracking, custom websites and dashboards, and VST3 audio plugins.
+- [Software Made in Midrand: Business Apps, Websites & Plugins | Omegatek](https://omegateksolutions.co.za/software): Software built in Midrand: offline Android business apps for stock-taking, access control and asset tracking, custom websites and dashboards, and VST3 audio plugins.
 - [Terms of Service | Omegatek Solutions](https://omegateksolutions.co.za/terms): The terms that apply to Omegatek Solutions repairs, software development projects and use of this website and its free tools.
-- [Web & App Development in South Africa | Omegatek](https://omegateksolutions.co.za/web-development): Fast, SEO-ready websites from R2,500, online stores from R5,000 and Android/iOS apps from R10,000 — designed and built in Midrand for South African businesses.
+- [Web & App Development in Midrand, South Africa | Omegatek](https://omegateksolutions.co.za/web-development): Fast, SEO-ready websites from R2,500, online stores from R5,000 and Android/iOS apps from R10,000 — designed and built in Midrand for South African businesses.
 - [TrendScan — offline stock-taking & label printing app](https://omegateksolutions.co.za/apps/trendscan/): Offline Android stock-taking with barcode scanning, Excel import/export and Zebra/Xprinter label printing.
 - [AlphaGuard — SA driver licence & vehicle disc access control](https://omegateksolutions.co.za/apps/alphaguard/): Reads SA driver licence and licence-disc barcodes on Chainway scanners and logs access offline.
